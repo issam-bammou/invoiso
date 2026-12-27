@@ -89,6 +89,11 @@ void main() {
       expect(text('Price column'), 'Fee');
       expect(text('Quantity Column Label'), 'Hours');
 
+      // Document texts: blank until renamed, then saved with the columns.
+      expect(text('Customer heading'), '');
+      await tester.enterText(field('Invoice title'), 'Facture');
+      await tester.enterText(field('Text before the number'), ' N° : ');
+
       await tester.enterText(field('Price column'), '');
       await tester.enterText(field('Tax column'), 'Sales Tax');
       // Capped at 20 characters.
@@ -109,6 +114,8 @@ void main() {
             repo.getSetting(SettingKey.quantityLabel),
           ]));
       expect(jsonDecode(saved![0]!), {
+        'docTitle': 'Facture',
+        'docNumber': 'N° :',
         'item': 'Professional Service',
         'tax': 'Sales Tax',
         'total': 'Amount',

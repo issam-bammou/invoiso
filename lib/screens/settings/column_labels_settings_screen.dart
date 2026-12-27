@@ -10,9 +10,10 @@ import 'package:invoiso/services/pdf/pdf_settings.dart';
 import 'package:invoiso/services/pdf/pdf_widgets.dart'
     show pdfMetadataColumnKeys, pdfMetaHeaderText;
 
-/// Settings → Column Labels: custom item-table headings for the built-in PDF
-/// templates and thermal receipts. Qty keeps its own setting (saved into each
-/// new invoice); the rest are read when a PDF is made.
+/// Settings → Column Labels: document texts (title, number, customer) and
+/// item-table headings for the built-in PDF templates and thermal receipts.
+/// Qty keeps its own setting (saved into each new invoice); the rest are read
+/// when a PDF is made.
 class ColumnLabelsSettingsScreen extends ConsumerStatefulWidget {
   const ColumnLabelsSettingsScreen({super.key});
 
@@ -24,7 +25,16 @@ class ColumnLabelsSettingsScreen extends ConsumerStatefulWidget {
 class _ColumnLabelsSettingsScreenState
     extends ConsumerState<ColumnLabelsSettingsScreen> {
   static const _qtyKey = 'qty';
+  // Everything saved into SettingKey.columnLabels.
+  static final _labelKeys = [
+    ...kDocumentLabelDefaults.keys,
+    ...kColumnLabelKeys,
+    ...pdfMetadataColumnKeys,
+  ];
   static const _suggestions = {
+    'docTitle': ['Facture', 'Invoice'],
+    'docNumber': ['Numéro :', 'N° :', 'Facture N° :', '#:'],
+    'billTo': ['Client :', 'Facturé à :', 'Bill To:'],
     'slNo': ['Sl No', '#', 'S.No', 'No.'],
     'item': ['Item', 'Description', 'Service', 'Particulars', 'Product'],
     _qtyKey: ['Qty', 'Hours', 'Days', 'Units', 'Words', 'Nos'],
@@ -40,7 +50,7 @@ class _ColumnLabelsSettingsScreenState
   };
 
   final Map<String, TextEditingController> _controllers = {
-    for (final k in [...kColumnLabelKeys, ...pdfMetadataColumnKeys, _qtyKey])
+    for (final k in [..._labelKeys, _qtyKey])
       k: TextEditingController(),
   };
   bool _isLoading = true;
@@ -70,7 +80,7 @@ class _ColumnLabelsSettingsScreenState
         await ref.read(companyInfoRepositoryProvider).getCompanyInfo();
     if (!mounted) return;
     setState(() {
-      for (final k in [...kColumnLabelKeys, ...pdfMetadataColumnKeys]) {
+      for (final k in _labelKeys) {
         _controllers[k]!.text = labels[k] ?? '';
       }
       _controllers[_qtyKey]!.text = qty;
@@ -86,7 +96,7 @@ class _ColumnLabelsSettingsScreenState
     try {
       final settingsRepo = ref.read(settingsRepositoryProvider);
       final labels = {
-        for (final k in [...kColumnLabelKeys, ...pdfMetadataColumnKeys])
+        for (final k in _labelKeys)
           if (_controllers[k]!.text.trim().isNotEmpty)
             k: _controllers[k]!.text.trim(),
       };
@@ -133,13 +143,13 @@ class _ColumnLabelsSettingsScreenState
   }
 
   Widget _field(String key, String label, String defaultName, IconData icon,
-      {String? helper}) {
+      {String? helper, int maxLength = kColumnLabelMaxLength}) {
     final l10n = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: TextField(
         controller: _controllers[key],
-        maxLength: kColumnLabelMaxLength,
+        maxLength: maxLength,
         decoration: InputDecoration(
           labelText: label,
           hintText: l10n.columnLabelsDefaultHint(defaultName),
@@ -278,6 +288,25 @@ class _ColumnLabelsSettingsScreenState
                           const SizedBox(height: 8),
                           Text(l10n.columnLabelsScopeNote, style: mutedStyle),
                           const SizedBox(height: 20),
+                          Text(l10n.documentLabelsSectionTitle,
+                              style: const TextStyle(fontWeight: FontWeight.bold)),
+                          const SizedBox(height: 4),
+                          Text(l10n.documentLabelsNote, style: mutedStyle),
+                          const SizedBox(height: 12),
+                          _field('docTitle', l10n.documentLabelsTitleLabel,
+                              kDocumentLabelDefaults['docTitle']!, Icons.title,
+                              maxLength: kDocumentLabelMaxLength),
+                          _field('docNumber', l10n.documentLabelsNumberLabel,
+                              kDocumentLabelDefaults['docNumber']!, Icons.numbers,
+                              maxLength: kDocumentLabelMaxLength),
+                          _field('billTo', l10n.documentLabelsBillToLabel,
+                              kDocumentLabelDefaults['billTo']!,
+                              Icons.person_outline,
+                              maxLength: kDocumentLabelMaxLength),
+                          const SizedBox(height: 12),
+                          Text(l10n.documentLabelsColumnsSectionTitle,
+                              style: const TextStyle(fontWeight: FontWeight.bold)),
+                          const SizedBox(height: 12),
                           _field('slNo', l10n.columnLabelsSlNoLabel, 'Sl No',
                               Icons.format_list_numbered),
                           _field('item', l10n.columnLabelsItemLabel,

@@ -92,9 +92,7 @@ pw.MultiPage buildClassicTemplate(
   final signatureImage =
       signatureBytes != null ? pw.MemoryImage(signatureBytes) : null;
   final thankyouNote = thankYouNote;
-  final title = (invoice.invoiceTitle?.trim().isNotEmpty ?? false)
-      ? invoice.invoiceTitle!.toUpperCase()
-      : invoice.type.toUpperCase();
+  final title = documentTitle(invoice, columnLabels);
   final gstin = company?.gstin ?? '';
   final gstLabel = taxLabel(company?.country);
   final panNumber = company?.panNumber ?? '';
@@ -212,7 +210,7 @@ pw.MultiPage buildClassicTemplate(
               pw.Container(
                 padding: pw.EdgeInsets.symmetric(horizontal: style.sectionPadding, vertical: style.sectionPadding),
                 color: PdfColors.grey200,
-                child: pw.Text("BILL TO",
+                child: pw.Text(documentLabel(columnLabels, 'billTo'),
                     style: pw.TextStyle(
                         fontWeight: pw.FontWeight.bold,
                         fontSize: style.labelFontSize,
@@ -292,7 +290,7 @@ pw.MultiPage buildClassicTemplate(
             children: [
               if (invoice.pdfNumberText(invoicePrefix, showLeadingZeros: showLeadingZeros) != null)
                 pw.Text(
-                    "#: ${invoice.pdfNumberText(invoicePrefix, showLeadingZeros: showLeadingZeros)}",
+                    "${documentLabel(columnLabels, 'docNumber')} ${invoice.pdfNumberText(invoicePrefix, showLeadingZeros: showLeadingZeros)}",
                     style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: style.subtitleFontSize)),
               pw.Text(
                   "Date: ${formatPdfDateTime(invoice.date, datePattern, showTime: showTimeInPdf, timeFormat: pdfTimeFormat)}",

@@ -93,9 +93,7 @@ pw.MultiPage buildMinimalTemplate(
       signatureBytes != null ? pw.MemoryImage(signatureBytes) : null;
   final thankyouNote = thankYouNote;
 
-  final title = (invoice.invoiceTitle?.trim().isNotEmpty ?? false)
-      ? invoice.invoiceTitle!.toUpperCase()
-      : invoice.type.toUpperCase();
+  final title = documentTitle(invoice, columnLabels);
 
   final gstin = company?.gstin ?? '';
   final gstLabel = taxLabel(company?.country);
@@ -297,7 +295,7 @@ pw.MultiPage buildMinimalTemplate(
           pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.end,
             children: [
-              pw.Text("BILL TO",
+              pw.Text(documentLabel(columnLabels, 'billTo'),
                   style: pw.TextStyle(
                       fontWeight: pw.FontWeight.bold,
                       fontSize: style.labelFontSize,

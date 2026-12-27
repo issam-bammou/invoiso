@@ -76,9 +76,7 @@ pw.MultiPage buildChallanTemplate(
   final logo = showLogo && logoBytes != null ? pw.MemoryImage(logoBytes) : null;
   final signature =
       signatureBytes != null ? pw.MemoryImage(signatureBytes) : null;
-  final title = (invoice.invoiceTitle?.trim().isNotEmpty ?? false)
-      ? invoice.invoiceTitle!.toUpperCase()
-      : invoice.type.toUpperCase();
+  final title = documentTitle(invoice, columnLabels);
   final number = invoice.pdfNumberText(invoicePrefix,
       showLeadingZeros: showLeadingZeros);
   final customer = invoice.customer;
@@ -152,7 +150,7 @@ pw.MultiPage buildChallanTemplate(
     children: [
       pw.Text(title, style: st(bold: true, k: 1.6, color: accent)),
       pw.SizedBox(height: 4),
-      if (number != null) pw.Text('No.: $number', style: st(bold: true)),
+      if (number != null) pw.Text("${documentLabel(columnLabels, 'docNumber')} $number", style: st(bold: true)),
       pw.Text(
           'Date: ${formatPdfDateTime(invoice.date, datePattern, showTime: showTimeInPdf, timeFormat: pdfTimeFormat)}',
           style: st()),

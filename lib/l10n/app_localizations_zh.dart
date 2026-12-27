@@ -7450,6 +7450,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get columnLabelsTotalLabel => '合计列';
 
   @override
+  String get documentLabelsSectionTitle => 'Document texts';
+
+  @override
+  String get documentLabelsNote =>
+      'Printed as typed, punctuation included, on the built-in PDF templates. Marketplace templates keep their own texts; thermal receipts use the title only.';
+
+  @override
+  String get documentLabelsTitleLabel => 'Invoice title';
+
+  @override
+  String get documentLabelsNumberLabel => 'Text before the number';
+
+  @override
+  String get documentLabelsBillToLabel => 'Customer heading';
+
+  @override
+  String get documentLabelsColumnsSectionTitle => 'Item table columns';
+
+  @override
   String get authInstallationIdCopied => '安装 ID 已复制到剪贴板。';
 
   @override

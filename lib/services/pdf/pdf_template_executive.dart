@@ -269,7 +269,7 @@ pw.MultiPage buildExecutiveTemplate(
               pw.SizedBox(height: style.headerGap),
               if (invoice.pdfNumberText(invoicePrefix, showLeadingZeros: showLeadingZeros) != null)
                 pw.Text(
-                    '# ${invoice.pdfNumberText(invoicePrefix, showLeadingZeros: showLeadingZeros)}',
+                    "${documentLabel(columnLabels, 'docNumber')} ${invoice.pdfNumberText(invoicePrefix, showLeadingZeros: showLeadingZeros)}",
                     style: pw.TextStyle(
                         fontSize: style.bodyFontSize, fontWeight: pw.FontWeight.bold)),
               pw.Text(
@@ -284,7 +284,7 @@ pw.MultiPage buildExecutiveTemplate(
       ),
       pw.SizedBox(height: 3),
       pw.Center(child: pw.Text(
-        (invoice.invoiceTitle ?? invoice.type).toUpperCase(),
+        documentTitle(invoice, columnLabels),
         style: pw.TextStyle(
           fontSize: executivePdfStyle.typeFont * docTitleScale,
           fontWeight: pw.FontWeight.bold,
@@ -296,7 +296,7 @@ pw.MultiPage buildExecutiveTemplate(
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
           pw.Expanded(
-            child: partyBlock('BILL TO', customerLines),
+            child: partyBlock(documentLabel(columnLabels, 'billTo'), customerLines),
             flex: 1,
           ),
           pw.SizedBox(width: 14),

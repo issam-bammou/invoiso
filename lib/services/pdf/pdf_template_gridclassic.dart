@@ -347,7 +347,7 @@ pw.MultiPage buildGridClassicTemplate(
             pw.Divider(thickness: 0.5, color: borderColor,height: 8),
             // pw.SizedBox(height: 0.5 * fontScale),
             pw.Center(
-                child: pw.Text((invoice.invoiceTitle ?? invoice.type).toUpperCase(),
+                child: pw.Text(documentTitle(invoice, columnLabels),
                     textAlign: pw.TextAlign.left,
                     style: pw.TextStyle(
                         fontSize: gridClassicPdfStyle.titleFontSize * fontScale * docTitleScale - 2,
@@ -372,7 +372,7 @@ pw.MultiPage buildGridClassicTemplate(
                         child: pw.Row(
                           crossAxisAlignment: pw.CrossAxisAlignment.start,
                           children: [
-                            pw.Text('Customer:',
+                            pw.Text(documentLabel(columnLabels, 'billTo'),
                                 style: pw.TextStyle(
                                     fontSize: labelFont, fontWeight: pw.FontWeight.bold)),
                             pw.SizedBox(width: 4 * fontScale),
@@ -454,7 +454,10 @@ pw.MultiPage buildGridClassicTemplate(
                     mainAxisSize: pw.MainAxisSize.min,
                     children: [
                       if (invoice.pdfNumberText(invoicePrefix, showLeadingZeros: showLeadingZeros) != null)
-                        infoRow('${invoice.invoiceTitle ?? invoice.type} No',
+                        // infoRow prints its own colon.
+                        infoRow(
+                            documentLabel(columnLabels, 'docNumber')
+                                .replaceFirst(RegExp(r'\s*:\s*$'), ''),
                             invoice.pdfNumberText(invoicePrefix, showLeadingZeros: showLeadingZeros)!,
                             alignEnd: true),
                       infoRow('Date', formatPdfDate(invoice.date, datePattern),

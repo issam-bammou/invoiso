@@ -137,7 +137,7 @@ enum SettingKey {
   activeTemplatePack, // templateId of the installed .invoiso template this company prints with (empty = none); never its layout
   showTaxIdInPdf, // 'true'/'false' = print the company tax ID (GSTIN / VAT No) on PDFs and receipts; unset = follows showGstFields
   showHsnColumn, // 'true'/'false' = HSN/SAC (HS Code outside India) column on PDFs; unset = follows showGstFields
-  columnLabels, // JSON map of custom item-table header labels (keys in kColumnLabelKeys); missing key = default header
+  columnLabels, // JSON map of custom item-table header labels (keys in kColumnLabelKeys) and document texts (kDocumentLabelDefaults); missing key = default
   recoveryCodes, // JSON map userId → {hash, salt, createdAt} of the admin recovery code (PasswordRecoveryPlan.md)
   companyRegistrations, // JSON list of CompanyRegistration (label, value, show), max 4 (CompanyRegistrationsPlan.md)
   batchStockMode, // 'true' → stock kept per batch (BatchStockPlan.md); default false

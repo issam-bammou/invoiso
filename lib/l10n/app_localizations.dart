@@ -13148,6 +13148,42 @@ abstract class AppLocalizations {
   /// **'Total column'**
   String get columnLabelsTotalLabel;
 
+  /// No description provided for @documentLabelsSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Document texts'**
+  String get documentLabelsSectionTitle;
+
+  /// No description provided for @documentLabelsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Printed as typed, punctuation included, on the built-in PDF templates. Marketplace templates keep their own texts; thermal receipts use the title only.'**
+  String get documentLabelsNote;
+
+  /// No description provided for @documentLabelsTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice title'**
+  String get documentLabelsTitleLabel;
+
+  /// No description provided for @documentLabelsNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Text before the number'**
+  String get documentLabelsNumberLabel;
+
+  /// No description provided for @documentLabelsBillToLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer heading'**
+  String get documentLabelsBillToLabel;
+
+  /// No description provided for @documentLabelsColumnsSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Item table columns'**
+  String get documentLabelsColumnsSectionTitle;
+
   /// No description provided for @authInstallationIdCopied.
   ///
   /// In en, this message translates to:

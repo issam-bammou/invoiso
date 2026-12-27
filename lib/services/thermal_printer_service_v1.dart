@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 import 'package:invoiso/common/common.dart';
 import 'package:invoiso/models/invoice.dart';
 import 'package:invoiso/services/pdf/pdf_service.dart';
+import 'package:invoiso/services/pdf/pdf_settings.dart' show documentTitle;
 import 'package:invoiso/services/pdf/pdf_widgets.dart'
     show
         invoiceTaxLabel,
@@ -248,7 +249,7 @@ class ThermalPrinterService {
       ...settings.companyRegistrations.map((r) => r.text),
     ]);
     hr();
-    line((invoice.invoiceTitle ?? invoice.type).toUpperCase(), align: PosAlign.center, bold: true);
+    line(documentTitle(invoice, labels), align: PosAlign.center, bold: true);
     if (invoice.status == 'declined') {
       line('*** DECLINED ***', align: PosAlign.center, bold: true);
     }

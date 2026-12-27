@@ -7856,6 +7856,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String get columnLabelsTotalLabel => 'Columna de total';
 
   @override
+  String get documentLabelsSectionTitle => 'Document texts';
+
+  @override
+  String get documentLabelsNote =>
+      'Printed as typed, punctuation included, on the built-in PDF templates. Marketplace templates keep their own texts; thermal receipts use the title only.';
+
+  @override
+  String get documentLabelsTitleLabel => 'Invoice title';
+
+  @override
+  String get documentLabelsNumberLabel => 'Text before the number';
+
+  @override
+  String get documentLabelsBillToLabel => 'Customer heading';
+
+  @override
+  String get documentLabelsColumnsSectionTitle => 'Item table columns';
+
+  @override
   String get authInstallationIdCopied =>
       'ID de instalación copiado al portapapeles.';
 

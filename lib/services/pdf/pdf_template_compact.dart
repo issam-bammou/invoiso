@@ -111,9 +111,7 @@ pw.MultiPage buildCompactTemplate(
   final double bodyFont = compactPdfLayoutStyle.bodyFontSize * textScale;
   final double pageMargin = pageFormat == PdfPageFormat.a6 ? 12.0 : 20.0;
 
-  final title = (invoice.invoiceTitle?.trim().isNotEmpty ?? false)
-      ? invoice.invoiceTitle!.toUpperCase()
-      : invoice.type.toUpperCase();
+  final title = documentTitle(invoice, columnLabels);
 
   final totalQty = showTotalQuantity
       ? invoice.items.fold<double>(0, (s, i) => s + i.quantity)
@@ -259,7 +257,7 @@ pw.MultiPage buildCompactTemplate(
                 child: pw.Column(
                   crossAxisAlignment: pw.CrossAxisAlignment.start,
                   children: [
-                    pw.Text('Bill To:',
+                    pw.Text(documentLabel(columnLabels, 'billTo'),
                         style: pw.TextStyle(
                             fontSize: sectionHeaderFont,
                             fontWeight: pw.FontWeight.bold)),
@@ -330,7 +328,7 @@ pw.MultiPage buildCompactTemplate(
                     pw.SizedBox(height: 1),
                     if (invoice.pdfNumberText(invoicePrefix, showLeadingZeros: showLeadingZeros) != null)
                       pw.Text(
-                          'No: ${invoice.pdfNumberText(invoicePrefix, showLeadingZeros: showLeadingZeros)}',
+                          "${documentLabel(columnLabels, 'docNumber')} ${invoice.pdfNumberText(invoicePrefix, showLeadingZeros: showLeadingZeros)}",
                           style: pw.TextStyle(fontSize: addressFont)),
                     pw.Text(
                         'Date: ${formatPdfDateTime(invoice.date, datePattern, showTime: showTimeInPdf, timeFormat: pdfTimeFormat)}',

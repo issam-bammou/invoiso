@@ -6,11 +6,37 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:invoiso/common/common.dart';
 import 'package:invoiso/models/company_info.dart';
 import 'package:invoiso/models/customer_field_settings.dart';
+import 'package:invoiso/models/invoice.dart';
 
 /// Item-table headers the user can rename (Settings → Column Labels). Qty has
 /// its own setting (SettingKey.quantityLabel); CGST/SGST/IGST stay fixed.
 const kColumnLabelKeys = ['slNo', 'item', 'hsn', 'price', 'tax', 'discount', 'total'];
 const kColumnLabelMaxLength = 20;
+
+/// Fixed texts around the item table that the user can rename on the same
+/// screen (stored in the same SettingKey.columnLabels JSON). Printed as typed,
+/// punctuation included; missing key = the French default below.
+const kDocumentLabelDefaults = {
+  'docTitle': 'Facture', // title of a plain invoice (printed in capitals)
+  'docNumber': 'Numéro :', // before the document number
+  'billTo': 'Client :', // above the customer block
+};
+const kDocumentLabelMaxLength = 40;
+
+/// The user's text for a [kDocumentLabelDefaults] key, or its default.
+String documentLabel(Map<String, String> labels, String key) =>
+    labels[key] ?? kDocumentLabelDefaults[key]!;
+
+/// Printed document title: the title picked on the invoice, else the renamed
+/// "Invoice", else the document type (quotation, receipt, credit note…).
+String documentTitle(Invoice invoice, Map<String, String> labels) {
+  final custom = invoice.invoiceTitle?.trim() ?? '';
+  if (custom.isNotEmpty) return custom.toUpperCase();
+  return (invoice.type == 'Invoice'
+          ? documentLabel(labels, 'docTitle')
+          : invoice.type)
+      .toUpperCase();
+}
 
 /// SettingKey.columnLabels JSON → non-empty labels by key; bad data = none.
 Map<String, String> parseColumnLabels(String? raw) {
@@ -93,7 +119,8 @@ class PdfGenerationSettings {
   /// [pdfTheme] with a monospace text font, for layouts with `"font": "mono"`.
   final pw.ThemeData? pdfMonoTheme;
 
-  /// Custom item-table headers by [kColumnLabelKeys] key; missing = default.
+  /// Custom item-table headers by [kColumnLabelKeys] key and document texts by
+  /// [kDocumentLabelDefaults] key; missing = default.
   final Map<String, String> columnLabels;
   final PageSize pageSize;
   final String thermalItemLayout;

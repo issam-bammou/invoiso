@@ -6,6 +6,7 @@ import 'package:invoiso/models/company_info.dart';
 import 'package:invoiso/models/invoice.dart';
 import 'package:invoiso/utils/amount_in_words.dart';
 import 'package:invoiso/models/customer_field_settings.dart';
+import 'package:invoiso/services/pdf/pdf_settings.dart';
 import 'pdf_widgets.dart';
 import 'package:invoiso/utils/formatters.dart';
 
@@ -389,7 +390,7 @@ pw.Page buildThermalTemplate(
       ]),
       pw.SizedBox(height: 3),
       sp(),
-      centerText((invoice.invoiceTitle ?? invoice.type).toUpperCase(), fontSize: boldFs, bold: true),
+      centerText(documentTitle(invoice, columnLabels), fontSize: boldFs, bold: true),
       sp(),
       pw.SizedBox(height: 3),
       // ── Invoice meta ──

@@ -7871,6 +7871,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get columnLabelsTotalLabel => 'Colonne total';
 
   @override
+  String get documentLabelsSectionTitle => 'Textes du document';
+
+  @override
+  String get documentLabelsNote =>
+      'Imprimés tels quels, ponctuation comprise, sur les modèles PDF intégrés. Les modèles du Marketplace gardent leurs propres textes ; les tickets thermiques ne reprennent que le titre.';
+
+  @override
+  String get documentLabelsTitleLabel => 'Titre de la facture';
+
+  @override
+  String get documentLabelsNumberLabel => 'Texte avant le numéro';
+
+  @override
+  String get documentLabelsBillToLabel => 'Titre du bloc client';
+
+  @override
+  String get documentLabelsColumnsSectionTitle =>
+      'Colonnes du tableau des articles';
+
+  @override
   String get authInstallationIdCopied =>
       'ID d\'installation copié dans le presse-papiers.';
 

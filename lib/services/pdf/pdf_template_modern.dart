@@ -93,9 +93,7 @@ pw.MultiPage buildModernTemplate(
       signatureBytes != null ? pw.MemoryImage(signatureBytes) : null;
   final thankyouNote = thankYouNote;
 
-  final title = (invoice.invoiceTitle?.trim().isNotEmpty ?? false)
-      ? invoice.invoiceTitle!.toUpperCase()
-      : invoice.type.toUpperCase();
+  final title = documentTitle(invoice, columnLabels);
 
   final gstin = company?.gstin ?? '';
   final gstLabel = taxLabel(company?.country);
@@ -241,7 +239,7 @@ pw.MultiPage buildModernTemplate(
               child: pw.Column(
                 crossAxisAlignment: pw.CrossAxisAlignment.start,
                 children: [
-                  pw.Text("BILL TO",
+                  pw.Text(documentLabel(columnLabels, 'billTo'),
                       style: pw.TextStyle(
                           fontSize: style.labelFontSize,
                           fontWeight: pw.FontWeight.bold,
@@ -305,7 +303,7 @@ pw.MultiPage buildModernTemplate(
               children: [
                 if (invoice.pdfNumberText(invoicePrefix, showLeadingZeros: showLeadingZeros) != null)
                   pw.Text(
-                      "#: ${invoice.pdfNumberText(invoicePrefix, showLeadingZeros: showLeadingZeros)}",
+                      "${documentLabel(columnLabels, 'docNumber')} ${invoice.pdfNumberText(invoicePrefix, showLeadingZeros: showLeadingZeros)}",
                       style: pw.TextStyle(
                           fontWeight: pw.FontWeight.bold, fontSize: style.bodyFontSize)),
                 pw.Text(
