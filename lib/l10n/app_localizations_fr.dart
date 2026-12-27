@@ -265,10 +265,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get dashboardRoleUser => 'Utilisateur';
 
   @override
-  String get dashboardSupportTooltip => 'Support';
+  String get dashboardSupportTooltip => 'Assistance';
 
   @override
-  String get buyMeCoffeeLabel => 'Buy me a coffee';
+  String get buyMeCoffeeLabel => 'Offrez-moi un café';
 
   @override
   String get dashboardLogoutTooltip => 'Déconnexion';
@@ -347,7 +347,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get actionRefresh => 'Actualiser';
 
   @override
-  String get helpSearchTooltip => 'Search Help & Settings';
+  String get helpSearchTooltip => 'Rechercher dans l\'aide et les paramètres';
 
   @override
   String dashboardOutOfStockCountLabel(int count) {
@@ -986,7 +986,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String createInvoiceAppBarTitle(String invoiceTypeLabel) {
-    return 'Créer un(e) nouveau/nouvelle $invoiceTypeLabel';
+    return 'Nouveau document : $invoiceTypeLabel';
   }
 
   @override
@@ -1068,7 +1068,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String createInvoiceDetailsHeading(String invoiceTypeLabel) {
-    return 'DÉTAILS DE $invoiceTypeLabel';
+    return 'DÉTAILS : $invoiceTypeLabel';
   }
 
   @override
@@ -1103,7 +1103,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get gstTitleInvoiceCumBillLabel => 'Facture-bordereau de livraison';
 
   @override
-  String get gstTitleCashBillLabel => 'Cash Bill';
+  String get gstTitleCashBillLabel => 'Facture au comptant';
 
   @override
   String get gstTitleCreditNoteLabel => 'Note de crédit';
@@ -1345,7 +1345,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Taux de taxe de chaque produit';
 
   @override
-  String get createInvoiceInterStateLabel => 'Interstate supply (IGST)';
+  String get createInvoiceInterStateLabel => 'Vente inter-États (IGST)';
 
   @override
   String get createInvoicePaymentUpiAccountLabel => 'Compte UPI de paiement';
@@ -1420,7 +1420,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String invoiceMgmtExportToCsvTitle(String type) {
-    return 'Exporter $type au format CSV';
+    return 'Exporter au format CSV : $type';
   }
 
   @override
@@ -1730,12 +1730,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String invoiceMgmtNoFilteredTypeFoundMessage(String type) {
-    return 'Aucun(e) $type trouvé(e)';
+    return 'Aucun document trouvé ($type)';
   }
 
   @override
   String invoiceMgmtCreateFirstTypeMessage(String type) {
-    return 'Créez votre premier(ère) $type pour le/la voir ici';
+    return 'Créez votre premier document ($type) pour le voir ici';
   }
 
   @override
@@ -2023,7 +2023,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get customerMgmtCsvDescStateCode =>
-      'GST state code, e.g. 33 or 33-Tamil Nadu (used when there is no GSTIN)';
+      'Code d\'État GST, ex. 33 ou 33-Tamil Nadu (utilisé en l\'absence de GSTIN)';
 
   @override
   String customerMgmtCsvMaxRowsNote(int max) {
@@ -2091,7 +2091,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String customerMgmtRowDuplicateInFileMessage(int n, int first) {
-    return 'Row $n: same as row $first in this file — skipped';
+    return 'Ligne $n : identique à la ligne $first de ce fichier — ignorée';
   }
 
   @override
@@ -2458,7 +2458,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get productMgmtManufactureDateLabel => 'Date de fabrication';
 
   @override
-  String get productMgmtManufactureNameLabel => 'Manufacturer Name';
+  String get productMgmtManufactureNameLabel => 'Nom du fabricant';
 
   @override
   String get productMgmtSupplierNameLabel => 'Nom du fournisseur';
@@ -2538,11 +2538,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get productMgmtCsvDescUqc =>
-      'GST unit code (UQC), e.g. PCS, KGS; NA for services';
+      'Code d\'unité GST (UQC), ex. PCS, KGS ; NA pour les services';
 
   @override
   String get productMgmtCsvDescGstCategory =>
-      '0% tax only: blank = nil-rated, exempt, or non_gst';
+      'Taxe à 0 % uniquement : vide = taux nul, exempt ou non_gst';
 
   @override
   String get productMgmtCsvDescStorageLocation =>
@@ -2561,7 +2561,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get productMgmtCsvDescManufactureDate => 'Date de fabrication';
 
   @override
-  String get productMgmtCsvDescManufactureName => 'Manufacturer name';
+  String get productMgmtCsvDescManufactureName => 'Nom du fabricant';
 
   @override
   String get productMgmtCsvDescSupplierName => 'Nom du fournisseur';
@@ -2747,14 +2747,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get productMgmtColExpiryDate => 'DATE D\'EXPIRATION';
 
   @override
-  String get productMgmtCustomizeColumnsLabel => 'Customize Product Columns';
+  String get productMgmtCustomizeColumnsLabel =>
+      'Personnaliser les colonnes des produits';
 
   @override
-  String get productMgmtShowColumnsLabel => 'Show Columns';
+  String get productMgmtShowColumnsLabel => 'Colonnes affichées';
 
   @override
   String productMgmtShowColumnsMaxHint(int max) {
-    return 'Show up to $max columns';
+    return 'Afficher jusqu\'à $max colonnes';
   }
 
   @override
@@ -2778,11 +2779,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get productMgmtConfigureAction => 'Configurer';
 
   @override
-  String get customerMgmtDetailsBannerTitle => 'New: Customize customer fields';
+  String get customerMgmtDetailsBannerTitle =>
+      'Nouveau : personnalisez les champs client';
 
   @override
   String get customerMgmtDetailsBannerSubtitle =>
-      'Add shipping address, date of birth, age, gender or your own fields. Settings > Customer Details.';
+      'Ajoutez une adresse de livraison, une date de naissance, un âge, un sexe ou vos propres champs. Paramètres > Informations client.';
 
   @override
   String productMgmtAddNewItemTitle(String type) {
@@ -2970,7 +2972,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportsClosingLabel => 'Solde de clôture';
 
   @override
-  String get reportsCogsColumnLabel => 'COGS';
+  String get reportsCogsColumnLabel => 'Coût des ventes';
 
   @override
   String get reportsConversionRateExplanationBody =>
@@ -3137,7 +3139,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get reportsNavInventoryLabel => 'Inventory';
+  String get reportsNavInventoryLabel => 'Stock';
 
   @override
   String get reportsNavInvoiceStatusLabel => 'Statut des factures';
@@ -3152,40 +3154,42 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportsNavTaxLabel => 'Taxe';
 
   @override
-  String get reportsInventoryBlockedValueLabel => 'Inventory Value Blocked';
+  String get reportsInventoryBlockedValueLabel => 'Valeur du stock immobilisée';
 
   @override
-  String get reportsInventoryPotentialSaleValueLabel => 'Potential Sale Value';
+  String get reportsInventoryPotentialSaleValueLabel =>
+      'Valeur de vente potentielle';
 
   @override
-  String get reportsInventoryLockedProfitLabel => 'Profit Locked in Stock';
+  String get reportsInventoryLockedProfitLabel =>
+      'Bénéfice immobilisé en stock';
 
   @override
-  String get reportsInventoryTotalUnitsLabel => 'Total Units';
+  String get reportsInventoryTotalUnitsLabel => 'Unités au total';
 
   @override
-  String get reportsInventoryProductCountLabel => 'Products Tracked';
+  String get reportsInventoryProductCountLabel => 'Produits suivis';
 
   @override
-  String get reportsInventoryBreakdownTitle => 'Product Breakdown';
+  String get reportsInventoryBreakdownTitle => 'Détail par produit';
 
   @override
-  String get reportsNoInventoryDataMessage => 'No inventory data';
+  String get reportsNoInventoryDataMessage => 'Aucune donnée de stock';
 
   @override
-  String get reportsInventoryProductColumnLabel => 'Product';
+  String get reportsInventoryProductColumnLabel => 'Produit';
 
   @override
   String get reportsInventoryStockColumnLabel => 'Stock';
 
   @override
-  String get reportsInventoryPurchasePriceColumnLabel => 'Purchase Price';
+  String get reportsInventoryPurchasePriceColumnLabel => 'Prix d\'achat';
 
   @override
-  String get reportsInventoryStockValueColumnLabel => 'Stock Value';
+  String get reportsInventoryStockValueColumnLabel => 'Valeur du stock';
 
   @override
-  String get reportsInventorySaleValueColumnLabel => 'Sale Value';
+  String get reportsInventorySaleValueColumnLabel => 'Valeur de vente';
 
   @override
   String reportsInventoryExcludedBannerMessage(int count) {
@@ -3193,9 +3197,9 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count items are excluded from inventory value — they\'re services or have unlimited stock tracking on.',
+          '$count articles sont exclus de la valeur du stock : ce sont des services ou leur stock est illimité.',
       one:
-          '1 item is excluded from inventory value — it\'s a service or has unlimited stock tracking on.',
+          '1 article est exclu de la valeur du stock : c\'est un service ou son stock est illimité.',
     );
     return '$_temp0';
   }
@@ -3682,94 +3686,95 @@ class AppLocalizationsFr extends AppLocalizations {
       'Affiche Factures d\'achat et Fournisseurs dans le menu du tableau de bord';
 
   @override
-  String get invoiceSettingsSectionCustomer => 'Customer on Invoice';
+  String get invoiceSettingsSectionCustomer => 'Client sur la facture';
 
   @override
-  String get invoiceSettingsSectionColumns => 'Invoice Columns';
+  String get invoiceSettingsSectionColumns => 'Colonnes de la facture';
 
   @override
   String get invoiceSettingsColumnsSectionHint =>
-      'Choose which columns appear in the invoice PDF items table. Item Name, Price and Total are always shown.';
+      'Choisissez les colonnes du tableau des articles sur le PDF. Le nom de l\'article, le prix et le total sont toujours affichés.';
 
   @override
-  String get invoiceSettingsShowSlNoLabel => 'Sl No column';
+  String get invoiceSettingsShowSlNoLabel => 'Colonne N°';
 
   @override
   String get invoiceSettingsShowSlNoSubtitle =>
-      'Print the serial-number column on A4/Letter invoices';
+      'Imprimer la colonne du numéro de ligne sur les factures A4/Letter';
 
   @override
-  String get invoiceSettingsColumnHsnLabel => 'HSN/SAC column';
+  String get invoiceSettingsColumnHsnLabel => 'Colonne HSN/SAC';
 
   @override
   String get invoiceSettingsColumnHsnSubtitle =>
-      'Print the HSN/SAC code column (HS Code outside India). Hidden when no item on the invoice has a code';
+      'Imprimer la colonne du code HSN/SAC (code SH hors d\'Inde). Masquée si aucun article de la facture n\'a de code';
 
   @override
-  String get invoiceSettingsColumnTaxLabel => 'Show tax column';
+  String get invoiceSettingsColumnTaxLabel => 'Afficher la colonne taxe';
 
   @override
   String get invoiceSettingsColumnTaxSubtitle =>
-      'Show the tax % and amount for each item, for global and per-item tax';
+      'Afficher le taux et le montant de taxe de chaque article, que la taxe soit globale ou par article';
 
   @override
-  String get invoiceSettingsSplitCgstSgstLabel => 'Split CGST / SGST';
+  String get invoiceSettingsSplitCgstSgstLabel => 'Séparer CGST / SGST';
 
   @override
   String get invoiceSettingsSplitCgstSgstSubtitle =>
-      'Split the tax into CGST/SGST, or IGST for interstate (India GST)';
+      'Séparer la taxe en CGST/SGST, ou IGST entre États (GST en Inde)';
 
   @override
-  String get invoiceSettingsColumnRequiredSubtitle => 'Always shown';
+  String get invoiceSettingsColumnRequiredSubtitle => 'Toujours affichée';
 
   @override
-  String get invoiceSettingsColumnItemNameLabel => 'Item Name column';
+  String get invoiceSettingsColumnItemNameLabel => 'Colonne nom de l\'article';
 
   @override
-  String get invoiceSettingsColumnPriceLabel => 'Price / Rate column';
+  String get invoiceSettingsColumnPriceLabel => 'Colonne prix';
 
   @override
-  String get invoiceSettingsColumnTotalLabel => 'Total column';
+  String get invoiceSettingsColumnTotalLabel => 'Colonne total';
 
   @override
   String get invoiceSettingsCustomerSectionHint =>
-      'Choose which customer details print on invoice PDFs and thermal receipts. A field only shows when it\'s enabled and the customer has a value for it. Customer name is always shown.';
+      'Choisissez les informations du client à imprimer sur les PDF et les tickets thermiques. Un champ n\'apparaît que s\'il est activé et rempli pour ce client. Le nom du client est toujours affiché.';
 
   @override
   String get invoiceSettingsShowCustomerBusinessNameLabel =>
-      'Show Business Name';
+      'Afficher le nom de l\'entreprise';
 
   @override
   String get invoiceSettingsShowCustomerBusinessNameSubtitle =>
-      'Print the customer\'s business name under their name';
+      'Imprimer le nom de l\'entreprise du client sous son nom';
 
   @override
-  String get invoiceSettingsShowCustomerAddressLabel => 'Show Address';
+  String get invoiceSettingsShowCustomerAddressLabel => 'Afficher l\'adresse';
 
   @override
   String get invoiceSettingsShowCustomerAddressSubtitle =>
-      'Print the customer\'s address in the Bill To block';
+      'Imprimer l\'adresse du client dans le bloc client';
 
   @override
-  String get invoiceSettingsShowCustomerPhoneLabel => 'Show Phone';
+  String get invoiceSettingsShowCustomerPhoneLabel => 'Afficher le téléphone';
 
   @override
   String get invoiceSettingsShowCustomerPhoneSubtitle =>
-      'Print the customer\'s phone number';
+      'Imprimer le numéro de téléphone du client';
 
   @override
-  String get invoiceSettingsShowCustomerEmailLabel => 'Show Email';
+  String get invoiceSettingsShowCustomerEmailLabel => 'Afficher l\'e-mail';
 
   @override
   String get invoiceSettingsShowCustomerEmailSubtitle =>
-      'Print the customer\'s email address (not shown on thermal receipts)';
+      'Imprimer l\'adresse e-mail du client (absente des tickets thermiques)';
 
   @override
-  String get invoiceSettingsShowCustomerGstinLabel => 'Show GSTIN / Tax ID';
+  String get invoiceSettingsShowCustomerGstinLabel =>
+      'Afficher le GSTIN / N° fiscal';
 
   @override
   String get invoiceSettingsShowCustomerGstinSubtitle =>
-      'Print the customer\'s GSTIN / VAT No when your own tax ID is shown on the PDF (Company Info)';
+      'Imprimer le GSTIN / N° de TVA du client quand votre propre numéro fiscal figure sur le PDF (Infos entreprise)';
 
   @override
   String get invoiceSettingsCustomerFieldsHeader => 'Champs client';
@@ -3937,20 +3942,21 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une colonne par champ personnalisé client, en-tête custom:<nom du champ> (ex. custom:Patient ID)';
 
   @override
-  String get invoiceSettingsShowTimeInPdfLabel => 'Show Time on PDF';
+  String get invoiceSettingsShowTimeInPdfLabel =>
+      'Afficher l\'heure sur le PDF';
 
   @override
   String get invoiceSettingsShowTimeInPdfSubtitle =>
-      'Append the invoice creation time next to the date on PDFs and thermal receipts';
+      'Ajouter l\'heure de création à côté de la date sur les PDF et les tickets thermiques';
 
   @override
-  String get invoiceSettingsTimeFormatLabel => 'Time Format';
+  String get invoiceSettingsTimeFormatLabel => 'Format de l\'heure';
 
   @override
-  String get invoiceSettingsTimeFormat24 => '24-hour (14:30)';
+  String get invoiceSettingsTimeFormat24 => '24 heures (14:30)';
 
   @override
-  String get invoiceSettingsTimeFormat12 => '12-hour (2:30 PM)';
+  String get invoiceSettingsTimeFormat12 => '12 heures (2:30 PM)';
 
   @override
   String get invoiceSettingsPrefixLabel => 'Préfixe de facture';
@@ -4265,18 +4271,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pdfSettingsOrientationPortrait => 'Portrait';
 
   @override
-  String get pdfSettingsOrientationLandscape => 'Landscape';
+  String get pdfSettingsOrientationLandscape => 'Paysage';
 
   @override
-  String get pdfSettingsMetadataColumnsLabel => 'Product metadata columns';
+  String get pdfSettingsMetadataColumnsLabel => 'Colonnes de détails produit';
 
   @override
   String get pdfSettingsMetadataColumnsHint =>
-      'Print product metadata as extra columns in the items table.';
+      'Imprimer les détails du produit dans des colonnes supplémentaires du tableau.';
 
   @override
   String get pdfSettingsMetadataColumnsWarning =>
-      'Metadata columns print on any A4 template (not A5/A6 or thermal receipts). Each one narrows the others — if the table looks cramped, turn a few off, or switch to Landscape in PDF Settings → Orientation. Values are captured when an item is added; editing the product later won\'t change past invoices.';
+      'Ces colonnes s\'impriment sur tous les modèles A4 (pas en A5/A6 ni sur ticket thermique). Chacune réduit les autres : si le tableau est trop serré, désactivez-en ou passez en paysage dans Paramètres PDF → Orientation. Les valeurs sont enregistrées à l\'ajout de l\'article ; modifier le produit ensuite ne change pas les anciennes factures.';
 
   @override
   String get pdfSettingsItemLayoutLabel => 'Disposition des articles';
@@ -4384,7 +4390,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'En-tête audacieux avec un style contemporain';
 
   @override
-  String get pdfTemplateMinimalName => 'Minimal';
+  String get pdfTemplateMinimalName => 'Minimaliste';
 
   @override
   String get pdfTemplateMinimalDescription => 'Simple et sans distraction';
@@ -4898,7 +4904,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get productColumnsMetaManufactureDateLabel => 'Date de fabrication';
 
   @override
-  String get productColumnsMetaManufactureNameLabel => 'Manufacturer Name';
+  String get productColumnsMetaManufactureNameLabel => 'Nom du fabricant';
 
   @override
   String get productColumnsMetaSupplierNameLabel => 'Nom du fournisseur';
@@ -4942,13 +4948,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsNavProductDetailsLabel => 'Détails produit';
 
   @override
-  String get settingsNavCustomerDetailsLabel => 'Customer Details';
+  String get settingsNavCustomerDetailsLabel => 'Informations client';
 
   @override
-  String get customerDetailsScreenTitle => 'Customize Customer Details';
+  String get customerDetailsScreenTitle =>
+      'Personnaliser les informations client';
 
   @override
-  String get customerDetailsSavedMessage => 'Customer details saved.';
+  String get customerDetailsSavedMessage => 'Informations client enregistrées.';
 
   @override
   String get settingsNavCustomizeLabel => 'Personnaliser';
@@ -5358,11 +5365,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get accessibilityPurchaseBillsAdminOnlyLabel =>
-      'Purchase Bills & Suppliers: Admins Only';
+      'Factures d\'achat et fournisseurs : administrateurs uniquement';
 
   @override
   String get accessibilityPurchaseBillsAdminOnlySubtitle =>
-      'Hides the Purchase Bills and Suppliers menus from non-admin users.';
+      'Masque les menus Factures d\'achat et Fournisseurs aux utilisateurs non administrateurs.';
 
   @override
   String get cashExchangeCashLabel => 'Espèces';
@@ -6162,533 +6169,538 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get invoiceSettingsMetadataColumnsGridClassicNote =>
-      'Note: Metadata columns print on A4 PDF templates only (not A5/A6 or thermal receipts).';
+      'Remarque : ces colonnes s\'impriment uniquement sur les modèles PDF A4 (pas en A5/A6 ni sur ticket thermique).';
 
   @override
   String get invoiceSettingsCustomFieldsPageSupportNote =>
-      'Custom fields print on every PDF template except thermal receipts.';
+      'Les champs personnalisés s\'impriment sur tous les modèles PDF, sauf les tickets thermiques.';
 
   @override
-  String get docTypeCreditNote => 'Credit Note';
+  String get docTypeCreditNote => 'Avoir';
 
   @override
-  String get docTypeDebitNote => 'Debit Note';
+  String get docTypeDebitNote => 'Note de débit';
 
   @override
   String returnScreenTitleReturnItems(String number) {
-    return 'Return Items — $number';
+    return 'Retour d\'articles — $number';
   }
 
   @override
   String returnScreenTitleSalesReturn(String number) {
-    return 'Credit Note (Sales Return) — $number';
+    return 'Avoir (retour de marchandise) — $number';
   }
 
   @override
   String returnSelectedCount(int count, String amount) {
-    return '$count items · $amount';
+    return '$count articles · $amount';
   }
 
   @override
-  String get returnSearchHint => 'Search product or HSN';
+  String get returnSearchHint => 'Rechercher un produit ou un code HSN';
 
   @override
-  String get returnAllButton => 'Return all';
+  String get returnAllButton => 'Tout retourner';
 
   @override
-  String get returnOnlySelectedChip => 'Only selected';
+  String get returnOnlySelectedChip => 'Sélection uniquement';
 
   @override
-  String get returnColProduct => 'Product';
+  String get returnColProduct => 'Produit';
 
   @override
-  String get returnColSold => 'Sold';
+  String get returnColSold => 'Vendu';
 
   @override
-  String get returnColReturned => 'Returned';
+  String get returnColReturned => 'Retourné';
 
   @override
-  String get returnColLeft => 'Left';
+  String get returnColLeft => 'Restant';
 
   @override
-  String get returnColToStock => 'To stock';
+  String get returnColToStock => 'En stock';
 
   @override
-  String get returnDetailsSection => 'Totals, reason & settlement';
+  String get returnDetailsSection => 'Totaux, motif et règlement';
 
   @override
-  String get returnDiscardTitle => 'Discard this return?';
+  String get returnDiscardTitle => 'Abandonner ce retour ?';
 
   @override
-  String get returnDiscardBody => 'The quantities you entered will be lost.';
+  String get returnDiscardBody => 'Les quantités saisies seront perdues.';
 
   @override
-  String get returnVoidNoteTooltip => 'Void this note';
+  String get returnVoidNoteTooltip => 'Annuler cette note';
 
   @override
   String returnCustomerLabel(String name) {
-    return 'Customer: $name';
+    return 'Client : $name';
   }
 
   @override
   String returnLineSold(String qty) {
-    return 'Sold $qty';
+    return 'Vendu $qty';
   }
 
   @override
   String returnLineReturned(String qty) {
-    return 'returned $qty';
+    return 'retourné $qty';
   }
 
   @override
   String returnLineLeft(String qty) {
-    return 'left $qty';
+    return 'restant $qty';
   }
 
   @override
-  String get returnFieldReturn => 'Return';
+  String get returnFieldReturn => 'Retour';
 
   @override
-  String get returnToStockTooltip => 'Return to stock';
+  String get returnToStockTooltip => 'Remettre en stock';
 
   @override
-  String get returnSubtotalLabel => 'Return subtotal';
+  String get returnSubtotalLabel => 'Sous-total du retour';
 
   @override
-  String get returnTotalLabel => 'Credit note total';
+  String get returnTotalLabel => 'Total de l\'avoir';
 
   @override
-  String get returnReasonLabel => 'Reason';
+  String get returnReasonLabel => 'Motif';
 
   @override
-  String get returnReasonNoteLabel => 'Reason note (optional)';
+  String get returnReasonNoteLabel => 'Précision (facultatif)';
 
   @override
-  String get returnReasonDamaged => 'Damaged / defective';
+  String get returnReasonDamaged => 'Endommagé / défectueux';
 
   @override
-  String get returnReasonWrongItem => 'Wrong item delivered';
+  String get returnReasonWrongItem => 'Mauvais article livré';
 
   @override
-  String get returnReasonNotRequired => 'Not required';
+  String get returnReasonNotRequired => 'Plus nécessaire';
 
   @override
-  String get returnReasonQualityIssue => 'Quality issue';
+  String get returnReasonQualityIssue => 'Problème de qualité';
 
   @override
-  String get returnReasonOther => 'Other';
+  String get returnReasonOther => 'Autre';
 
   @override
-  String get returnReasonPriceRevision => 'Price revision';
+  String get returnReasonPriceRevision => 'Révision de prix';
 
   @override
-  String get returnReasonGoodsReturned => 'Goods returned';
+  String get returnReasonGoodsReturned => 'Marchandise retournée';
 
   @override
-  String get returnReasonBillingCorrection => 'Billing correction';
+  String get returnReasonBillingCorrection => 'Correction de facturation';
 
   @override
-  String get returnReasonGoodwill => 'Goodwill / discount';
+  String get returnReasonGoodwill => 'Geste commercial / remise';
 
   @override
-  String get returnSettlementLabel => 'Settlement';
+  String get returnSettlementLabel => 'Règlement';
 
   @override
   String returnSettlementReduceInvoice(String amount) {
-    return 'Reduce invoice balance (owes $amount)';
+    return 'Réduire le solde de la facture (dû : $amount)';
   }
 
   @override
-  String get returnSettlementRefundNow => 'Refund now';
+  String get returnSettlementRefundNow => 'Rembourser maintenant';
 
   @override
-  String get returnSettlementRefundCash => 'Refund now (cash)';
+  String get returnSettlementRefundCash => 'Rembourser maintenant (espèces)';
 
   @override
-  String get returnSettlementKeepCredit => 'Keep as customer credit';
+  String get returnSettlementKeepCredit => 'Garder en crédit client';
 
   @override
-  String get returnRefundMethodLabel => 'Refund method';
+  String get returnRefundMethodLabel => 'Mode de remboursement';
 
   @override
-  String get returnValidationNoQty => 'Enter a quantity for at least one line.';
+  String get returnValidationNoQty =>
+      'Saisissez une quantité pour au moins une ligne.';
 
   @override
   String returnValidationMaxQty(String product, String qty) {
-    return '$product: cannot return more than $qty.';
+    return '$product : retour maximum $qty.';
   }
 
   @override
   String returnCreatedMessage(String amount) {
-    return 'Credit note created for $amount.';
+    return 'Avoir de $amount créé.';
   }
 
   @override
   String returnCreateError(String error) {
-    return 'Could not create credit note: $error';
+    return 'Impossible de créer l\'avoir : $error';
   }
 
   @override
-  String get returnPrintVoucher => 'Refund voucher';
+  String get returnPrintVoucher => 'Bon de remboursement';
 
   @override
-  String get returnsBannerTitle => 'New: Product returns';
+  String get returnsBannerTitle => 'Nouveau : retours de produits';
 
   @override
   String get returnsBannerSubtitle =>
-      'Use “Return Items” in an invoice\'s menu to take goods back, refund the customer or keep it as credit. Advanced Credit / Debit Notes can be turned on in Settings → Accessibility.';
+      'Utilisez « Retour d\'articles » dans le menu d\'une facture pour reprendre des marchandises, rembourser le client ou garder un crédit. Les avoirs et notes de débit avancés s\'activent dans Paramètres → Accessibilité.';
 
   @override
-  String get returnNotePdfTooltip => 'Note PDF';
+  String get returnNotePdfTooltip => 'PDF de la note';
 
   @override
-  String get actionPrintRefundVoucher => 'Refund vouchers';
+  String get actionPrintRefundVoucher => 'Bons de remboursement';
 
   @override
   String get returnNoRefundsMessage =>
-      'No refunds recorded for this credit note';
+      'Aucun remboursement enregistré pour cet avoir';
 
   @override
-  String get returnPickRefundTitle => 'Refund vouchers';
+  String get returnPickRefundTitle => 'Bons de remboursement';
 
   @override
-  String get returnCreateButton => 'Create';
+  String get returnCreateButton => 'Créer';
 
   @override
-  String get returnAgainstInvoiceLabel => 'Against invoice # (optional)';
+  String get returnAgainstInvoiceLabel => 'Facture concernée n° (facultatif)';
 
   @override
-  String get returnAgainstReceiptLabel => 'Against receipt #';
+  String get returnAgainstReceiptLabel => 'Reçu concerné n°';
 
   @override
   String returnApplyCreditAction(String amount) {
-    return 'Apply $amount credit';
+    return 'Utiliser $amount de crédit';
   }
 
   @override
-  String get returnCreditAppliedMessage => 'Customer credit applied.';
+  String get returnCreditAppliedMessage => 'Crédit client utilisé.';
 
   @override
-  String get returnNotesSectionTitle => 'Credit / Debit Notes';
+  String get returnNotesSectionTitle => 'Avoirs / notes de débit';
 
   @override
   String returnCreditFromNote(String note, String amount) {
-    return 'From Credit Note #$note: $amount';
+    return 'De l\'avoir n° $note : $amount';
   }
 
   @override
   String returnCreditFromNoteAgainst(
       String note, String invoice, String amount) {
-    return 'From Credit Note #$note (against #$invoice): $amount';
+    return 'De l\'avoir n° $note (sur n° $invoice) : $amount';
   }
 
   @override
   String returnAgainstInvoiceShort(String number) {
-    return 'Against #$number';
+    return 'Sur n° $number';
   }
 
   @override
   String returnAgainstInvoiceNotFound(String number) {
-    return 'Invoice #$number not found for this customer';
+    return 'Facture n° $number introuvable pour ce client';
   }
 
   @override
-  String get returnPickInvoiceTitle => 'Select invoice';
+  String get returnPickInvoiceTitle => 'Choisir une facture';
 
   @override
-  String get returnPickInvoiceSearchHint => 'Search invoice number';
+  String get returnPickInvoiceSearchHint => 'Rechercher un numéro de facture';
 
   @override
-  String get returnPickInvoiceEmpty => 'No invoices for this customer';
+  String get returnPickInvoiceEmpty => 'Aucune facture pour ce client';
 
   @override
-  String get returnSelectCustomerFirst => 'Select a customer first';
+  String get returnSelectCustomerFirst => 'Choisissez d\'abord un client';
 
   @override
-  String get productFormDuplicateTitle => 'Product already exists';
+  String get productFormDuplicateTitle => 'Ce produit existe déjà';
 
   @override
   String productFormDuplicateMessage(String name) {
-    return 'A product named \"$name\" already exists. Create another one anyway?';
+    return 'Un produit nommé « $name » existe déjà. En créer un autre quand même ?';
   }
 
   @override
-  String get productFormCreateAnywayButton => 'Create anyway';
+  String get productFormCreateAnywayButton => 'Créer quand même';
 
   @override
-  String get supplierMgmtSaveCsvDialogTitle => 'Save suppliers CSV';
+  String get supplierMgmtSaveCsvDialogTitle =>
+      'Enregistrer le CSV des fournisseurs';
 
   @override
-  String get supplierMgmtImportCsvTitle => 'Import suppliers from CSV';
+  String get supplierMgmtImportCsvTitle =>
+      'Importer des fournisseurs depuis un CSV';
 
   @override
   String supplierMgmtImportCsvHelp(int max) {
-    return 'Columns: name (required), business_name, phone, email, address, gstin, notes.\n\nExisting suppliers are matched by GSTIN, phone or email. When updating them, a column missing from the file keeps the stored value. Maximum $max rows.';
+    return 'Colonnes : name (obligatoire), business_name, phone, email, address, gstin, notes.\n\nLes fournisseurs existants sont reconnus par GSTIN, téléphone ou e-mail. Lors de leur mise à jour, une colonne absente du fichier garde la valeur enregistrée. Maximum $max lignes.';
   }
 
   @override
   String supplierMgmtImportSummary(int newCount, int matched) {
-    return '$newCount new · $matched matching existing suppliers';
+    return '$newCount nouveaux · $matched correspondent à des fournisseurs existants';
   }
 
   @override
-  String get supplierMgmtUpdateMatchedLabel => 'Update matching suppliers';
+  String get supplierMgmtUpdateMatchedLabel =>
+      'Mettre à jour les fournisseurs correspondants';
 
   @override
   String supplierMgmtImportedMessage(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Imported $count suppliers',
-      one: 'Imported 1 supplier',
+      other: '$count fournisseurs importés',
+      one: '1 fournisseur importé',
     );
     return '$_temp0';
   }
 
   @override
-  String get productFormDuplicateSkuTitle => 'SKU already used';
+  String get productFormDuplicateSkuTitle => 'SKU déjà utilisé';
 
   @override
   String productFormDuplicateSkuMessage(String sku, String name) {
-    return 'SKU \"$sku\" is already used by \"$name\". Save anyway?';
+    return 'Le SKU « $sku » est déjà utilisé par « $name ». Enregistrer quand même ?';
   }
 
   @override
   String get productMgmtCsvDuplicateSkuLabel =>
-      'Duplicate SKU codes (will still be imported)';
+      'Codes SKU en double (importés quand même)';
 
   @override
   String productMgmtCsvDuplicateSkuLine(
       String name, String sku, String others) {
-    return '$name: SKU \"$sku\" also used by $others';
+    return '$name : SKU « $sku » aussi utilisé par $others';
   }
 
   @override
-  String get productFormNewProductButton => 'New product';
+  String get productFormNewProductButton => 'Nouveau produit';
 
   @override
   String get productFormPurchaseStockHelper =>
-      'Opening stock. Finalizing this purchase bill adds the purchased quantity on top.';
+      'Stock initial. La finalisation de cette facture d\'achat y ajoute la quantité achetée.';
 
   @override
-  String get invoiceDraftBadge => 'DRAFT';
+  String get invoiceDraftBadge => 'BROUILLON';
 
   @override
-  String get createInvoiceStockShortTitle => 'Not enough stock';
+  String get createInvoiceStockShortTitle => 'Stock insuffisant';
 
   @override
   String get createInvoiceStockShortMessage =>
-      'Some items have less stock than this invoice needs:';
+      'Certains articles ont moins de stock que nécessaire :';
 
   @override
   String createInvoiceStockShortLine(
       String product, String available, String needed, String short) {
-    return '$product: in stock $available, on invoice $needed (short by $short)';
+    return '$product : en stock $available, sur la facture $needed (manque $short)';
   }
 
   @override
   String get createInvoiceStockShortFooter =>
-      'If you save, stock will go below zero.';
+      'Si vous enregistrez, le stock deviendra négatif.';
 
   @override
-  String get createInvoiceGoBackButton => 'Go back';
+  String get createInvoiceGoBackButton => 'Retour';
 
   @override
-  String get createInvoiceSaveAnywayButton => 'Save anyway';
+  String get createInvoiceSaveAnywayButton => 'Enregistrer quand même';
 
   @override
-  String get createInvoiceSaveDraftButton => 'Save Draft';
+  String get createInvoiceSaveDraftButton => 'Enregistrer le brouillon';
 
   @override
-  String get createInvoiceDraftSavedMessage => 'Draft saved';
+  String get createInvoiceDraftSavedMessage => 'Brouillon enregistré';
 
   @override
   String createInvoiceFinalizeButton(String type) {
-    return 'Finalize $type';
+    return 'Finaliser : $type';
   }
 
   @override
   String createInvoiceFinalizedMessage(String type, String number) {
-    return 'Finalized — $type #$number';
+    return 'Finalisé — $type n° $number';
   }
 
   @override
   String get createInvoiceDraftPrintTooltip =>
-      'Finalize the draft to get an invoice number before printing';
+      'Finalisez le brouillon pour obtenir un numéro avant d\'imprimer';
 
   @override
   String get createInvoiceLockedByCreditNotes =>
-      'This invoice has credit notes, so customer, items, extra costs, discount and tax are locked. Void the credit notes to change them.';
+      'Cette facture a des avoirs : client, articles, frais, remise et taxe sont verrouillés. Annulez les avoirs pour les modifier.';
 
   @override
   String returnNothingLeft(String number) {
-    return 'Everything on invoice #$number has already been returned.';
+    return 'Tous les articles de la facture n° $number ont déjà été retournés.';
   }
 
   @override
   String invoiceMgmtDebitNoteRestoreBlocked(String number) {
-    return 'Invoice #$number is declined or in trash, so this note can\'t be restored.';
+    return 'La facture n° $number est refusée ou dans la corbeille : cette note ne peut pas être restaurée.';
   }
 
   @override
   String invoiceMgmtHasCreditNotesMessage(String number) {
-    return 'Invoice #$number has credit or debit notes. Void its credit notes and trash its debit notes first.';
+    return 'La facture n° $number a des avoirs ou des notes de débit. Annulez d\'abord ses avoirs et mettez ses notes de débit à la corbeille.';
   }
 
   @override
   String invoiceMgmtDeclineHasCreditNotesMessage(String number) {
-    return 'Invoice #$number has credit or debit notes. Void its credit notes and trash its debit notes before declining.';
+    return 'La facture n° $number a des avoirs ou des notes de débit. Annulez ses avoirs et mettez ses notes de débit à la corbeille avant de la refuser.';
   }
 
   @override
   String invoiceMgmtHasDraftNotesMessage(String number) {
-    return 'Invoice #$number has a draft credit or debit note. Finalize or trash it from the Credit Notes / Debit Notes tab first.';
+    return 'La facture n° $number a un avoir ou une note de débit en brouillon. Finalisez-le ou mettez-le à la corbeille depuis l\'onglet Avoirs / Notes de débit.';
   }
 
   @override
-  String get createInvoiceFinalizeDateTitle => 'Use today\'s date?';
+  String get createInvoiceFinalizeDateTitle =>
+      'Utiliser la date d\'aujourd\'hui ?';
 
   @override
   String createInvoiceFinalizeDateMessage(String date) {
-    return 'This draft is dated $date. Invoice numbers should follow date order, so finalizing usually takes today\'s date.';
+    return 'Ce brouillon est daté du $date. Les numéros de facture doivent suivre l\'ordre des dates : on prend en général la date du jour.';
   }
 
   @override
   String createInvoiceFinalizeKeepDateButton(String date) {
-    return 'Keep $date';
+    return 'Garder le $date';
   }
 
   @override
-  String get createInvoiceFinalizeUseTodayButton => 'Use today';
+  String get createInvoiceFinalizeUseTodayButton => 'Prendre aujourd\'hui';
 
   @override
   String get returnGstAgainstInvoiceWarning =>
-      'GST: a note for a registered customer should reference the original invoice';
+      'GST : une note pour un client enregistré doit mentionner la facture d\'origine';
 
   @override
   String returnAgainstInvoiceFull(String number) {
-    return 'Against Invoice #$number';
+    return 'Sur la facture n° $number';
   }
 
   @override
   String returnAgainstReceiptFull(String number) {
-    return 'Against Receipt #$number';
+    return 'Sur le reçu n° $number';
   }
 
   @override
-  String get copyToClipboardTooltip => 'Copy';
+  String get copyToClipboardTooltip => 'Copier';
 
   @override
   String copiedToClipboardMessage(String text) {
-    return 'Copied: $text';
+    return 'Copié : $text';
   }
 
   @override
-  String get returnCopyInvoiceNumberTooltip => 'Copy invoice number';
+  String get returnCopyInvoiceNumberTooltip => 'Copier le numéro de facture';
 
   @override
-  String get returnInvoiceNumberCopiedMessage => 'Invoice number copied';
+  String get returnInvoiceNumberCopiedMessage => 'Numéro de facture copié';
 
   @override
-  String get returnCopyNoteNumberTooltip => 'Copy note number';
+  String get returnCopyNoteNumberTooltip => 'Copier le numéro de la note';
 
   @override
-  String get returnNoteNumberCopiedMessage => 'Note number copied';
+  String get returnNoteNumberCopiedMessage => 'Numéro de la note copié';
 
   @override
   String returnBadgeCreditNote(String amount) {
-    return 'CN −$amount';
+    return 'Avoir −$amount';
   }
 
   @override
   String returnBadgeDebitNote(String amount) {
-    return 'DN +$amount';
+    return 'Débit +$amount';
   }
 
   @override
-  String get returnSettledCustomerCredit => 'Kept as customer credit';
+  String get returnSettledCustomerCredit => 'Gardé en crédit client';
 
   @override
-  String get returnSettledRefund => 'Refunded';
+  String get returnSettledRefund => 'Remboursé';
 
   @override
-  String get returnSettledReduceInvoice => 'Reduced this invoice\'s balance';
+  String get returnSettledReduceInvoice => 'Déduit du solde de cette facture';
 
   @override
   String get returnApplyCreditToInvoiceLabel =>
-      'Apply customer credit to this invoice';
+      'Utiliser le crédit client sur cette facture';
 
   @override
   String returnCreditAvailableLabel(String amount) {
-    return 'Credit available: $amount';
+    return 'Crédit disponible : $amount';
   }
 
   @override
-  String get returnApplyCustomerCreditAction => 'Apply customer credit';
+  String get returnApplyCustomerCreditAction => 'Utiliser le crédit client';
 
   @override
   String get returnNoCustomerCreditMessage =>
-      'This customer has no credit available.';
+      'Ce client n\'a aucun crédit disponible.';
 
   @override
   String returnApplyCreditConfirmBody(String amount, String number) {
-    return 'Apply $amount of this customer\'s credit to $number?';
+    return 'Utiliser $amount du crédit de ce client sur $number ?';
   }
 
   @override
   String returnCreditApplyErrorMessage(String error) {
-    return 'Could not apply credit: $error';
+    return 'Impossible d\'utiliser le crédit : $error';
   }
 
   @override
   String refundDialogTitle(String number) {
-    return 'Refund — $number';
+    return 'Remboursement — $number';
   }
 
   @override
   String refundAvailableCredit(String amount) {
-    return 'Available credit: $amount';
+    return 'Crédit disponible : $amount';
   }
 
   @override
-  String get refundAmountLabel => 'Amount';
+  String get refundAmountLabel => 'Montant';
 
   @override
-  String get refundMethodLabel => 'Method';
+  String get refundMethodLabel => 'Mode';
 
   @override
-  String get refundNotesLabel => 'Notes (optional)';
+  String get refundNotesLabel => 'Notes (facultatif)';
 
   @override
-  String get refundRecordButton => 'Record';
+  String get refundRecordButton => 'Enregistrer';
 
   @override
   String refundValidationRange(String max) {
-    return 'Enter an amount between 0 and $max.';
+    return 'Saisissez un montant entre 0 et $max.';
   }
 
   @override
   String refundRecordedMessage(String amount) {
-    return 'Refund of $amount recorded.';
+    return 'Remboursement de $amount enregistré.';
   }
 
   @override
   String refundRecordError(String error) {
-    return 'Could not record refund: $error';
+    return 'Impossible d\'enregistrer le remboursement : $error';
   }
 
   @override
-  String get returnsSettingTitle => 'Credit / Debit Notes (advanced)';
+  String get returnsSettingTitle => 'Avoirs / notes de débit (avancé)';
 
   @override
   String get returnsSettingSubtitle =>
-      'Adds Credit Notes and Debit Notes screens, debit notes, standalone notes and number prefixes. Returns are always available from the invoice menu.';
+      'Ajoute les écrans Avoirs et Notes de débit, les notes de débit, les notes indépendantes et les préfixes de numéro. Les retours restent toujours disponibles depuis le menu de la facture.';
 
   @override
-  String get creditNotePrefixLabel => 'Credit note prefix';
+  String get creditNotePrefixLabel => 'Préfixe des avoirs';
 
   @override
-  String get debitNotePrefixLabel => 'Debit note prefix';
+  String get debitNotePrefixLabel => 'Préfixe des notes de débit';
 
   @override
   String get deliveryNotesSettingTitle => 'Bons de livraison';
@@ -6723,48 +6735,48 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deliveryNotePrefixLabel => 'Préfixe des bons de livraison';
 
   @override
-  String get quotationPrefixLabel => 'Quotation prefix';
+  String get quotationPrefixLabel => 'Préfixe des devis';
 
   @override
-  String get receiptPrefixLabel => 'Receipt prefix';
+  String get receiptPrefixLabel => 'Préfixe des reçus';
 
   @override
   String get prefixSameAsInvoiceHelper =>
-      'Leave empty to use the invoice prefix';
+      'Laissez vide pour utiliser le préfixe des factures';
 
   @override
-  String get actionReturnItems => 'Return Items';
+  String get actionReturnItems => 'Retour d\'articles';
 
   @override
-  String get actionCreateDebitNote => 'Create Debit Note';
+  String get actionCreateDebitNote => 'Créer une note de débit';
 
   @override
   String get actionCreateCreditNoteSalesReturn =>
-      'Create Credit Note (Sales Return)';
+      'Créer un avoir (retour de marchandise)';
 
   @override
-  String get actionRefund => 'Refund';
+  String get actionRefund => 'Rembourser';
 
   @override
-  String get actionCancelVoid => 'Cancel / Void';
+  String get actionCancelVoid => 'Annuler le document';
 
   @override
-  String get voidCreditNoteTitle => 'Cancel this credit note?';
+  String get voidCreditNoteTitle => 'Annuler cet avoir ?';
 
   @override
   String voidCreditNoteBody(String number) {
-    return 'Reverses the restock and settlement for $number and moves it to trash. Blocked if any of its credit was already applied to an invoice or refunded.';
+    return 'Annule la remise en stock et le règlement de $number et le met à la corbeille. Impossible si une partie du crédit a déjà été utilisée sur une facture ou remboursée.';
   }
 
   @override
-  String get voidCreditNoteKeep => 'Keep';
+  String get voidCreditNoteKeep => 'Garder';
 
   @override
-  String get creditNoteCancelledMessage => 'Credit note cancelled.';
+  String get creditNoteCancelledMessage => 'Avoir annulé.';
 
   @override
   String creditNoteCancelError(String error) {
-    return 'Could not cancel: $error';
+    return 'Impossible d\'annuler : $error';
   }
 
   @override
@@ -6801,29 +6813,30 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get gstPrefixTooLongWarning =>
-      'GST: prefix + 8-digit number must be 16 characters or less (max 7 prefix characters)';
+      'GST : préfixe + numéro à 8 chiffres ne doivent pas dépasser 16 caractères (7 caractères maximum pour le préfixe)';
 
   @override
-  String get gstHsnFormatWarning => 'GST: HSN/SAC should be 4, 6 or 8 digits';
+  String get gstHsnFormatWarning =>
+      'GST : le code HSN/SAC doit avoir 4, 6 ou 8 chiffres';
 
   @override
   String get chargeTaxableLabel => 'Taxable';
 
   @override
-  String get gstStateLabel => 'State (GST)';
+  String get gstStateLabel => 'État (GST)';
 
   @override
-  String get gstStateNotSetLabel => 'Not set';
+  String get gstStateNotSetLabel => 'Non défini';
 
   @override
-  String get createInvoicePlaceOfSupplyLabel => 'Place of Supply';
+  String get createInvoicePlaceOfSupplyLabel => 'Lieu de livraison';
 
   @override
   String get createInvoiceReverseChargeLabel =>
-      'Reverse charge (tax paid by buyer)';
+      'Autoliquidation (taxe payée par l\'acheteur)';
 
   @override
-  String get productUqcLabel => 'GST unit (UQC)';
+  String get productUqcLabel => 'Unité GST (UQC)';
 
   @override
   String productUqcAuto(String code) {
@@ -6834,46 +6847,46 @@ class AppLocalizationsFr extends AppLocalizations {
   String get productUqcAutoUnknown => 'Auto (OTH-OTHERS)';
 
   @override
-  String get productGstTypeLabel => 'GST type (0% items)';
+  String get productGstTypeLabel => 'Type GST (articles à 0 %)';
 
   @override
-  String get productGstTypeNil => 'Nil-rated';
+  String get productGstTypeNil => 'Taux nul';
 
   @override
   String get productGstTypeExempt => 'Exempt';
 
   @override
-  String get productGstTypeNonGst => 'Non-GST';
+  String get productGstTypeNonGst => 'Hors GST';
 
   @override
-  String get chargeInclTaxSuffix => 'incl. tax';
+  String get chargeInclTaxSuffix => 'taxe comprise';
 
   @override
   String get invoiceSettingsChargesTaxLabel =>
-      'Taxable charges (freight, packing…)';
+      'Frais taxables (transport, emballage…)';
 
   @override
   String get invoiceSettingsChargesTaxSubtitle =>
-      'Whether the amount typed for a taxable charge already includes tax. Applies to charges added from now on — saved invoices don\'t change.';
+      'Indique si le montant saisi pour des frais taxables comprend déjà la taxe. S\'applique aux frais ajoutés à partir de maintenant ; les factures enregistrées ne changent pas.';
 
   @override
-  String get invoiceSettingsChargesTaxExtra => 'Tax extra';
+  String get invoiceSettingsChargesTaxExtra => 'Taxe en plus';
 
   @override
-  String get invoiceSettingsChargesTaxIncluded => 'Tax included';
+  String get invoiceSettingsChargesTaxIncluded => 'Taxe comprise';
 
   @override
   String get chargeTaxableTooltip =>
-      'Tax is added on this charge (freight, packing…). Turn off for pure-agent reimbursements paid on the buyer\'s behalf at actual cost.';
+      'La taxe est ajoutée à ces frais (transport, emballage…). Désactivez pour les débours payés au nom de l\'acheteur et refacturés au coût réel.';
 
   @override
   String gstInvalidB2bGstinWarning(String customers) {
-    return 'Invalid GSTIN format on B2B invoices for: $customers. GSTR-1 will reject these — fix the customer GSTIN and re-save those invoices.';
+    return 'Format de GSTIN invalide sur les factures B2B de : $customers. GSTR-1 les rejettera : corrigez le GSTIN du client et enregistrez à nouveau ces factures.';
   }
 
   @override
   String get gstMissingB2bHsnWarning =>
-      'Some B2B invoice items or taxable charges have no HSN/SAC (shown as —). HSN is mandatory for B2B in GSTR-1 — add it to those invoices, their products and charges before filing.';
+      'Certains articles ou frais taxables de factures B2B n\'ont pas de code HSN/SAC (affiché —). Le code HSN est obligatoire pour le B2B dans GSTR-1 : ajoutez-le aux factures, produits et frais concernés avant la déclaration.';
 
   @override
   String get reportsCgstSgstLabel => 'CGST + SGST';
@@ -6882,339 +6895,342 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportsIgstLabel => 'IGST';
 
   @override
-  String get reportsHsnSummaryTitle => 'HSN summary (GSTR-1 Table 12)';
+  String get reportsHsnSummaryTitle => 'Récapitulatif HSN (GSTR-1 tableau 12)';
 
   @override
   String get reportsDocumentsIssuedTitle =>
-      'Documents issued (GSTR-1 Table 13)';
+      'Documents émis (GSTR-1 tableau 13)';
 
   @override
-  String get reportsHsnSummaryTab => 'HSN summary';
+  String get reportsHsnSummaryTab => 'Récapitulatif HSN';
 
   @override
   String get reportsDocumentsIssuedTab => 'Documents';
 
   @override
-  String get reportsHsnSearchHint => 'Search HSN…';
+  String get reportsHsnSearchHint => 'Rechercher un code HSN…';
 
   @override
-  String get reportsPaymentStatusTab => 'Payment status';
+  String get reportsPaymentStatusTab => 'Statut des paiements';
 
   @override
-  String get reportsAgingSummaryTab => 'Aging summary';
+  String get reportsAgingSummaryTab => 'Résumé des échéances';
 
   @override
-  String get reportsAgedInvoicesTab => 'Aged invoices';
+  String get reportsAgedInvoicesTab => 'Factures en retard';
 
   @override
   String get reportsGstr1Tab => 'GSTR-1';
 
   @override
-  String get reportsGstr1Title => 'GSTR-1 export';
+  String get reportsGstr1Title => 'Export GSTR-1';
 
   @override
   String get reportsGstr1Subtitle =>
-      'Excel in the GST Offline Tool format — import it in the Offline Tool to create the GSTR-1 JSON, or share it with your CA.';
+      'Excel au format de l\'outil GST hors ligne : importez-le dans cet outil pour créer le JSON GSTR-1, ou transmettez-le à votre comptable.';
 
   @override
-  String get gstr1Monthly => 'Monthly';
+  String get gstr1Monthly => 'Mensuel';
 
   @override
-  String get gstr1Quarterly => 'Quarterly';
+  String get gstr1Quarterly => 'Trimestriel';
 
   @override
   String get gstr1CompanyGstinMissing =>
-      'Add a valid company GSTIN in Settings → Company Info to export GSTR-1.';
+      'Ajoutez un GSTIN valide dans Paramètres → Infos entreprise pour exporter GSTR-1.';
 
   @override
   String get gstr1SectionLabel => 'Section';
 
   @override
-  String get gstr1RowsLabel => 'Rows';
+  String get gstr1RowsLabel => 'Lignes';
 
   @override
-  String get gstr1NotesRegistered => 'Credit/debit notes — registered';
+  String get gstr1NotesRegistered => 'Avoirs / notes de débit — enregistrés';
 
   @override
-  String get gstr1NotesUnregistered => 'Credit/debit notes — unregistered';
+  String get gstr1NotesUnregistered =>
+      'Avoirs / notes de débit — non enregistrés';
 
   @override
-  String get gstr1NilExempt => 'Nil / exempt / non-GST';
+  String get gstr1NilExempt => 'Taux nul / exempt / hors GST';
 
   @override
   String gstr1ExcludedTitle(int count) {
-    return 'Not included ($count)';
+    return 'Non inclus ($count)';
   }
 
   @override
   String gstr1WarningsTitle(int count) {
-    return 'Check before filing ($count)';
+    return 'À vérifier avant la déclaration ($count)';
   }
 
   @override
   String gstr1MoreIssues(int count) {
-    return '…and $count more';
+    return '…et $count de plus';
   }
 
   @override
-  String get gstr1IssueNonInr => 'Not in INR — exports aren\'t supported';
+  String get gstr1IssueNonInr =>
+      'Pas en INR — les exportations ne sont pas prises en charge';
 
   @override
   String get gstr1IssueMissingPos =>
-      'No place of supply — set it on the invoice';
+      'Pas de lieu de livraison — indiquez-le sur la facture';
 
   @override
-  String get gstr1IssueInvalidGstin => 'Customer GSTIN format is invalid';
+  String get gstr1IssueInvalidGstin =>
+      'Le format du GSTIN du client est invalide';
 
   @override
-  String get gstr1IssueMissingHsn => 'Item without HSN/SAC on a B2B document';
+  String get gstr1IssueMissingHsn => 'Article sans HSN/SAC sur un document B2B';
 
   @override
   String gstr1IssueUnusualRate(String rate) {
-    return 'Rate $rate% is not a GST rate';
+    return 'Le taux $rate % n\'est pas un taux GST';
   }
 
   @override
   String get gstr1IssueInvoiceDiscount =>
-      'Invoice discount — taxable value is reported before the discount, as printed';
+      'Remise sur la facture — la valeur taxable est déclarée avant la remise, comme imprimé';
 
   @override
   String gstr1IssueNegativeB2cs(String pos, String rate) {
-    return 'B2C small total is negative for $pos at $rate%';
+    return 'Le total B2C (petits montants) est négatif pour $pos à $rate %';
   }
 
   @override
   String get gstr1IncludeRegister =>
-      'Include an Invoices sheet (list of documents, for your CA)';
+      'Inclure une feuille Factures (liste des documents, pour votre comptable)';
 
   @override
-  String get gstr1ExportExcel => 'Export Excel';
+  String get gstr1ExportExcel => 'Exporter en Excel';
 
   @override
-  String get purchaseBillDueDateLabel => 'Due date (optional)';
+  String get purchaseBillDueDateLabel => 'Date d\'échéance (facultatif)';
 
   @override
-  String get purchaseBillReverseChargeLabel => 'Reverse charge';
+  String get purchaseBillReverseChargeLabel => 'Autoliquidation';
 
   @override
   String get purchaseBillRcmTaxLabel =>
-      'Tax (reverse charge — you pay, not in total)';
+      'Taxe (autoliquidation — à votre charge, hors total)';
 
   @override
-  String get reportsNavPurchasesLabel => 'Purchases';
+  String get reportsNavPurchasesLabel => 'Achats';
 
   @override
   String get reportsGstr3bTab => 'GSTR-3B';
 
   @override
-  String get gstr3bTitle => 'GSTR-3B summary';
+  String get gstr3bTitle => 'Récapitulatif GSTR-3B';
 
   @override
   String get gstr3bSubtitle =>
-      'Figures to enter on the GST portal (GSTR-3B has no upload file). Sales match the GSTR-1 tab; input tax credit comes from purchase bills.';
+      'Chiffres à saisir sur le portail GST (GSTR-3B n\'a pas de fichier à importer). Les ventes correspondent à l\'onglet GSTR-1 ; le crédit de taxe vient des factures d\'achat.';
 
   @override
-  String get gstr3bNature => 'Nature of supplies';
+  String get gstr3bNature => 'Nature des opérations';
 
   @override
-  String get gstr3b31Title =>
-      '3.1 Outward supplies and inward supplies liable to reverse charge';
+  String get gstr3b31Title => '3.1 Ventes et achats soumis à autoliquidation';
 
   @override
   String get gstr3bOutwardTaxable =>
-      '(a) Outward taxable supplies (other than zero rated, nil rated and exempted)';
+      '(a) Ventes taxables (hors taux zéro, taux nul et exemptées)';
 
   @override
-  String get gstr3bZeroRated => '(b) Outward taxable supplies (zero rated)';
+  String get gstr3bZeroRated => '(b) Ventes taxables (taux zéro)';
 
   @override
-  String get gstr3bNilExempt =>
-      '(c) Other outward supplies (nil rated, exempted)';
+  String get gstr3bNilExempt => '(c) Autres ventes (taux nul, exemptées)';
 
   @override
-  String get gstr3bInwardRcm =>
-      '(d) Inward supplies (liable to reverse charge)';
+  String get gstr3bInwardRcm => '(d) Achats (soumis à autoliquidation)';
 
   @override
-  String get gstr3bNonGst => '(e) Non-GST outward supplies';
+  String get gstr3bNonGst => '(e) Ventes hors GST';
 
   @override
   String get gstr3b32Title =>
-      '3.2 Inter-state supplies to unregistered persons';
+      '3.2 Ventes inter-États à des personnes non enregistrées';
 
   @override
-  String get gstr3bPlaceOfSupply => 'Place of supply';
+  String get gstr3bPlaceOfSupply => 'Lieu de livraison';
 
   @override
-  String get gstr3b4Title => '4 Eligible ITC';
+  String get gstr3b4Title => '4 ITC éligible';
 
   @override
-  String get gstr3bItcRcm => 'A(3) Inward supplies liable to reverse charge';
+  String get gstr3bItcRcm => 'A(3) Achats soumis à autoliquidation';
 
   @override
-  String get gstr3bItcOther => 'A(5) All other ITC';
+  String get gstr3bItcOther => 'A(5) Tout autre ITC';
 
   @override
-  String get gstr3bItcNet => 'C Net ITC available';
+  String get gstr3bItcNet => 'C ITC net disponible';
 
   @override
   String get gstr3bNotClaimable =>
-      'Not claimable — purchases without a valid supplier GSTIN (for information)';
+      'Non récupérable — achats sans GSTIN fournisseur valide (pour information)';
 
   @override
   String get gstr3bBlockedNote =>
-      'ITC assumes every bill from a registered supplier is eligible — check blocked credits (Sec 17(5)) before claiming.';
+      'L\'ITC suppose que chaque facture d\'un fournisseur enregistré est éligible : vérifiez les crédits exclus (Sec 17(5)) avant de le réclamer.';
 
   @override
-  String get gstr3b5Title => '5 Exempt, nil rated and non-GST inward supplies';
+  String get gstr3b5Title => '5 Achats exemptés, à taux nul et hors GST';
 
   @override
-  String get gstr3bExemptInward => 'Nil rated / exempt purchases (0% lines)';
+  String get gstr3bExemptInward =>
+      'Achats à taux nul / exemptés (lignes à 0 %)';
 
   @override
-  String get gstr3bInterState => 'Inter-state';
+  String get gstr3bInterState => 'Inter-États';
 
   @override
-  String get gstr3bIntraState => 'Intra-state';
+  String get gstr3bIntraState => 'Dans l\'État';
 
   @override
-  String get gstr3b61Title => '6.1 Payment of tax';
+  String get gstr3b61Title => '6.1 Paiement de la taxe';
 
   @override
-  String get gstr3bPayable => 'Payable';
+  String get gstr3bPayable => 'À payer';
 
   @override
-  String get gstr3bPaidItc => 'Paid via ITC';
+  String get gstr3bPaidItc => 'Payé par ITC';
 
   @override
-  String get gstr3bPaidCash => 'Paid in cash';
+  String get gstr3bPaidCash => 'Payé en espèces';
 
   @override
-  String get gstr3bItcLeft => 'ITC carried forward';
+  String get gstr3bItcLeft => 'ITC reporté';
 
   @override
   String gstr3bSalesIssues(int excluded, int warnings) {
-    return 'Sales: $excluded documents not included, $warnings warnings — see the GSTR-1 tab.';
+    return 'Ventes : $excluded documents non inclus, $warnings avertissements — voir l\'onglet GSTR-1.';
   }
 
   @override
   String gstr3bPurchaseIssues(int count) {
-    return 'Purchases: $count warnings — see Reports → Purchases.';
+    return 'Achats : $count avertissements — voir Rapports → Achats.';
   }
 
   @override
-  String get purchaseRegisterTitle => 'Purchase register';
+  String get purchaseRegisterTitle => 'Registre des achats';
 
   @override
-  String get purchaseRegisterEmpty => 'No purchase bills in this period.';
+  String get purchaseRegisterEmpty =>
+      'Aucune facture d\'achat sur cette période.';
 
   @override
-  String get purchaseRegisterSearchHint => 'Search supplier or bill no…';
+  String get purchaseRegisterSearchHint =>
+      'Rechercher un fournisseur ou un n° de facture…';
 
   @override
-  String get purchaseRegisterBillNoLabel => 'Bill no.';
+  String get purchaseRegisterBillNoLabel => 'N° de facture';
 
   @override
-  String get purchaseRegisterSupplierLabel => 'Supplier';
+  String get purchaseRegisterSupplierLabel => 'Fournisseur';
 
   @override
-  String get purchaseKpiTotal => 'Total purchases';
+  String get purchaseKpiTotal => 'Total des achats';
 
   @override
-  String get purchaseKpiTaxable => 'Taxable value';
+  String get purchaseKpiTaxable => 'Valeur taxable';
 
   @override
-  String get purchaseKpiItc => 'ITC available';
+  String get purchaseKpiItc => 'ITC disponible';
 
   @override
-  String get purchaseKpiNotClaimable => 'Tax not claimable';
+  String get purchaseKpiNotClaimable => 'Taxe non récupérable';
 
   @override
-  String get purchasePayablesTab => 'Payables';
+  String get purchasePayablesTab => 'À payer';
 
   @override
-  String get purchaseSupplierStatementTab => 'Supplier statement';
+  String get purchaseSupplierStatementTab => 'Relevé fournisseur';
 
   @override
-  String get purchaseSelectSupplierHint => 'Select a supplier';
+  String get purchaseSelectSupplierHint => 'Choisir un fournisseur';
 
   @override
-  String get purchaseBilledLabel => 'Billed';
+  String get purchaseBilledLabel => 'Facturé';
 
   @override
   String get gstr3bPurchasesOffNote =>
-      'Purchase Bills are turned off, so input tax credit (tables 4, 5, 3.1(d)) is not included — enable them in Settings → Accessibility, or take ITC from GSTR-2B.';
+      'Les factures d\'achat sont désactivées : le crédit de taxe (tableaux 4, 5, 3.1(d)) n\'est pas inclus. Activez-les dans Paramètres → Accessibilité, ou reprenez l\'ITC de GSTR-2B.';
 
   @override
   String get purchaseApAgingSummaryTitle =>
-      'Payables aging by supplier (as of today)';
+      'Échéancier par fournisseur (à ce jour)';
 
   @override
   String purchaseAgedBillsTitle(int count) {
-    return 'Unpaid bills ($count)';
+    return 'Factures impayées ($count)';
   }
 
   @override
-  String get purchaseNoPayablesMessage => 'No unpaid purchase bills.';
+  String get purchaseNoPayablesMessage => 'Aucune facture d\'achat impayée.';
 
   @override
-  String get purchaseFilterRegistered => 'Registered';
+  String get purchaseFilterRegistered => 'Enregistré';
 
   @override
-  String get purchaseFilterUnregistered => 'Unregistered';
+  String get purchaseFilterUnregistered => 'Non enregistré';
 
   @override
   String get purchaseIssueInvalidGstin =>
-      'Supplier GSTIN format is invalid — no ITC';
+      'Le format du GSTIN du fournisseur est invalide — pas d\'ITC';
 
   @override
   String get purchaseIssueTaxWithoutGstin =>
-      'Tax on a bill without a valid supplier GSTIN — not claimable';
+      'Taxe sur une facture sans GSTIN fournisseur valide — non récupérable';
 
   @override
   String get purchaseBillReverseChargeHint =>
-      'You pay the GST on this purchase (e.g. goods transport, legal fees) — the supplier charged none.';
+      'Vous payez la GST sur cet achat (ex. transport, frais juridiques) — le fournisseur n\'en a pas facturé.';
 
   @override
   String get reportsGstr1PanelNote =>
-      'GSTR-1 and GSTR-3B use their own return period (picked in the tab) and INR invoices only.';
+      'GSTR-1 et GSTR-3B utilisent leur propre période (choisie dans l\'onglet) et uniquement les factures en INR.';
 
   @override
   String get reportsNoDocumentsIssuedMessage =>
-      'No invoices, credit notes or debit notes in this period';
+      'Aucune facture, avoir ou note de débit sur cette période';
 
   @override
   String get reportsGstSupplyTypeLabel => 'Type';
 
   @override
-  String get reportsGstUnitLabel => 'Unit';
+  String get reportsGstUnitLabel => 'Unité';
 
   @override
-  String get reportsGstQtyLabel => 'Qty';
+  String get reportsGstQtyLabel => 'Qté';
 
   @override
-  String get reportsGstDocNatureLabel => 'Nature of document';
+  String get reportsGstDocNatureLabel => 'Nature du document';
 
   @override
-  String get reportsGstFromLabel => 'From';
+  String get reportsGstFromLabel => 'De';
 
   @override
-  String get reportsGstToLabel => 'To';
+  String get reportsGstToLabel => 'À';
 
   @override
   String get reportsGstTotalNumberLabel => 'Total';
 
   @override
-  String get reportsGstCancelledLabel => 'Cancelled';
+  String get reportsGstCancelledLabel => 'Annulés';
 
   @override
-  String get gstDocNatureOutward => 'Invoices for outward supply';
+  String get gstDocNatureOutward => 'Factures de vente';
 
   @override
-  String get gstDocNatureCreditNote => 'Credit Note';
+  String get gstDocNatureCreditNote => 'Avoir';
 
   @override
-  String get gstDocNatureDebitNote => 'Debit Note';
+  String get gstDocNatureDebitNote => 'Note de débit';
 
   @override
   String get pdfLayoutPreviewGenerating =>

@@ -9,12 +9,13 @@ import 'package:invoiso/models/invoice.dart';
 import 'package:invoiso/models/invoice_item.dart';
 import 'package:invoiso/models/product.dart';
 import 'package:invoiso/services/pdf/pdf_settings.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 class PdfPreviewSample {
   static CompanyInfo fallbackCompany() {
     return CompanyInfo(
-      name: 'YOUR COMPANY NAME',
-      address: '123 Sample Street, Sample City - 000000',
+      name: tr('YOUR COMPANY NAME'),
+      address: tr('123 Sample Street, Sample City - 000000'),
       phone: '+91 00000 00000',
       email: 'company@example.com',
       website: 'https://example.com',
@@ -47,9 +48,9 @@ class PdfPreviewSample {
     final sampleProducts = [
       Product(
         id: 'sample-p1',
-        name: 'Sample Product A',
-        aliasName: 'Sample Product A (alias)',
-        description: 'Sample product description',
+        name: tr('Sample Product A'),
+        aliasName: tr('Sample Product A (alias)'),
+        description: tr('Sample product description'),
         price: 450.00,
         stock: 50,
         hsncode: '8481',
@@ -58,9 +59,9 @@ class PdfPreviewSample {
       ),
       Product(
         id: 'sample-p2',
-        name: 'Sample Product B',
-        aliasName: 'Sample Product B (alias)',
-        description: 'Sample product description',
+        name: tr('Sample Product B'),
+        aliasName: tr('Sample Product B (alias)'),
+        description: tr('Sample product description'),
         price: 180.00,
         stock: 120,
         hsncode: '4016',
@@ -69,9 +70,9 @@ class PdfPreviewSample {
       ),
       Product(
         id: 'sample-p3',
-        name: 'Sample Service',
-        aliasName: 'Sample Service (alias)',
-        description: 'Sample service description',
+        name: tr('Sample Service'),
+        aliasName: tr('Sample Service (alias)'),
+        description: tr('Sample service description'),
         price: 750.00,
         stock: 999,
         hsncode: '9987',
@@ -84,15 +85,15 @@ class PdfPreviewSample {
     // Item metadata columns (Invoice Settings) print only when switched on.
     ProductMetadata meta(String productId) => ProductMetadata.fromMap({
           'product_id': productId,
-          'storage_location': 'Rack A1',
+          'storage_location': tr('Rack A1'),
           'container_number': 'CN-01',
           'batch_number': 'B-101',
           'expiry_date': '31/12/2027',
           'manufacture_date': '01/01/2026',
-          'manufacture_name': 'Sample Maker',
-          'supplier_name': 'Sample Supplier',
+          'manufacture_name': tr('Sample Maker'),
+          'supplier_name': tr('Sample Supplier'),
           'sku_code': 'SKU-001',
-          'notes': 'Sample note',
+          'notes': tr('Sample note'),
           'mrp': 999.0,
         });
 
@@ -102,7 +103,7 @@ class PdfPreviewSample {
         quantity: 2,
         unitPrice: 450.00,
         unit: 'pcs',
-        description: 'Sample item note',
+        description: tr('Sample item note'),
         metadata: meta('sample-p1'),
       ),
       InvoiceItem(
@@ -129,20 +130,20 @@ class PdfPreviewSample {
       invoiceNumber: '0001', // the PDF adds the invoice prefix
       customer: Customer(
         id: 'sample-c1',
-        name: 'SAMPLE CUSTOMER',
-        businessName: 'Sample Customer Business',
+        name: tr('SAMPLE CUSTOMER'),
+        businessName: tr('Sample Customer Business'),
         email: 'customer@example.com',
         phone: '+91 00000 00000',
-        address: '456 Sample Road, Sample Town - 000000',
+        address: tr('456 Sample Road, Sample Town - 000000'),
         gstin: '32AABCS5678K1Z2',
         // Age/DOB/gender, Ship To and custom fields print only when enabled.
         dob: '1990-06-15',
         age: 35,
         gender: 'female',
         shippingSameAsBilling: false,
-        shippingName: 'Sample Ship-To Name',
+        shippingName: tr('Sample Ship-To Name'),
         shippingPhone: '+91 00000 11111',
-        shippingAddress: '789 Sample Warehouse, Sample City - 000000',
+        shippingAddress: tr('789 Sample Warehouse, Sample City - 000000'),
         customFields: [
           for (final d in customerFieldDefs)
             CustomFieldValue(defId: d.id, label: d.label, value: 'Sample value'),
@@ -165,10 +166,10 @@ class PdfPreviewSample {
           CustomFieldValue(defId: d.id, label: d.label, value: 'Sample value'),
       ],
       additionalCosts: [
-        if (extraCharge) const AdditionalCost(label: 'Freight', amount: 100),
+        if (extraCharge) AdditionalCost(label: tr('Freight'), amount: 100),
       ],
       notes:
-          'Sample notes and terms appear here.',
+          tr('Sample notes and terms appear here.'),
       previousBalance: 0.0,
     );
   }

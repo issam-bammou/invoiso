@@ -15,6 +15,7 @@ import 'package:invoiso/providers/returns_settings_provider.dart';
 import 'package:invoiso/common/constants.dart';
 import 'package:invoiso/utils/formatters.dart';
 import 'package:invoiso/utils/cmyk_jpeg.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 class InvoiceSettingsScreenV2 extends ConsumerStatefulWidget {
   final VoidCallback? onNavigateToCustomization;
@@ -560,7 +561,7 @@ class _InvoiceSettingsScreenV2State
       4 => l10n.invoiceSettingsSectionItems,
       5 => l10n.invoiceSettingsSectionCustomer,
       6 => l10n.invoiceSettingsSectionColumns,
-      _ => 'Custom Fields',
+      _ => tr('Custom Fields'),
     };
   }
 
@@ -1823,7 +1824,7 @@ class _InvoiceSettingsScreenV2State
             Text(def.label,
                 style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
             const SizedBox(height: 1),
-            Text('Sample value',
+            Text(tr('Sample value'),
                 style: TextStyle(
                     fontSize: 11.5,
                     fontStyle: FontStyle.italic,
@@ -1864,7 +1865,7 @@ class _InvoiceSettingsScreenV2State
           Padding(
             padding: const EdgeInsets.all(16),
             child: _customFieldDefs.isEmpty
-                ? Text('Add a field to see the preview.',
+                ? Text(tr('Add a field to see the preview.'),
                     style: TextStyle(
                         fontSize: 12,
                         color: Theme.of(context).colorScheme.onSurfaceVariant))
@@ -1912,7 +1913,7 @@ class _InvoiceSettingsScreenV2State
       [],
       [
         Text(
-          'Define fields once here (e.g. Vehicle No, Delivery Note), then fill their values on each invoice. Not tied to the customer.',
+          tr('Define fields once here (e.g. Vehicle No, Delivery Note), then fill their values on each invoice. Not tied to the customer.'),
           style: TextStyle(
               fontSize: 14,
               color: Theme.of(context).colorScheme.onSurfaceVariant),
@@ -1939,16 +1940,16 @@ class _InvoiceSettingsScreenV2State
           ),
         ),
         const SizedBox(height: 2),
-        Text('Tap to view full size',
+        Text(tr('Tap to view full size'),
             style: TextStyle(
                 fontSize: 11,
                 fontStyle: FontStyle.italic,
                 color: Theme.of(context).colorScheme.onSurfaceVariant)),
         const SizedBox(height: 8),
         _toggleCardV2(
-          title: 'Enable Custom Fields',
+          title: tr('Enable Custom Fields'),
           subtitle:
-              'Show a Custom Fields section on the create-invoice screen',
+              tr('Show a Custom Fields section on the create-invoice screen'),
           icon: Icons.dashboard_customize_outlined,
           value: _customFieldsEnabled,
           onChanged: (val) => setState(() => _customFieldsEnabled = val),
@@ -1960,7 +1961,7 @@ class _InvoiceSettingsScreenV2State
               defs: _customFieldDefs,
               onChanged: (defs) => setState(() => _customFieldDefs = defs),
               idPrefix: 'cf',
-              newFieldHint: 'e.g. Vehicle No',
+              newFieldHint: tr('e.g. Vehicle No'),
               decoration: (label, hint) =>
                   _fieldDecorationV2(context, label: label, hint: hint),
             );

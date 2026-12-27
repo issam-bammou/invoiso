@@ -9,6 +9,7 @@ import 'package:invoiso/models/purchase_bill_item.dart';
 import 'package:invoiso/models/stock_transaction.dart';
 import 'package:invoiso/models/supplier_payment.dart';
 import 'database_helper.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 class PurchaseBillService {
   static final dbHelper = DatabaseHelper();
@@ -69,7 +70,7 @@ class PurchaseBillService {
         oldRow.isNotEmpty && (oldRow.first['is_draft'] as int? ?? 0) == 1;
     // One-way: a final bill's stock is already applied and may have payments.
     if (!wasDraft && bill.isDraft) {
-      throw StateError('A final purchase bill cannot be saved as a draft.');
+      throw StateError(tr('A final purchase bill cannot be saved as a draft.'));
     }
 
     await db.transaction((txn) async {

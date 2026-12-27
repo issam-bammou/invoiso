@@ -9,6 +9,7 @@ import 'package:uuid/uuid.dart';
 
 import 'package:invoiso/database/database_helper.dart';
 import 'package:invoiso/models/invoice_attachment.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 /// Invoice photo storage: rows in `invoice_attachments`, files at
 /// `attachments/<db file stem>/<invoice id>/<attachment id>.jpg` beside the
@@ -82,7 +83,7 @@ class InvoiceAttachmentService {
   /// DB commit and removed again if it fails; removed files are deleted after.
   static Future<void> sync(String invoiceId, List<AttachmentDraft> drafts) async {
     if (drafts.where((d) => d.isPublic).length > publicLimit) {
-      throw StateError('At most $publicLimit customer photos per invoice');
+      throw StateError(tr('At most {0} customer photos per invoice', [publicLimit]));
     }
     final existing = {for (final a in await listFor(invoiceId)) a.id: a};
     final keptIds = drafts.map((d) => d.id).whereType<String>().toSet();
@@ -172,7 +173,7 @@ class InvoiceAttachmentService {
       decoded = null; // the decoders throw RangeError etc. on junk bytes
     }
     if (decoded == null) {
-      throw const FormatException('Not a valid image file');
+      throw FormatException(tr('Not a valid image file'));
     }
     var image = img.bakeOrientation(decoded);
     if (image.width > maxDimension || image.height > maxDimension) {

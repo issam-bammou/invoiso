@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 class AppError {
   // The SnackBar's own timer is effectively off; _HoverHold closes it.
@@ -29,7 +30,7 @@ class AppError {
             if (isError)
               IconButton(
                 icon: const Icon(Icons.copy, color: Colors.white, size: 16),
-                tooltip: 'Copy error',
+                tooltip: tr('Copy error'),
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(),
                 onPressed: () => Clipboard.setData(ClipboardData(text: message)),
@@ -42,7 +43,7 @@ class AppError {
         closeIconColor: Colors.white,
         action: onRetry != null
             ? SnackBarAction(
-                label: 'Retry',
+                label: tr('Retry'),
                 textColor: Colors.white,
                 onPressed: onRetry,
               )
@@ -75,7 +76,7 @@ class AppError {
     BuildContext context, {
     required String title,
     required String message,
-    String confirmLabel = 'Delete',
+    String? confirmLabel,
     Color confirmColor = Colors.red,
   }) async {
     final result = await showDialog<bool>(
@@ -100,7 +101,7 @@ class AppError {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: Text('Cancel', style: TextStyle(color: Colors.grey[600])),
+            child: Text(tr('Cancel'), style: TextStyle(color: Colors.grey[600])),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
@@ -111,7 +112,7 @@ class AppError {
                 borderRadius: BorderRadius.circular(8),
               ),
             ),
-            child: Text(confirmLabel),
+            child: Text(confirmLabel ?? tr('Delete')),
           ),
         ],
       ),

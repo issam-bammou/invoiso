@@ -19,6 +19,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import 'package:invoiso/common/constants.dart';
+import 'package:invoiso/l10n/tr.dart';
 export 'package:invoiso/models/report_models.dart';
 
 // ─── Internal row ─────────────────────────────────────────────────────────────
@@ -677,12 +678,12 @@ class ReportService {
     final d = l.d;
     if (l.exchange) {
       return [
-        'Cash exchange', '${d.exchangeCount}', '', '', money(d.serviceIncome),
+        tr('Cash exchange'), '${d.exchangeCount}', '', '', money(d.serviceIncome),
         '', money(d.cash), money(d.upiBank),
       ];
     }
     return [
-      if (cashUpi) 'Invoices',
+      if (cashUpi) tr('Invoices'),
       '${d.invoiceCount}', money(d.billed), money(d.cogs), money(d.profit),
       pct(d.marginPercent),
       if (cashUpi) ...[money(d.paidCash), money(d.paidUpi)],
@@ -1367,7 +1368,7 @@ class ReportService {
             order: 0,
             type: 'Invoice',
             reference: invoice.id,
-            description: 'Invoice raised',
+            description: tr('Invoice raised'),
             debit: invoice.total,
             credit: 0,
           ));
@@ -1399,8 +1400,8 @@ class ReportService {
               type: 'Written off',
               reference: invoice.id,
               description: reason.isEmpty
-                  ? 'Written off for ${invoice.id}'
-                  : 'Written off for ${invoice.id} ($reason)',
+                  ? tr('Written off for {0}', [invoice.id])
+                  : tr('Written off for {0} ({1})', [invoice.id, reason]),
               debit: 0,
               credit: amount,
             ));
@@ -1413,8 +1414,8 @@ class ReportService {
             type: 'Payment',
             reference: payment['receipt_number'] as String? ?? invoice.id,
             description: method == null || method.isEmpty
-                ? 'Payment for ${invoice.id}'
-                : 'Payment for ${invoice.id} ($method)',
+                ? tr('Payment for {0}', [invoice.id])
+                : tr('Payment for {0} ({1})', [invoice.id, tr(method)]),
             debit: 0,
             credit: amount,
           ));
@@ -1432,7 +1433,7 @@ class ReportService {
             order: 2,
             type: 'Credit Note',
             reference: cn.id,
-            description: 'Credit note',
+            description: tr('Credit note'),
             debit: 0,
             credit: cn.total,
           ));
@@ -1451,7 +1452,7 @@ class ReportService {
             order: 2,
             type: 'Debit Note',
             reference: dn.id,
-            description: 'Debit note',
+            description: tr('Debit note'),
             debit: dn.total,
             credit: 0,
           ));
@@ -1478,11 +1479,11 @@ class ReportService {
             drafts.add(_StatementLineDraft(
               date: date,
               order: 3,
-              type: 'Refund',
+              type: tr('Refund'),
               reference: r['credit_note_id'] as String? ?? '',
               description: method == null || method.isEmpty
-                  ? 'Refund'
-                  : 'Refund ($method)',
+                  ? tr('Refund')
+                  : tr('Refund ({0})', [method]),
               debit: amount,
               credit: 0,
             ));
@@ -1573,7 +1574,7 @@ class ReportService {
     );
     return rows
         .map((r) => TopProduct(
-              name: r['product_name'] as String? ?? 'Unknown',
+              name: r['product_name'] as String? ?? tr('Unknown'),
               unitsSold: (r['units_sold'] as num).toDouble(),
               revenue: (r['revenue'] as num).toDouble(),
               discountGiven: (r['discount_given'] as num).toDouble(),
@@ -1642,7 +1643,7 @@ class ReportService {
     InventoryValuationSummary summary,
   ) {
     return buildQuotedCsv([
-      ['SL', 'Product', 'Stock', 'Purchase Price', 'Stock Value', 'Sale Value'],
+      [tr('SL'), tr('Product'), tr('Stock'), tr('Purchase Price'), tr('Stock Value'), tr('Sale Value')],
       for (var i = 0; i < rows.length; i++)
         [
           i + 1,
@@ -1654,7 +1655,7 @@ class ReportService {
         ],
       [
         '',
-        'Total',
+        tr('Total'),
         summary.totalUnits,
         '',
         summary.stockValue.toStringAsFixed(2),
@@ -1686,11 +1687,10 @@ class ReportService {
           children: [
             PdfReportHeader.build(
                 company: company,
-                title: 'INVENTORY VALUATION',
+                title: tr('INVENTORY VALUATION'),
                 generatedOn: generatedOn),
             pw.Text(
-                'Blocked value: ${money(summary.stockValue)}   •   '
-                '${summary.productCount} product(s)',
+                tr('Blocked value: {0}   •   {1} product(s)', [money(summary.stockValue), summary.productCount]),
                 style: const pw.TextStyle(
                     fontSize: 10, color: PdfColors.grey700)),
             pw.SizedBox(height: 12),
@@ -1701,8 +1701,8 @@ class ReportService {
           margin: const pw.EdgeInsets.only(top: 16),
           child: pw.Text(
             showFooterBranding
-                ? "Page ${context.pageNumber} of ${context.pagesCount}  -  Generated by Invoiso"
-                : "Page ${context.pageNumber} of ${context.pagesCount}",
+                ? tr('Page {0} of {1}  -  Generated by Invoiso', [context.pageNumber, context.pagesCount])
+                : tr('Page {0} of {1}', [context.pageNumber, context.pagesCount]),
             style: pw.TextStyle(
                 fontSize: PdfLayout.footerBrandingFontSize,
                 color: PdfColors.grey600),
@@ -1711,12 +1711,12 @@ class ReportService {
         build: (context) => [
           pw.TableHelper.fromTextArray(
             headers: [
-              'SL',
-              'Product',
-              'Stock',
-              'Purchase Price',
-              'Stock Value',
-              'Sale Value',
+              tr('SL'),
+              tr('Product'),
+              tr('Stock'),
+              tr('Purchase Price'),
+              tr('Stock Value'),
+              tr('Sale Value'),
             ],
             data: [
               for (var i = 0; i < rows.length; i++)
@@ -1730,7 +1730,7 @@ class ReportService {
                 ],
               [
                 '',
-                'Total',
+                tr('Total'),
                 '${summary.totalUnits}',
                 '',
                 money(summary.stockValue),
@@ -1776,24 +1776,24 @@ class ReportService {
 
   static String exportNearExpiryCsv(List<BatchStockRow> rows, DateTime today) =>
       buildQuotedCsv([
-        ['SL', 'Product', 'Batch', 'Expiry', 'Status', 'Stock', 'Unit Cost', 'Stock Value'],
+        [tr('SL'), tr('Product'), tr('Batch'), tr('Expiry'), tr('Status'), tr('Stock'), tr('Unit Cost'), tr('Stock Value')],
         for (var i = 0; i < rows.length; i++)
           [
             i + 1,
             rows[i].productName,
             rows[i].batch.batchNumber,
             batchExpiryLabel(rows[i].batch.expiryDate),
-            rows[i].batch.isExpired(today) ? 'Expired' : '',
+            rows[i].batch.isExpired(today) ? tr('Expired') : '',
             rows[i].batch.stock,
             rows[i].unitCost.toStringAsFixed(2),
             rows[i].value.toStringAsFixed(2),
           ],
-        ['', 'Total', '', '', '', rows.fold<int>(0, (s, r) => s + r.batch.stock), '',
+        ['', tr('Total'), '', '', '', rows.fold<int>(0, (s, r) => s + r.batch.stock), '',
           rows.fold<double>(0, (s, r) => s + r.value).toStringAsFixed(2)],
       ]);
 
   static String exportBatchStockCsv(List<BatchStockRow> rows) => buildQuotedCsv([
-        ['SL', 'Product', 'Batch', 'Expiry', 'MRP', 'Stock', 'Unit Cost', 'Stock Value'],
+        [tr('SL'), tr('Product'), tr('Batch'), tr('Expiry'), tr('MRP'), tr('Stock'), tr('Unit Cost'), tr('Stock Value')],
         for (var i = 0; i < rows.length; i++)
           [
             i + 1,
@@ -1805,7 +1805,7 @@ class ReportService {
             rows[i].unitCost.toStringAsFixed(2),
             rows[i].value.toStringAsFixed(2),
           ],
-        ['', 'Total', '', '', '', rows.fold<int>(0, (s, r) => s + r.batch.stock), '',
+        ['', tr('Total'), '', '', '', rows.fold<int>(0, (s, r) => s + r.batch.stock), '',
           rows.fold<double>(0, (s, r) => s + r.value).toStringAsFixed(2)],
       ]);
 
@@ -1819,11 +1819,9 @@ class ReportService {
     String money(double v) => '$currencySymbol ${v.toStringAsFixed(2)}';
     final expired = rows.where((r) => r.batch.isExpired(today)).length;
     return _batchTablePdf(
-      title: 'NEAR EXPIRY STOCK',
-      subtitle: 'Expired or expiring within $days days   •   '
-          '${rows.length} batch(es), $expired expired   •   '
-          'Value: ${money(rows.fold<double>(0, (s, r) => s + r.value))}',
-      headers: ['SL', 'Product', 'Batch', 'Expiry', 'Status', 'Stock', 'Unit Cost', 'Stock Value'],
+      title: tr('NEAR EXPIRY STOCK'),
+      subtitle: tr('Expired or expiring within {0} days   •   {1} batch(es), {2} expired   •   Value: {3}', [days, rows.length, expired, money(rows.fold<double>(0, (s, r) => s + r.value))]),
+      headers: [tr('SL'), tr('Product'), tr('Batch'), tr('Expiry'), tr('Status'), tr('Stock'), tr('Unit Cost'), tr('Stock Value')],
       data: [
         for (var i = 0; i < rows.length; i++)
           [
@@ -1831,7 +1829,7 @@ class ReportService {
             rows[i].productName,
             rows[i].batch.batchNumber,
             batchExpiryLabel(rows[i].batch.expiryDate),
-            rows[i].batch.isExpired(today) ? 'EXPIRED' : '',
+            rows[i].batch.isExpired(today) ? tr('EXPIRED') : '',
             '${rows[i].batch.stock}',
             money(rows[i].unitCost),
             money(rows[i].value),
@@ -1848,10 +1846,9 @@ class ReportService {
   }) {
     String money(double v) => '$currencySymbol ${v.toStringAsFixed(2)}';
     return _batchTablePdf(
-      title: 'BATCH-WISE STOCK',
-      subtitle: '${rows.length} batch(es)   •   '
-          'Value: ${money(rows.fold<double>(0, (s, r) => s + r.value))}',
-      headers: ['SL', 'Product', 'Batch', 'Expiry', 'MRP', 'Stock', 'Unit Cost', 'Stock Value'],
+      title: tr('BATCH-WISE STOCK'),
+      subtitle: tr('{0} batch(es)   •   Value: {1}', [rows.length, money(rows.fold<double>(0, (s, r) => s + r.value))]),
+      headers: [tr('SL'), tr('Product'), tr('Batch'), tr('Expiry'), tr('MRP'), tr('Stock'), tr('Unit Cost'), tr('Stock Value')],
       data: [
         for (var i = 0; i < rows.length; i++)
           [
@@ -1864,7 +1861,7 @@ class ReportService {
             money(rows[i].unitCost),
             money(rows[i].value),
           ],
-        ['', 'Total', '', '', '', '${rows.fold<int>(0, (s, r) => s + r.batch.stock)}', '',
+        ['', tr('Total'), '', '', '', '${rows.fold<int>(0, (s, r) => s + r.batch.stock)}', '',
           money(rows.fold<double>(0, (s, r) => s + r.value))],
       ],
       showFooterBranding: showFooterBranding,
@@ -1902,8 +1899,8 @@ class ReportService {
           margin: const pw.EdgeInsets.only(top: 16),
           child: pw.Text(
             showFooterBranding
-                ? "Page ${context.pageNumber} of ${context.pagesCount}  -  Generated by Invoiso"
-                : "Page ${context.pageNumber} of ${context.pagesCount}",
+                ? tr('Page {0} of {1}  -  Generated by Invoiso', [context.pageNumber, context.pagesCount])
+                : tr('Page {0} of {1}', [context.pageNumber, context.pagesCount]),
             style: pw.TextStyle(
                 fontSize: PdfLayout.footerBrandingFontSize, color: PdfColors.grey600),
           ),
@@ -2001,9 +1998,9 @@ class ReportService {
       {bool cashUpi = false}) {
     return buildQuotedCsv([
       cashUpi
-          ? ['Date', 'Type', 'Count', 'Sales', 'COGS', 'Profit', 'Margin %',
-              'Cash', 'UPI/Bank']
-          : ['Date', 'Invoices', 'Sales', 'COGS', 'Profit', 'Margin %'],
+          ? [tr('Date'), tr('Type'), tr('Count'), tr('Sales'), tr('COGS'), tr('Profit'), tr('Margin %'),
+              'Cash', tr('UPI/Bank')]
+          : [tr('Date'), tr('Invoices'), tr('Sales'), tr('COGS'), tr('Profit'), tr('Margin %')],
       for (final l in lines)
         [
           l.d.date,
@@ -2024,14 +2021,14 @@ class ReportService {
     final tMargin = tNet == 0 ? 0.0 : (tProfit / tNet) * 100;
     return buildQuotedCsv([
       [
-        'Month',
-        'Invoices',
-        'Billed',
-        'Collected',
-        'Outstanding',
-        'COGS',
-        'Gross Profit',
-        'Margin %'
+        tr('Month'),
+        tr('Invoices'),
+        tr('Billed'),
+        tr('Collected'),
+        tr('Outstanding'),
+        tr('COGS'),
+        tr('Gross Profit'),
+        tr('Margin %')
       ],
       for (final p in trend)
         [
@@ -2045,7 +2042,7 @@ class ReportService {
           p.marginPercent.toStringAsFixed(1),
         ],
       [
-        'Total',
+        tr('Total'),
         tInvoices,
         tBilled.toStringAsFixed(2),
         tCollected.toStringAsFixed(2),
@@ -2063,7 +2060,7 @@ class ReportService {
     final tCollected = list.fold<double>(0, (a, c) => a + c.collected);
     final tOutstanding = list.fold<double>(0, (a, c) => a + c.outstanding);
     return buildQuotedCsv([
-      ['Customer', 'Invoices', 'Billed', 'Collected', 'Outstanding'],
+      [tr('Customer'), tr('Invoices'), tr('Billed'), tr('Collected'), tr('Outstanding')],
       for (final c in list)
         [
           c.name,
@@ -2073,7 +2070,7 @@ class ReportService {
           c.outstanding.toStringAsFixed(2),
         ],
       [
-        'Total',
+        tr('Total'),
         tInvoices,
         tBilled.toStringAsFixed(2),
         tCollected.toStringAsFixed(2),
@@ -2090,29 +2087,29 @@ class ReportService {
     for (final statement in statements) {
       blocks.add(buildQuotedCsv([
         [
-          supplier ? 'Supplier' : 'Customer',
+          supplier ? tr('Supplier') : tr('Customer'),
           statement.customerName,
-          'Currency',
+          tr('Currency'),
           statement.currencyCode
         ],
-        ['Opening Balance', statement.openingBalance.toStringAsFixed(2)],
-        [supplier ? 'Billed' : 'Invoiced', statement.invoiced.toStringAsFixed(2)],
-        ['Paid', statement.paid.toStringAsFixed(2)],
-        ['Closing Balance', statement.closingBalance.toStringAsFixed(2)],
-        ['Overdue Balance', statement.overdueBalance.toStringAsFixed(2)],
+        [tr('Opening Balance'), statement.openingBalance.toStringAsFixed(2)],
+        [supplier ? tr('Billed') : tr('Invoiced'), statement.invoiced.toStringAsFixed(2)],
+        [tr('Paid'), statement.paid.toStringAsFixed(2)],
+        [tr('Closing Balance'), statement.closingBalance.toStringAsFixed(2)],
+        [tr('Overdue Balance'), statement.overdueBalance.toStringAsFixed(2)],
         [
-          'Date',
-          'Type',
-          'Reference',
-          'Description',
-          'Debit',
-          'Credit',
-          'Balance'
+          tr('Date'),
+          tr('Type'),
+          tr('Reference'),
+          tr('Description'),
+          tr('Debit'),
+          tr('Credit'),
+          tr('Balance')
         ],
         for (final line in statement.lines)
           [
             line.date,
-            line.type,
+            tr(line.type),
             line.reference,
             line.description,
             line.debit.toStringAsFixed(2),
@@ -2131,7 +2128,7 @@ class ReportService {
     final tProfit = list.fold<double>(0, (a, p) => a + p.profit);
     final tMargin = tRevenue == 0 ? 0.0 : (tProfit / tRevenue) * 100;
     return buildQuotedCsv([
-      ['SL', 'Product', 'Units Sold', 'Revenue', 'Discount Given', 'Profit', 'Margin %'],
+      [tr('SL'), tr('Product'), tr('Units Sold'), tr('Revenue'), tr('Discount Given'), tr('Profit'), tr('Margin %')],
       for (var i = 0; i < list.length; i++)
         [
           i + 1,
@@ -2144,7 +2141,7 @@ class ReportService {
         ],
       [
         '',
-        'Total',
+        tr('Total'),
         tUnits.toStringAsFixed(2),
         tRevenue.toStringAsFixed(2),
         tDiscount.toStringAsFixed(2),
@@ -2160,8 +2157,8 @@ class ReportService {
     final total = list.fold<double>(0, (a, r) => a + r.outstanding);
     return buildQuotedCsv([
       payables
-          ? ['Bill No', 'Supplier', 'Outstanding', 'Days Overdue']
-          : ['Invoice ID', 'Customer', 'Outstanding', 'Days Overdue'],
+          ? [tr('Bill No'), tr('Supplier'), tr('Outstanding'), tr('Days Overdue')]
+          : [tr('Invoice ID'), tr('Customer'), tr('Outstanding'), tr('Days Overdue')],
       for (final r in list)
         [
           r.invoiceId,
@@ -2169,7 +2166,7 @@ class ReportService {
           r.outstanding.toStringAsFixed(2),
           r.hasNoDueDate ? '' : r.daysOverdue,
         ],
-      ['Total', '', total.toStringAsFixed(2), ''],
+      [tr('Total'), '', total.toStringAsFixed(2), ''],
     ]);
   }
 
@@ -2188,14 +2185,14 @@ class ReportService {
     }
     return buildQuotedCsv([
       [
-        payables ? 'Supplier' : 'Customer',
-        'Current',
+        payables ? tr('Supplier') : tr('Customer'),
+        tr('Current'),
         '0-30',
         '31-60',
         '61-90',
         '90+',
-        'No Due Date',
-        'Total'
+        tr('No Due Date'),
+        tr('Total')
       ],
       for (final r in list)
         [
@@ -2209,7 +2206,7 @@ class ReportService {
           r.total.toStringAsFixed(2),
         ],
       [
-        'Total',
+        tr('Total'),
         c.toStringAsFixed(2),
         a30.toStringAsFixed(2),
         a60.toStringAsFixed(2),
@@ -2228,7 +2225,7 @@ class ReportService {
     final tCgst = list.fold<double>(0, (a, b) => a + b.cgst);
     final tIgst = list.fold<double>(0, (a, b) => a + b.igst);
     return buildQuotedCsv([
-      ['Tax Rate (%)', 'Taxable Amount', if (showGst) ...['CGST', 'SGST', 'IGST'], 'Tax', 'Gross'],
+      [tr('Tax Rate (%)'), tr('Taxable Amount'), if (showGst) ...['CGST', 'SGST', 'IGST'], tr('Tax'), tr('Gross')],
       for (final b in list)
         [
           b.rate.toStringAsFixed(b.rate % 1 == 0 ? 0 : 1),
@@ -2242,7 +2239,7 @@ class ReportService {
           b.gross.toStringAsFixed(2),
         ],
       [
-        'Total',
+        tr('Total'),
         tTaxable.toStringAsFixed(2),
         if (showGst) ...[
           tCgst.toStringAsFixed(2),
@@ -2312,14 +2309,14 @@ class ReportService {
     final tOutstanding = list.fold<double>(0, (a, r) => a + r.outstanding);
     return buildQuotedCsv([
       [
-        'Date',
-        'Invoice ID',
-        'Customer',
-        'Total',
-        'Paid',
-        'Outstanding',
-        'Status',
-        'Days Overdue',
+        tr('Date'),
+        tr('Invoice ID'),
+        tr('Customer'),
+        tr('Total'),
+        tr('Paid'),
+        tr('Outstanding'),
+        tr('Status'),
+        tr('Days Overdue'),
       ],
       for (final r in list)
         [
@@ -2329,11 +2326,11 @@ class ReportService {
           r.total.toStringAsFixed(2),
           r.paid.toStringAsFixed(2),
           r.outstanding.toStringAsFixed(2),
-          r.status,
+          tr(r.status),
           r.hasNoDueDate ? '' : r.daysOverdue,
         ],
       [
-        'Total',
+        tr('Total'),
         '',
         '',
         tTotal.toStringAsFixed(2),
@@ -2388,7 +2385,7 @@ class ReportService {
           crossAxisAlignment: pw.CrossAxisAlignment.start,
           children: [
             PdfReportHeader.build(
-                company: company, title: 'DAILY SALES & PROFIT REPORT', generatedOn: generatedOn),
+                company: company, title: tr('DAILY SALES & PROFIT REPORT'), generatedOn: generatedOn),
             pw.Text(dateRangeLabel,
                 style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey700)),
             pw.SizedBox(height: 12),
@@ -2399,18 +2396,18 @@ class ReportService {
           margin: const pw.EdgeInsets.only(top: 16),
           child: pw.Text(
             showFooterBranding
-                ? "Page ${context.pageNumber} of ${context.pagesCount}  -  Generated by Invoiso"
-                : "Page ${context.pageNumber} of ${context.pagesCount}",
+                ? tr('Page {0} of {1}  -  Generated by Invoiso', [context.pageNumber, context.pagesCount])
+                : tr('Page {0} of {1}', [context.pageNumber, context.pagesCount]),
             style: pw.TextStyle(fontSize: PdfLayout.footerBrandingFontSize, color: PdfColors.grey600),
           ),
         ),
         build: (context) => [
           pw.TableHelper.fromTextArray(
             headers: cashUpi
-                ? ['SL', 'Date', 'Type', 'Count', 'Sales', 'COGS', 'Profit',
-                    'Margin %', 'Cash', 'UPI/Bank']
-                : ['SL', 'Date', 'Invoices', 'Sales', 'COGS', 'Profit',
-                    'Margin %'],
+                ? [tr('SL'), tr('Date'), tr('Type'), tr('Count'), tr('Sales'), tr('COGS'), tr('Profit'),
+                    tr('Margin %'), 'Cash', tr('UPI/Bank')]
+                : [tr('SL'), tr('Date'), tr('Invoices'), tr('Sales'), tr('COGS'), tr('Profit'),
+                    tr('Margin %')],
             data: List<List<String>>.generate(lines.length, (i) => [
                   '${i + 1}',
                   fmtDate(lines[i].d.date),
@@ -2447,21 +2444,26 @@ class ReportService {
               children: [
                 if (inv.isNotEmpty || exc.isEmpty)
                   pw.Text(
-                    'Invoices: $totalInvoices   Sales: ${money(totalSales)}   '
-                    'COGS: ${money(totalCogs)}   Profit: ${money(totalProfit)}   '
-                    'Margin: ${totalMargin.toStringAsFixed(1)}%'
-                    '${cashUpi ? '   Cash: ${money(paidCash)}   UPI/Bank: ${money(paidUpi)}' : ''}',
+                    tr('Invoices: {0}   Sales: {1}   COGS: {2}   Profit: {3}   Margin: {4}%', [
+                          totalInvoices,
+                          money(totalSales),
+                          money(totalCogs),
+                          money(totalProfit),
+                          totalMargin.toStringAsFixed(1),
+                        ]) +
+                        (cashUpi
+                            ? tr('   Cash: {0}   UPI/Bank: {1}', [money(paidCash), money(paidUpi)])
+                            : ''),
                     style: pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold),
                   ),
                 if (exc.isNotEmpty)
                   pw.Text(
-                    'Cash exchange — Txns: $totalTxns   Service fee: ${money(totalFees)}   '
-                    'Cash: ${money(totalCash)}   UPI/Bank: ${money(totalUpi)}',
+                    tr('Cash exchange — Txns: {0}   Service fee: {1}   Cash: {2}   UPI/Bank: {3}', [totalTxns, money(totalFees), money(totalCash), money(totalUpi)]),
                     style: pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold),
                   ),
                 if (inv.isNotEmpty && exc.isNotEmpty)
                   pw.Text(
-                    'Total profit: ${money(totalProfit + totalFees)}',
+                    tr('Total profit: {0}', [money(totalProfit + totalFees)]),
                     style: pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold),
                   ),
               ],
@@ -2494,8 +2496,8 @@ class ReportService {
 
     double sum(double Function(WriteOffRow) f) =>
         rows.fold(0.0, (a, r) => a + f(r));
-    final headers = ['Written off on', 'Invoice', 'Bill date', 'Customer',
-      'Total', 'Paid', 'Written off', 'Reason'];
+    final headers = [tr('Written off on'), 'Invoice', tr('Bill date'), tr('Customer'),
+      tr('Total'), tr('Paid'), tr('Written off'), tr('Reason')];
     const left = {0, 1, 2, 3, 7};
     doc.addPage(
       pw.MultiPage(
@@ -2506,9 +2508,9 @@ class ReportService {
           children: [
             PdfReportHeader.build(
                 company: company,
-                title: 'WRITTEN OFF REPORT',
+                title: tr('WRITTEN OFF REPORT'),
                 generatedOn: generatedOn),
-            pw.Text('Bad debts / unrecoverable balances  •  $dateRangeLabel',
+            pw.Text(tr('Bad debts / unrecoverable balances  •  {0}', [dateRangeLabel]),
                 style: const pw.TextStyle(
                     fontSize: 10, color: PdfColors.grey700)),
             pw.SizedBox(height: 12),
@@ -2519,8 +2521,8 @@ class ReportService {
           margin: const pw.EdgeInsets.only(top: 16),
           child: pw.Text(
             showFooterBranding
-                ? "Page ${context.pageNumber} of ${context.pagesCount}  -  Generated by Invoiso"
-                : "Page ${context.pageNumber} of ${context.pagesCount}",
+                ? tr('Page {0} of {1}  -  Generated by Invoiso', [context.pageNumber, context.pagesCount])
+                : tr('Page {0} of {1}', [context.pageNumber, context.pagesCount]),
             style: pw.TextStyle(
                 fontSize: PdfLayout.footerBrandingFontSize,
                 color: PdfColors.grey600),
@@ -2542,7 +2544,7 @@ class ReportService {
                   r.reason,
                 ],
               [
-                'Total (${rows.length})', '', '', '',
+                tr('Total ({0})', [rows.length]), '', '', '',
                 money(sum((r) => r.total)),
                 money(sum((r) => r.paid)),
                 money(sum((r) => r.writtenOff)),
@@ -2626,7 +2628,7 @@ class ReportService {
           children: [
             PdfReportHeader.build(
                 company: company,
-                title: 'COLLECTIONS REPORT',
+                title: tr('COLLECTIONS REPORT'),
                 generatedOn: generatedOn),
             pw.Text(dateRangeLabel,
                 style: const pw.TextStyle(
@@ -2639,8 +2641,8 @@ class ReportService {
           margin: const pw.EdgeInsets.only(top: 16),
           child: pw.Text(
             showFooterBranding
-                ? "Page ${context.pageNumber} of ${context.pagesCount}  -  Generated by Invoiso"
-                : "Page ${context.pageNumber} of ${context.pagesCount}",
+                ? tr('Page {0} of {1}  -  Generated by Invoiso', [context.pageNumber, context.pagesCount])
+                : tr('Page {0} of {1}', [context.pageNumber, context.pagesCount]),
             style: pw.TextStyle(
                 fontSize: PdfLayout.footerBrandingFontSize,
                 color: PdfColors.grey600),
@@ -2658,14 +2660,13 @@ class ReportService {
               crossAxisAlignment: pw.CrossAxisAlignment.start,
               children: [
                 pw.Text(
-                  'Payments: ${c.payments.length}   Received: ${money(c.received)}   '
-                  'Refunds: ${money(c.refunds)}   Net received: ${money(c.net)}',
+                  tr('Payments: {0}   Received: {1}   Refunds: {2}   Net received: {3}', [c.payments.length, money(c.received), money(c.refunds), money(c.net)]),
                   style: pw.TextStyle(
                       fontSize: 10, fontWeight: pw.FontWeight.bold),
                 ),
                 if (methods.isNotEmpty)
                   pw.Text(
-                    methods.map((e) => '${e.key}: ${money(e.value)}').join('   '),
+                    methods.map((e) => '${tr(e.key)}: ${money(e.value)}').join('   '),
                     style: const pw.TextStyle(fontSize: 9),
                   ),
               ],
@@ -2674,8 +2675,8 @@ class ReportService {
           pw.SizedBox(height: 12),
           // One column per method used in the period, largest first.
           table(
-            ['Date', 'Payments', for (final e in methods) e.key, 'Received',
-              'Refunds', 'Net'],
+            [tr('Date'), tr('Payments'), for (final e in methods) tr(e.key), tr('Received'),
+              tr('Refunds'), tr('Net')],
             [
               for (final d in days)
                 [
@@ -2692,13 +2693,13 @@ class ReportService {
           ),
           if (c.payments.isNotEmpty) ...[
             pw.SizedBox(height: 16),
-            pw.Text('Payments',
+            pw.Text(tr('Payments'),
                 style: pw.TextStyle(
                     fontSize: 11, fontWeight: pw.FontWeight.bold)),
             pw.SizedBox(height: 6),
             table(
-              ['Date', 'Receipt', 'Invoice', 'Bill date', 'Customer',
-                'Method', 'Amount'],
+              [tr('Date'), 'Receipt', 'Invoice', tr('Bill date'), tr('Customer'),
+                tr('Method'), tr('Amount')],
               [
                 for (final p in c.payments)
                   [
@@ -2707,7 +2708,7 @@ class ReportService {
                     p.invoiceNumber,
                     fmtDate(p.invoiceDate),
                     p.customerName,
-                    p.method,
+                    tr(p.method),
                     money(p.amount),
                   ],
               ],
@@ -2780,7 +2781,7 @@ class ReportService {
           children: [
             PdfReportHeader.build(
                 company: company,
-                title: 'REVENUE REPORT',
+                title: tr('REVENUE REPORT'),
                 generatedOn: generatedOn),
             pw.Text(dateRangeLabel,
                 style: const pw.TextStyle(
@@ -2793,8 +2794,8 @@ class ReportService {
           margin: const pw.EdgeInsets.only(top: 16),
           child: pw.Text(
             showFooterBranding
-                ? "Page ${context.pageNumber} of ${context.pagesCount}  -  Generated by Invoiso"
-                : "Page ${context.pageNumber} of ${context.pagesCount}",
+                ? tr('Page {0} of {1}  -  Generated by Invoiso', [context.pageNumber, context.pagesCount])
+                : tr('Page {0} of {1}', [context.pageNumber, context.pagesCount]),
             style: pw.TextStyle(
                 fontSize: PdfLayout.footerBrandingFontSize,
                 color: PdfColors.grey600),
@@ -2802,27 +2803,27 @@ class ReportService {
         ),
         build: (context) => [
           pw.Row(children: [
-            kpiTile('Total Billed', money(kpi.billed)),
-            kpiTile('Total Collected', money(kpi.collected)),
-            kpiTile('Outstanding', money(kpi.outstanding)),
+            kpiTile(tr('Total Billed'), money(kpi.billed)),
+            kpiTile(tr('Total Collected'), money(kpi.collected)),
+            kpiTile(tr('Outstanding'), money(kpi.outstanding)),
           ]),
           pw.SizedBox(height: 6),
           pw.Row(children: [
-            kpiTile('Avg Invoice Value', money(kpi.avgInvoiceValue)),
-            kpiTile('Total Profit', money(kpi.profit)),
-            kpiTile('Realized Profit', money(kpi.realizedProfit)),
+            kpiTile(tr('Avg Invoice Value'), money(kpi.avgInvoiceValue)),
+            kpiTile(tr('Total Profit'), money(kpi.profit)),
+            kpiTile(tr('Realized Profit'), money(kpi.realizedProfit)),
           ]),
           pw.SizedBox(height: 16),
           pw.TableHelper.fromTextArray(
             headers: [
-              'Month',
-              'Invoices',
-              'Billed',
-              'Collected',
-              'Outstanding',
-              'COGS',
-              'Gross Profit',
-              'Margin %'
+              tr('Month'),
+              tr('Invoices'),
+              tr('Billed'),
+              tr('Collected'),
+              tr('Outstanding'),
+              tr('COGS'),
+              tr('Gross Profit'),
+              tr('Margin %')
             ],
             data: [
               for (final p in trend)
@@ -2837,7 +2838,7 @@ class ReportService {
                   '${p.marginPercent.toStringAsFixed(1)}%',
                 ],
               [
-                'Total',
+                tr('Total'),
                 '$tInvoices',
                 money(tBilled),
                 money(tCollected),
@@ -2887,7 +2888,7 @@ class ReportService {
     final company = await BackendServices.companyInfo.getCompanyInfo();
     final dateFmt = (await BackendServices.settings.getDateFormat()).key;
     final generatedOn = DateFormat(dateFmt).format(DateTime.now());
-    final party = payables ? 'Supplier' : 'Customer';
+    final party = payables ? tr('Supplier') : tr('Customer');
 
     String money(double v) => '$currencySymbol ${v.toStringAsFixed(2)}';
 
@@ -2913,8 +2914,8 @@ class ReportService {
             PdfReportHeader.build(
                 company: company,
                 title: payables
-                    ? 'ACCOUNTS PAYABLE AGING'
-                    : 'ACCOUNTS RECEIVABLE AGING',
+                    ? tr('ACCOUNTS PAYABLE AGING')
+                    : tr('ACCOUNTS RECEIVABLE AGING'),
                 generatedOn: generatedOn),
             pw.Text(asOfLabel,
                 style: const pw.TextStyle(
@@ -2927,27 +2928,27 @@ class ReportService {
           margin: const pw.EdgeInsets.only(top: 16),
           child: pw.Text(
             showFooterBranding
-                ? "Page ${context.pageNumber} of ${context.pagesCount}  -  Generated by Invoiso"
-                : "Page ${context.pageNumber} of ${context.pagesCount}",
+                ? tr('Page {0} of {1}  -  Generated by Invoiso', [context.pageNumber, context.pagesCount])
+                : tr('Page {0} of {1}', [context.pageNumber, context.pagesCount]),
             style: pw.TextStyle(
                 fontSize: PdfLayout.footerBrandingFontSize,
                 color: PdfColors.grey600),
           ),
         ),
         build: (context) => [
-          pw.Text('Summary by ${party.toLowerCase()}',
+          pw.Text(payables ? tr('Summary by supplier') : tr('Summary by customer'),
               style: pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold)),
           pw.SizedBox(height: 6),
           pw.TableHelper.fromTextArray(
             headers: [
               party,
-              'Current',
+              tr('Current'),
               '0-30',
               '31-60',
               '61-90',
               '90+',
-              'No Due Date',
-              'Total'
+              tr('No Due Date'),
+              tr('Total')
             ],
             data: [
               for (final r in summary)
@@ -2962,7 +2963,7 @@ class ReportService {
                   money(r.total),
                 ],
               [
-                'Total',
+                tr('Total'),
                 money(sc),
                 money(s30),
                 money(s60),
@@ -2988,15 +2989,15 @@ class ReportService {
                 const pw.BoxDecoration(color: PdfColor.fromInt(0xFFF8FAFC)),
           ),
           pw.SizedBox(height: 18),
-          pw.Text(payables ? 'Detail by bill' : 'Detail by invoice',
+          pw.Text(payables ? tr('Detail by bill') : tr('Detail by invoice'),
               style: pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold)),
           pw.SizedBox(height: 6),
           pw.TableHelper.fromTextArray(
             headers: [
               party,
-              payables ? 'Bill No' : 'Invoice ID',
-              'Outstanding',
-              'Days Overdue'
+              payables ? tr('Bill No') : tr('Invoice ID'),
+              tr('Outstanding'),
+              tr('Days Overdue')
             ],
             data: [
               for (final r in detail)
@@ -3006,7 +3007,7 @@ class ReportService {
                   money(r.outstanding),
                   r.hasNoDueDate ? '-' : '${r.daysOverdue}',
                 ],
-              ['Total', '', money(detailTotal), ''],
+              [tr('Total'), '', money(detailTotal), ''],
             ],
             headerStyle: pw.TextStyle(
                 fontWeight: pw.FontWeight.bold,
@@ -3060,14 +3061,13 @@ class ReportService {
           children: [
             PdfReportHeader.build(
                 company: company,
-                title: 'TAX REPORT',
+                title: tr('TAX REPORT'),
                 generatedOn: generatedOn),
             pw.Text(dateRangeLabel,
                 style: const pw.TextStyle(
                     fontSize: 10, color: PdfColors.grey700)),
             pw.Text(
-                'Accrual basis — tax charged on invoices dated in this period, '
-                'before payment.',
+                tr('Accrual basis — tax charged on invoices dated in this period, before payment.'),
                 style: const pw.TextStyle(
                     fontSize: 8, color: PdfColors.grey600)),
             pw.SizedBox(height: 12),
@@ -3078,8 +3078,8 @@ class ReportService {
           margin: const pw.EdgeInsets.only(top: 16),
           child: pw.Text(
             showFooterBranding
-                ? "Page ${context.pageNumber} of ${context.pagesCount}  -  Generated by Invoiso"
-                : "Page ${context.pageNumber} of ${context.pagesCount}",
+                ? tr('Page {0} of {1}  -  Generated by Invoiso', [context.pageNumber, context.pagesCount])
+                : tr('Page {0} of {1}', [context.pageNumber, context.pagesCount]),
             style: pw.TextStyle(
                 fontSize: PdfLayout.footerBrandingFontSize,
                 color: PdfColors.grey600),
@@ -3087,7 +3087,7 @@ class ReportService {
         ),
         build: (context) => [
           pw.TableHelper.fromTextArray(
-            headers: ['Tax Rate', 'Taxable Amount', if (showGst) ...['CGST', 'SGST', 'IGST'], 'Tax', 'Gross'],
+            headers: [tr('Tax Rate'), tr('Taxable Amount'), if (showGst) ...['CGST', 'SGST', 'IGST'], tr('Tax'), tr('Gross')],
             data: [
               for (final b in buckets)
                 [
@@ -3098,7 +3098,7 @@ class ReportService {
                   money(b.gross),
                 ],
               [
-                'Total',
+                tr('Total'),
                 money(tTaxable),
                 if (showGst) ...[money(tCgst), money(tCgst), money(tIgst)],
                 money(tTax),
@@ -3154,7 +3154,7 @@ class ReportService {
           children: [
             PdfReportHeader.build(
                 company: company,
-                title: 'CUSTOMER OVERVIEW',
+                title: tr('CUSTOMER OVERVIEW'),
                 generatedOn: generatedOn),
             pw.Text(dateRangeLabel,
                 style: const pw.TextStyle(
@@ -3167,8 +3167,8 @@ class ReportService {
           margin: const pw.EdgeInsets.only(top: 16),
           child: pw.Text(
             showFooterBranding
-                ? "Page ${context.pageNumber} of ${context.pagesCount}  -  Generated by Invoiso"
-                : "Page ${context.pageNumber} of ${context.pagesCount}",
+                ? tr('Page {0} of {1}  -  Generated by Invoiso', [context.pageNumber, context.pagesCount])
+                : tr('Page {0} of {1}', [context.pageNumber, context.pagesCount]),
             style: pw.TextStyle(
                 fontSize: PdfLayout.footerBrandingFontSize,
                 color: PdfColors.grey600),
@@ -3177,12 +3177,12 @@ class ReportService {
         build: (context) => [
           pw.TableHelper.fromTextArray(
             headers: [
-              'SL',
-              'Customer',
-              'Invoices',
-              'Billed',
-              'Collected',
-              'Outstanding'
+              tr('SL'),
+              tr('Customer'),
+              tr('Invoices'),
+              tr('Billed'),
+              tr('Collected'),
+              tr('Outstanding')
             ],
             data: [
               for (var i = 0; i < list.length; i++)
@@ -3196,7 +3196,7 @@ class ReportService {
                 ],
               [
                 '',
-                'Total',
+                tr('Total'),
                 '$tInvoices',
                 money(tBilled),
                 money(tCollected),
@@ -3257,11 +3257,11 @@ class ReportService {
           children: [
             PdfReportHeader.build(
                 company: company,
-                title: 'PRODUCT PERFORMANCE',
+                title: tr('PRODUCT PERFORMANCE'),
                 generatedOn: generatedOn),
             pw.Text(
-                '$dateRangeLabel   •   Ranked by '
-                '${rankByProfit ? 'profit' : 'revenue'}',
+                '$dateRangeLabel   •   '
+                '${rankByProfit ? tr('Ranked by profit') : tr('Ranked by revenue')}',
                 style: const pw.TextStyle(
                     fontSize: 10, color: PdfColors.grey700)),
             pw.SizedBox(height: 12),
@@ -3272,8 +3272,8 @@ class ReportService {
           margin: const pw.EdgeInsets.only(top: 16),
           child: pw.Text(
             showFooterBranding
-                ? "Page ${context.pageNumber} of ${context.pagesCount}  -  Generated by Invoiso"
-                : "Page ${context.pageNumber} of ${context.pagesCount}",
+                ? tr('Page {0} of {1}  -  Generated by Invoiso', [context.pageNumber, context.pagesCount])
+                : tr('Page {0} of {1}', [context.pageNumber, context.pagesCount]),
             style: pw.TextStyle(
                 fontSize: PdfLayout.footerBrandingFontSize,
                 color: PdfColors.grey600),
@@ -3282,13 +3282,13 @@ class ReportService {
         build: (context) => [
           pw.TableHelper.fromTextArray(
             headers: [
-              'SL',
-              'Product',
-              'Units Sold',
-              'Revenue',
-              'Discount Given',
-              'Profit',
-              'Margin %'
+              tr('SL'),
+              tr('Product'),
+              tr('Units Sold'),
+              tr('Revenue'),
+              tr('Discount Given'),
+              tr('Profit'),
+              tr('Margin %')
             ],
             data: [
               for (var i = 0; i < list.length; i++)
@@ -3303,7 +3303,7 @@ class ReportService {
                 ],
               [
                 '',
-                'Total',
+                tr('Total'),
                 tUnits.toStringAsFixed(2),
                 money(tRevenue),
                 money(tDiscount),
@@ -3368,7 +3368,7 @@ class ReportService {
           children: [
             PdfReportHeader.build(
                 company: company,
-                title: 'INVOICE STATUS',
+                title: tr('INVOICE STATUS'),
                 generatedOn: generatedOn),
             pw.Text(dateRangeLabel,
                 style: const pw.TextStyle(
@@ -3381,8 +3381,8 @@ class ReportService {
           margin: const pw.EdgeInsets.only(top: 16),
           child: pw.Text(
             showFooterBranding
-                ? "Page ${context.pageNumber} of ${context.pagesCount}  -  Generated by Invoiso"
-                : "Page ${context.pageNumber} of ${context.pagesCount}",
+                ? tr('Page {0} of {1}  -  Generated by Invoiso', [context.pageNumber, context.pagesCount])
+                : tr('Page {0} of {1}', [context.pageNumber, context.pagesCount]),
             style: pw.TextStyle(
                 fontSize: PdfLayout.footerBrandingFontSize,
                 color: PdfColors.grey600),
@@ -3391,14 +3391,14 @@ class ReportService {
         build: (context) => [
           pw.TableHelper.fromTextArray(
             headers: [
-              'SL',
-              'Date',
-              'Invoice ID',
-              'Customer',
-              'Total',
-              'Paid',
-              'Outstanding',
-              'Status'
+              tr('SL'),
+              tr('Date'),
+              tr('Invoice ID'),
+              tr('Customer'),
+              tr('Total'),
+              tr('Paid'),
+              tr('Outstanding'),
+              tr('Status')
             ],
             data: [
               for (var i = 0; i < list.length; i++)
@@ -3410,13 +3410,13 @@ class ReportService {
                   money(list[i].total),
                   money(list[i].paid),
                   money(list[i].outstanding),
-                  list[i].status,
+                  tr(list[i].status),
                 ],
               [
                 '',
                 '',
                 '',
-                'Total',
+                tr('Total'),
                 money(tTotal),
                 money(tPaid),
                 money(tOutstanding),

@@ -13,6 +13,7 @@ import 'package:invoiso/common/common.dart';
 import 'package:invoiso/utils/formatters.dart';
 import 'package:invoiso/l10n/app_localizations.dart';
 import 'package:invoiso/widgets/return_l10n.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 class InvoicePdfServices {
   static Future<void> generatePDF(BuildContext context, Invoice invoice) async {
@@ -36,7 +37,7 @@ class InvoicePdfServices {
     } catch (e) {
       if (context.mounted) {
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('Error generating PDF: $e')));
+            .showSnackBar(SnackBar(content: Text(tr('Error generating PDF: {0}', [e]))));
       }
     }
   }
@@ -54,7 +55,7 @@ class InvoicePdfServices {
       if (context.mounted) {
         if(kDebugMode) print(e);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error previewing PDF: $e')),
+          SnackBar(content: Text(tr('Error previewing PDF: {0}', [e]))),
         );
       }
     }
@@ -67,7 +68,7 @@ class InvoicePdfServices {
     } catch (e) {
       if (context.mounted) {
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('Error deleting PDF: $e')));
+            .showSnackBar(SnackBar(content: Text(tr('Error deleting PDF: {0}', [e]))));
       }
     }
   }
@@ -89,8 +90,8 @@ class InvoicePdfServices {
       context: context,
       builder: (context) => AlertDialog(
         title: Text(invoice.isDraft
-            ? '${invoice.invoiceTitle ?? invoice.type} · ${AppLocalizations.of(context)!.invoiceDraftBadge}'
-            : '${invoice.invoiceTitle ?? invoice.type} #${invoice.invoiceNumber ?? invoice.id}'),
+            ? '${tr(invoice.invoiceTitle ?? invoice.type)} · ${AppLocalizations.of(context)!.invoiceDraftBadge}'
+            : '${tr(invoice.invoiceTitle ?? invoice.type)} #${invoice.invoiceNumber ?? invoice.id}'),
         content: SizedBox(
           width: 600,
           child: Column(
@@ -98,11 +99,11 @@ class InvoicePdfServices {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (invoice.status == 'declined')
-                const Text('DECLINED',
+                Text(tr('DECLINED'),
                     style: TextStyle(
                         color: Colors.red, fontWeight: FontWeight.bold)),
-              Text('Customer: ${invoice.customer.name}'),
-              Text('Date: ${AppFormatters.formatShortDate(invoice.date)}'),
+              Text(tr('Customer: {0}', [invoice.customer.name])),
+              Text(tr('Date: {0}', [AppFormatters.formatShortDate(invoice.date)])),
               if (invoice.originalInvoiceNumber != null)
                 Row(children: [
                   Text(
@@ -123,9 +124,9 @@ class InvoicePdfServices {
               if (invoice.returnReason != null &&
                   invoice.returnReason!.isNotEmpty)
                 Text(
-                    '${AppLocalizations.of(context)!.returnReasonLabel}: ${invoice.returnReason}'),
+                    '${AppLocalizations.of(context)!.returnReasonLabel}: ${tr(invoice.returnReason!)}'),
               const SizedBox(height: 16),
-              const Text('Items:',
+              Text(tr('Items:'),
                   style: TextStyle(fontWeight: FontWeight.bold)),
               ...invoice.items.map((item) => Padding(
                     padding: EdgeInsets.symmetric(vertical: 4),
@@ -143,8 +144,7 @@ class InvoicePdfServices {
                         ),
                         if (item.totalDiscount > 0)
                           Text(
-                              'Discount: -${invoice.currencySymbol} ${AmountFormat.money(item.totalDiscount)}'
-                              '${item.discountIsPercent ? ' (${item.discount == item.discount.roundToDouble() ? item.discount.toInt() : item.discount}%)' : ''}',
+                              tr('Discount: -{0} {1}{2}', [invoice.currencySymbol, AmountFormat.money(item.totalDiscount), item.discountIsPercent ? ' (${item.discount == item.discount.roundToDouble() ? item.discount.toInt() : item.discount}%)' : '']),
                               style: TextStyle(
                                   fontSize: 12,
                                   color: Theme.of(context)
@@ -157,7 +157,7 @@ class InvoicePdfServices {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('Subtotal:',
+                  Text(tr('Subtotal:'),
                       style: TextStyle(fontWeight: FontWeight.bold)),
                   Text(
                       '${invoice.currencySymbol} ${AmountFormat.money(invoice.totalDiscount > 0 ? invoice.grossSubtotal : invoice.subtotal)}'),
@@ -167,7 +167,7 @@ class InvoicePdfServices {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text('Discount:',
+                    Text(tr('Discount:'),
                         style: TextStyle(fontWeight: FontWeight.bold)),
                     Text(
                         '-${invoice.currencySymbol} ${AmountFormat.money(invoice.taxableDiscount)}'),
@@ -195,8 +195,8 @@ class InvoicePdfServices {
                   children: [
                     Text(
                         invoice.invoiceDiscountType == InvoiceDiscountType.percent
-                            ? 'Extra Discount (${invoice.invoiceDiscountValue.toStringAsFixed(1)}%):'
-                            : 'Extra Discount:',
+                            ? tr('Extra Discount ({0}%):', [invoice.invoiceDiscountValue.toStringAsFixed(1)])
+                            : tr('Extra Discount:'),
                         style: const TextStyle(fontWeight: FontWeight.bold)),
                     Text(
                         '-${invoice.currencySymbol} ${AmountFormat.money(invoice.invoiceDiscountAmount)}'),
@@ -205,7 +205,7 @@ class InvoicePdfServices {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('Total:',
+                  Text(tr('Total:'),
                       style: TextStyle(fontWeight: FontWeight.bold)),
                   Text(
                       '${invoice.currencySymbol} ${AmountFormat.money(invoice.total)}',
@@ -221,7 +221,7 @@ class InvoicePdfServices {
               ],
               if (invoice.notes != null && invoice.notes!.isNotEmpty) ...[
                 const SizedBox(height: 16),
-                const Text('Notes:',
+                Text(tr('Notes:'),
                     style: TextStyle(fontWeight: FontWeight.bold)),
                 Text(invoice.notes!),
               ],
@@ -268,7 +268,7 @@ class InvoicePdfServices {
                     .attachmentsMenuLabel(attachmentCount))),
           TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Close')),
+              child: Text(tr('Close'))),
         ],
       ),
     );
@@ -393,7 +393,7 @@ class InvoicePdfServices {
   static Widget _chargeRow(Invoice invoice, String label, double amount) => Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text('${label.isEmpty ? 'Extra Cost' : label}:',
+          Text('${label.isEmpty ? tr('Extra Cost') : label}:',
               style: const TextStyle(fontWeight: FontWeight.bold)),
           Text(amount < 0
               ? '-${invoice.currencySymbol} ${AmountFormat.money(-amount)}'
@@ -404,11 +404,11 @@ class InvoicePdfServices {
   static String _taxLabel(Invoice invoice) {
     switch (invoice.taxMode) {
       case TaxMode.global:
-        return 'Tax (${AppFormatters.formatTaxRate(invoice.taxRate * 100)}%):';
+        return tr('Tax ({0}%):', [AppFormatters.formatTaxRate(invoice.taxRate * 100)]);
       case TaxMode.perItem:
-        return 'Tax (per item):';
+        return tr('Tax (per item):');
       case TaxMode.none:
-        return 'Tax:';
+        return tr('Tax:');
     }
   }
 

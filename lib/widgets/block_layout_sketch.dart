@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 /// Renders the *actual* imported block document as a Flutter sketch.
 ///
@@ -131,22 +132,22 @@ class BlockLayoutSketch extends StatelessWidget {
       case 'billto':
       case 'billing':
       case 'customerinfo':
-        return _infoBlock(block, 'BILL TO', primary, textColor, mutedColor);
+        return _infoBlock(block, tr('BILL TO'), primary, textColor, mutedColor);
       case 'company':
       case 'seller':
       case 'from':
       case 'companyinfo':
-        return _infoBlock(block, 'FROM', primary, textColor, mutedColor);
+        return _infoBlock(block, tr('FROM'), primary, textColor, mutedColor);
       case 'invoicedetails':
       case 'invoicemeta':
       case 'metadata':
       case 'details':
-        return _infoBlock(block, 'INVOICE DETAILS', primary, textColor, mutedColor);
+        return _infoBlock(block, tr('INVOICE DETAILS'), primary, textColor, mutedColor);
       case 'bank':
       case 'bankdetails':
       case 'payment':
       case 'paymentdetails':
-        return _infoBlock(block, 'PAYMENT DETAILS', primary, textColor, mutedColor);
+        return _infoBlock(block, tr('PAYMENT DETAILS'), primary, textColor, mutedColor);
       case 'box':
       case 'note':
       case 'notes':
@@ -333,7 +334,7 @@ class BlockLayoutSketch extends StatelessWidget {
       }
     }
     if (labels.isEmpty) {
-      labels.addAll(const ['ITEM', 'QTY', 'PRICE', 'AMOUNT']);
+      labels.addAll([tr('ITEM'), tr('QTY'), tr('PRICE'), tr('AMOUNT')]);
     }
     return Container(
       decoration: BoxDecoration(
@@ -404,9 +405,9 @@ class BlockLayoutSketch extends StatelessWidget {
     }
     if (rows.isEmpty) {
       rows.addAll([
-        {'label': 'Subtotal', 'value': '{{subtotal}}'},
-        {'label': 'Tax', 'value': '{{tax}}'},
-        {'label': 'Total', 'value': '{{total}}', 'highlight': true},
+        {'label': tr('Subtotal'), 'value': '{{subtotal}}'},
+        {'label': tr('Tax'), 'value': '{{tax}}'},
+        {'label': tr('Total'), 'value': '{{total}}', 'highlight': true},
       ]);
     }
     return Align(
@@ -587,7 +588,7 @@ class BlockLayoutSketch extends StatelessWidget {
           const SizedBox(height: 28),
           Container(width: 110, height: 0.8, color: borderColor),
           const SizedBox(height: 4),
-          Text(_value(block['label'] ?? 'Authorised Signature'),
+          Text(_value(block['label'] ?? tr('Authorised Signature')),
               style: TextStyle(fontSize: 8, color: mutedColor)),
         ],
       ),
@@ -665,18 +666,18 @@ class BlockLayoutSketch extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Your Company',
+                  Text(tr('Your Company'),
                       style: TextStyle(
                           fontSize: 17,
                           fontWeight: FontWeight.bold,
                           color: textColor)),
                   const SizedBox(height: 3),
-                  Text('Company address',
+                  Text(tr('Company address'),
                       style: TextStyle(fontSize: 9, color: mutedColor)),
                 ],
               ),
             ),
-            Text('INVOICE',
+            Text(tr('INVOICE'),
                 style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,

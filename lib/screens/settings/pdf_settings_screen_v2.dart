@@ -34,6 +34,7 @@ import 'package:intl/intl.dart';
 import 'package:invoiso/services/licensing/licence_service.dart';
 import 'package:invoiso/services/licensing/template_catalog.dart';
 import 'package:invoiso/services/templates/template_pack_store.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 typedef _PreviewExtras = ({
   List<CustomFieldDef> invoiceFields,
@@ -704,7 +705,7 @@ class _PdfSettingsScreenV2State extends ConsumerState<PdfSettingsScreenV2> {
         for (final (i, path) in ['assets/images/logo.png', 'assets/images/logo_v.png'].indexed)
           (
             bytes: (await rootBundle.load(path)).buffer.asUint8List(),
-            caption: 'Sample photo ${i + 1}',
+            caption: tr('Sample photo {0}', [i + 1]),
           ),
     ];
     return (
@@ -1405,7 +1406,7 @@ class _PdfSettingsScreenV2State extends ConsumerState<PdfSettingsScreenV2> {
         } else if (picked.path != null) {
           content = await File(picked.path!).readAsString();
         } else {
-          throw const FormatException('The selected layout file is empty.');
+          throw FormatException(tr('The selected layout file is empty.'));
         }
         final layout = CustomInvoiceLayout.fromJson(content);
 

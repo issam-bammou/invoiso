@@ -36,6 +36,7 @@ import 'package:invoiso/models/purchase_bill.dart';
 import '../common/supported_currencies.dart';
 import 'package:invoiso/utils/formatters.dart';
 import 'package:invoiso/widgets/apply_payment_dialog.dart' show paymentMethodLabel;
+import 'package:invoiso/l10n/tr.dart';
 
 // ─── Date preset enum ─────────────────────────────────────────────────────────
 
@@ -4529,7 +4530,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                       color: Theme.of(context).colorScheme.onSurfaceVariant))),
           Expanded(
               flex: 2,
-              child: Text(line.type,
+              child: Text(tr(line.type),
                   style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,

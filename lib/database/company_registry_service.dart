@@ -13,6 +13,7 @@ import 'package:invoiso/database/invoice_attachment_service.dart';
 import 'package:invoiso/common/setting_key.dart';
 import 'package:invoiso/models/company_profile.dart';
 import 'package:invoiso/utils/machine_id.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 const defaultCompanyId = 'default';
 const _defaultDbFileName = 'invoice_manager.db';
@@ -178,10 +179,10 @@ class CompanyRegistryService {
     final companies = await _readRegistry(prefs);
     final activeId = prefs.getString(_activeCompanyIdPrefsKey);
     if (id == activeId) {
-      throw StateError('Cannot delete the active company.');
+      throw StateError(tr('Cannot delete the active company.'));
     }
     if (companies.length <= 1) {
-      throw StateError('Cannot delete the only remaining company.');
+      throw StateError(tr('Cannot delete the only remaining company.'));
     }
     final target = companies.where((c) => c.id == id).firstOrNull;
     if (target == null) return;

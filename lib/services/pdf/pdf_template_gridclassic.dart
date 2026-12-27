@@ -13,6 +13,7 @@ import 'package:invoiso/models/customer_field_settings.dart';
 import 'package:invoiso/services/pdf/pdf_settings.dart';
 import 'pdf_widgets.dart';
 import 'package:invoiso/utils/formatters.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 /// Bordered, tabular "old style" bill — the boxed grid layout common on
 /// legacy retail billing software (SI/Item/HSN/Qty/Rate/Total table inside
@@ -280,7 +281,7 @@ pw.MultiPage buildGridClassicTemplate(
                               textAlign: pw.TextAlign.left,
                               style: pw.TextStyle(fontSize: subFont)),
                         if (showPhone && (company?.phone ?? '').isNotEmpty)
-                          pw.Text('Ph: ${company!.phone}',
+                          pw.Text(tr('Ph: {0}', [company!.phone]),
                               textAlign: pw.TextAlign.left,
                               style: pw.TextStyle(fontSize: subFont)),
                         if (!allCompanyIds)
@@ -323,7 +324,7 @@ pw.MultiPage buildGridClassicTemplate(
                           textAlign: pw.TextAlign.center,
                           style: pw.TextStyle(fontSize: subFont)),
                     if (showPhone && (company?.phone ?? '').isNotEmpty)
-                      pw.Text('Ph: ${company!.phone}',
+                      pw.Text(tr('Ph: {0}', [company!.phone]),
                           textAlign: pw.TextAlign.center,
                           style: pw.TextStyle(fontSize: subFont)),
                     if (allCompanyIds && companyIdLine.isNotEmpty)
@@ -392,7 +393,7 @@ pw.MultiPage buildGridClassicTemplate(
                                         style: pw.TextStyle(fontSize: labelFont)),
                                   if (showCustomerPhone &&
                                       invoice.customer.phone.isNotEmpty)
-                                    pw.Text('Ph: ${invoice.customer.phone}',
+                                    pw.Text(tr('Ph: {0}', [invoice.customer.phone]),
                                         style: pw.TextStyle(fontSize: labelFont)),
                                   if (showCustomerEmail &&
                                       invoice.customer.email.isNotEmpty)
@@ -425,7 +426,7 @@ pw.MultiPage buildGridClassicTemplate(
                       child: pw.Row(
                         crossAxisAlignment: pw.CrossAxisAlignment.start,
                         children: [
-                          pw.Text('Ship To:',
+                          pw.Text(tr('Ship To:'),
                               style: pw.TextStyle(
                                   fontSize: labelFont, fontWeight: pw.FontWeight.bold)),
                           pw.SizedBox(width: 4 * fontScale),
@@ -434,7 +435,7 @@ pw.MultiPage buildGridClassicTemplate(
                               crossAxisAlignment: pw.CrossAxisAlignment.start,
                               children: [
                                 for (final line in shipToLines(invoice.customer,
-                                    phonePrefix: 'Ph: '))
+                                    phonePrefix: tr('Ph: ')))
                                   pw.Text(line,
                                       style: pw.TextStyle(fontSize: labelFont)),
                               ],
@@ -460,17 +461,17 @@ pw.MultiPage buildGridClassicTemplate(
                                 .replaceFirst(RegExp(r'\s*:\s*$'), ''),
                             invoice.pdfNumberText(invoicePrefix, showLeadingZeros: showLeadingZeros)!,
                             alignEnd: true),
-                      infoRow('Date', formatPdfDate(invoice.date, datePattern),
+                      infoRow(tr('Date'), formatPdfDate(invoice.date, datePattern),
                           alignEnd: true),
                       if (showTimeInPdf)
                         infoRow(
-                            'Time',
+                            tr('Time'),
                             DateFormat(pdfTimeFormat == '12' ? 'h:mm a' : 'HH:mm',
                                     'en_US')
                                 .format(invoice.date),
                             alignEnd: true),
                       if (invoice.dueDate != null)
-                        infoRow('Due Date',
+                        infoRow(tr('Due Date'),
                             formatPdfDate(invoice.dueDate!, datePattern),
                             alignEnd: true),
                     ],
@@ -531,7 +532,7 @@ pw.MultiPage buildGridClassicTemplate(
 
   pw.Widget buildInvoiceFooter() {
     pw.Widget chargeRow(String label, double amount) => totalsRow(
-        label.isEmpty ? 'Extra Cost' : label,
+        label.isEmpty ? tr('Extra Cost') : label,
         amount < 0
             ? '-$currencySymbol ${AmountFormat.money(-amount)}'
             : '$currencySymbol ${AmountFormat.money(amount)}');
@@ -560,10 +561,10 @@ pw.MultiPage buildGridClassicTemplate(
                   crossAxisAlignment: pw.CrossAxisAlignment.end,
                   children: [
                     totalsRow(
-                        'Subtotal',
+                        tr('Subtotal'),
                         '$currencySymbol ${AmountFormat.money(invoice.totalDiscount > 0 ? invoice.grossSubtotal : invoice.subtotal)}'),
                     if (invoice.totalDiscount > 0)
-                      totalsRow('Discount',
+                      totalsRow(tr('Discount'),
                           '-$currencySymbol ${AmountFormat.money(invoice.taxableDiscount)}'),
                     // Taxed charges are part of the taxable value → before tax.
                     for (final c in invoice.additionalCosts)
@@ -586,34 +587,34 @@ pw.MultiPage buildGridClassicTemplate(
                         chargeRow(c.label, c.amount),
                     if (invoice.invoiceDiscountAmount > 0)
                       totalsRow(invoice.invoiceDiscountType == InvoiceDiscountType.percent
-                          ? "Extra Discount (${invoice.invoiceDiscountValue.toStringAsFixed(1)}%)"
-                          : "Extra Discount ",
+                          ? tr('Extra Discount ({0}%)', [invoice.invoiceDiscountValue.toStringAsFixed(1)])
+                          : tr('Extra Discount '),
                           "-$currencySymbol ${AmountFormat.money(invoice.invoiceDiscountAmount)}"
                       ),
                     pw.Divider(thickness: 0.5, color: borderColor,height: 5),
-                    totalsRow('Total',
+                    totalsRow(tr('Total'),
                         '$currencySymbol ${AmountFormat.money(invoice.total)}',
                         bold: true),
                     if (hasPreviousBalance) ...[
-                      totalsRow('Previous Balance Due',
+                      totalsRow(tr('Previous Balance Due'),
                           '$currencySymbol ${AmountFormat.money(previousBalanceDue)}'),
-                      totalsRow('Total Due',
+                      totalsRow(tr('Total Due'),
                           '$currencySymbol ${AmountFormat.money(invoice.total + previousBalanceDue)}',
                           bold: true),
                     ],
                     if (showRoundOff) ...[
-                      totalsRow('Round off',
+                      totalsRow(tr('Round off'),
                           '$currencySymbol ${AmountFormat.money(roundOff)}'),
                       pw.Divider(thickness: 0.5, color: borderColor,height: 5),
-                      totalsRow('Net Amount',
+                      totalsRow(tr('Net Amount'),
                           '$currencySymbol ${AmountFormat.money(roundedNet)}',
                           bold: true, size: netAmountFont),
                     ],
                     if (hasPaid) ...[
                       pw.SizedBox(height: 4 * fontScale),
-                      totalsRow('Amount Paid',
+                      totalsRow(tr('Amount Paid'),
                           '$currencySymbol ${AmountFormat.money(invoice.amountPaid)}'),
-                      totalsRow('Balance',
+                      totalsRow(tr('Balance'),
                           '$currencySymbol ${AmountFormat.money(invoice.balanceDue)}'),
                     ],
                   ],
@@ -705,7 +706,7 @@ pw.MultiPage buildGridClassicTemplate(
             pw.SizedBox(height: 8 * fontScale),
             pw.Align(
               alignment: pw.Alignment.bottomRight,
-              child: pw.Text('Generated by Invoiso',
+              child: pw.Text(tr('Generated by Invoiso'),
                   style: pw.TextStyle(
                       fontSize: gridClassicPdfStyle.footerFontSize * textScale, color: PdfColors.grey600)),
             ),
@@ -747,10 +748,10 @@ pw.MultiPage buildGridClassicTemplate(
         margin: const pw.EdgeInsets.only(top:5,bottom: 0,left: 0,right: 0),
         child: withComputerGeneratedNote(computerGeneratedNote, pw.Text(
           context.pagesCount == 1
-              ? (showFooterBranding && !brandingInFrame ? 'Generated by Invoiso' : ' ')
+              ? (showFooterBranding && !brandingInFrame ? tr('Generated by Invoiso') : ' ')
               : showFooterBranding
-              ? "Page ${context.pageNumber} of ${context.pagesCount}  -  Generated by Invoiso"
-              : "Page ${context.pageNumber} of ${context.pagesCount}",
+              ? tr('Page {0} of {1}  -  Generated by Invoiso', [context.pageNumber, context.pagesCount])
+              : tr('Page {0} of {1}', [context.pageNumber, context.pagesCount]),
           style: pw.TextStyle(fontSize: (PdfLayout.footerBrandingFontSize-1) * textScale, color: PdfColors.grey600),
         )),
       );

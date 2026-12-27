@@ -6,6 +6,7 @@ import 'package:invoiso/database/company_registry_service.dart';
 import 'package:invoiso/l10n/app_localizations.dart';
 import 'package:invoiso/models/backup_info.dart';
 import 'package:invoiso/widgets/restart_required_dialog.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 class BackupManagementScreen extends StatefulWidget {
   const BackupManagementScreen({super.key});
@@ -282,7 +283,7 @@ class _BackupManagementScreenState extends State<BackupManagementScreen> {
 
   Widget _buildBackupTile(BackupInfo backup) {
     final l10n = AppLocalizations.of(context)!;
-    final dateFormat = DateFormat('MMM dd, yyyy HH:mm');
+    final dateFormat = DateFormat(isFrenchUi ? 'dd MMM yyyy HH:mm' : 'MMM dd, yyyy HH:mm');
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),

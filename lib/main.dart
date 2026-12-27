@@ -28,6 +28,7 @@ import 'package:invoiso/services/backend_services.dart';
 import 'package:invoiso/utils/window_title.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:window_manager/window_manager.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 Future<void> main() async {
   // Set up error handlers BEFORE runApp
@@ -53,13 +54,13 @@ Future<void> main() async {
           children: [
             const Icon(Icons.error_outline, size: 64, color: Colors.red),
             const SizedBox(height: 16),
-            const Text(
-              'Something went wrong',
+            Text(
+              tr('Something went wrong'),
               style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             Text(
-              kDebugMode ? details.exceptionAsString() : 'Please restart the app.',
+              kDebugMode ? details.exceptionAsString() : tr('Please restart the app.'),
               style: const TextStyle(fontSize: 14, color: Colors.grey),
               textAlign: TextAlign.center,
             ),

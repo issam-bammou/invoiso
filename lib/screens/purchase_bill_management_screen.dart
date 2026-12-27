@@ -25,6 +25,7 @@ import 'package:invoiso/widgets/product_form.dart';
 import 'package:invoiso/widgets/purchase_batch_fields.dart';
 import 'package:uuid/uuid.dart';
 import 'package:invoiso/utils/formatters.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 // ─────────────────────────────────────────────
 // Top-level screen — owns the list<->form toggle. No new dashboard index
@@ -1369,7 +1370,7 @@ class _BillDetailDialogState extends ConsumerState<_BillDetailDialog> {
                 style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: Colors.green)),
           ),
           Expanded(
-            child: Text(p.paymentMethod ?? '—',
+            child: Text(tr(p.paymentMethod ?? '—'),
                 style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.onSurfaceVariant)),
           ),
           Expanded(

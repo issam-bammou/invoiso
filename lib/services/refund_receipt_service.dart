@@ -14,6 +14,7 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 import 'package:invoiso/utils/formatters.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 /// Single-page "REFUND VOUCHER" — the money-out mirror of a payment receipt.
 /// [creditNote] is the `Invoice` row with `type == 'Credit Note'`.
@@ -43,11 +44,11 @@ class RefundReceiptService {
               children: [
                 AppBar(
                   automaticallyImplyLeading: false,
-                  title: Text('Refund Voucher ${refund.receiptNumber}'),
+                  title: Text(tr('Refund Voucher {0}', [refund.receiptNumber])),
                   actions: [
                     IconButton(
                       icon: const Icon(Icons.print_outlined),
-                      tooltip: 'Print',
+                      tooltip: tr('Print'),
                       onPressed: () => Printing.layoutPdf(
                         onLayout: (_) async => bytes,
                         name: '${refund.receiptNumber}.pdf',
@@ -55,13 +56,13 @@ class RefundReceiptService {
                     ),
                     IconButton(
                       icon: const Icon(Icons.download_outlined),
-                      tooltip: 'Download',
+                      tooltip: tr('Download'),
                       onPressed: () => PDFService.savePdfWithPicker(
                           context, bytes, '${refund.receiptNumber}.pdf'),
                     ),
                     IconButton(
                       icon: const Icon(Icons.close),
-                      tooltip: 'Close',
+                      tooltip: tr('Close'),
                       onPressed: () => Navigator.pop(dialogContext),
                     ),
                   ],
@@ -120,7 +121,7 @@ class RefundReceiptService {
 
   static void _showError(BuildContext context, Object e) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Error generating refund voucher: $e')),
+      SnackBar(content: Text(tr('Error generating refund voucher: {0}', [e]))),
     );
   }
 
@@ -211,7 +212,7 @@ class RefundReceiptService {
         pw.Divider(color: accent, thickness: 1.5),
         pw.SizedBox(height: 10),
         pw.Center(
-          child: pw.Text('REFUND VOUCHER',
+          child: pw.Text(tr('REFUND VOUCHER'),
               style: pw.TextStyle(
                   fontSize: 18,
                   fontWeight: pw.FontWeight.bold,
@@ -230,15 +231,15 @@ class RefundReceiptService {
               pw.Column(
                 crossAxisAlignment: pw.CrossAxisAlignment.start,
                 children: [
-                  _meta('Voucher #', refund.receiptNumber),
+                  _meta(tr('Voucher #'), refund.receiptNumber),
                   pw.SizedBox(height: 4),
-                  _meta('Credit Note #', refund.creditNoteNumber),
+                  _meta(tr('Credit Note #'), refund.creditNoteNumber),
                   if ((cn.originalInvoiceNumber ?? '').isNotEmpty) ...[
                     pw.SizedBox(height: 4),
                     _meta(
                         cn.originalInvoiceType == 'Receipt'
-                            ? 'Against Receipt'
-                            : 'Against Invoice',
+                            ? tr('Against Receipt')
+                            : tr('Against Invoice'),
                         cn.originalInvoiceNumber!),
                   ],
                 ],
@@ -246,11 +247,11 @@ class RefundReceiptService {
               pw.Column(
                 crossAxisAlignment: pw.CrossAxisAlignment.end,
                 children: [
-                  _meta('Date',
+                  _meta(tr('Date'),
                       DateFormat(dateFmt, 'en_US').format(refund.dateRefunded)),
                   if ((refund.refundMethod ?? '').isNotEmpty) ...[
                     pw.SizedBox(height: 4),
-                    _meta('Method', refund.refundMethod!),
+                    _meta(tr('Method'), tr(refund.refundMethod!)),
                   ],
                 ],
               ),
@@ -258,7 +259,7 @@ class RefundReceiptService {
           ),
         ),
         pw.SizedBox(height: 14),
-        pw.Text('PAID TO',
+        pw.Text(tr('PAID TO'),
             style: pw.TextStyle(
                 fontSize: 9,
                 fontWeight: pw.FontWeight.bold,
@@ -273,7 +274,7 @@ class RefundReceiptService {
         pw.SizedBox(height: 16),
         pw.Divider(color: PdfColors.grey300),
         pw.SizedBox(height: 10),
-        pw.Text('REFUND SUMMARY',
+        pw.Text(tr('REFUND SUMMARY'),
             style: pw.TextStyle(
                 fontSize: 9,
                 fontWeight: pw.FontWeight.bold,
@@ -286,10 +287,10 @@ class RefundReceiptService {
               borderRadius: pw.BorderRadius.circular(4)),
           child: pw.Column(
             children: [
-              _row('Credit Note Total', '$sym ${_f(cn.total)}'),
+              _row(tr('Credit Note Total'), '$sym ${_f(cn.total)}'),
               if (refund.taxAmount > 0)
-                _row('Tax portion of this refund', '$sym ${_f(refund.taxAmount)}'),
-              _row('Amount Refunded', '$sym ${_f(refund.amount)}',
+                _row(tr('Tax portion of this refund'), '$sym ${_f(refund.taxAmount)}'),
+              _row(tr('Amount Refunded'), '$sym ${_f(refund.amount)}',
                   bold: true, highlight: PdfColors.indigo50),
               pw.Container(
                 padding:
@@ -302,7 +303,7 @@ class RefundReceiptService {
                 child: pw.Row(
                   mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                   children: [
-                    pw.Text('Remaining Credit',
+                    pw.Text(tr('Remaining Credit'),
                         style: pw.TextStyle(
                             fontSize: 11,
                             fontWeight: pw.FontWeight.bold,
@@ -320,7 +321,7 @@ class RefundReceiptService {
         ),
         if ((refund.notes ?? '').isNotEmpty) ...[
           pw.SizedBox(height: 10),
-          pw.Text('Notes',
+          pw.Text(tr('Notes'),
               style: pw.TextStyle(
                   fontSize: 9,
                   fontWeight: pw.FontWeight.bold,
@@ -332,7 +333,7 @@ class RefundReceiptService {
         pw.Spacer(),
         pw.Divider(color: PdfColors.grey300),
         pw.Center(
-          child: pw.Text('This is a computer-generated refund voucher.',
+          child: pw.Text(tr('This is a computer-generated refund voucher.'),
               style: pw.TextStyle(
                   fontSize: 9,
                   color: accent,

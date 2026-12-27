@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/widgets.dart';
 import 'package:invoiso/l10n/app_localizations.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 export 'setting_key.dart';
 export 'pdf_styles.dart';
@@ -267,11 +268,11 @@ extension BusinessTypeExtension on BusinessType {
   String get label {
     switch (this) {
       case BusinessType.product:
-        return 'Product-based';
+        return tr('Product-based');
       case BusinessType.service:
-        return 'Service-based';
+        return tr('Service-based');
       case BusinessType.both:
-        return 'Both';
+        return tr('Both');
     }
   }
 
@@ -497,8 +498,8 @@ enum LogoPosition { left, right }
 /// Falls back to 'GSTIN' for India and for unset countries (backward compat).
 String taxLabel(String? country) {
   if (country == null || country.isEmpty || country == 'India') return 'GSTIN';
-  if (country == 'Nepal') return 'VAT Registration Number';
-  return 'Tax/VAT No';
+  if (country == 'Nepal') return tr('VAT Registration Number');
+  return tr('Tax/VAT No');
 }
 
 /// Returns the label for a personal tax ID field.

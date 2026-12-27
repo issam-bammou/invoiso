@@ -1,6 +1,7 @@
 import 'package:invoiso/domain/invoice_calculator.dart';
 import 'package:invoiso/models/purchase_bill.dart';
 import 'package:invoiso/models/report_models.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 /// Supplier statement (PurchaseGstReportsPlan.md P4): one supplier's bills
 /// and payments in [from]–[to] with a running payable balance. Reuses the
@@ -46,7 +47,7 @@ class SupplierStatement {
       } else if (within(b.billDate)) {
         billed += b.total;
         drafts.add((b.billDate, 0,
-            line(b.billDate, 'Bill', ref, 'Purchase bill', credit: b.total)));
+            line(b.billDate, 'Bill', ref, tr('Purchase bill'), credit: b.total)));
       }
       for (final p in b.payments) {
         if (before(p.datePaid)) {
@@ -55,7 +56,7 @@ class SupplierStatement {
           paid += p.amountPaid;
           final method = p.paymentMethod ?? '';
           drafts.add((p.datePaid, 1, line(p.datePaid, 'Payment', ref,
-              method.isEmpty ? 'Payment for $ref' : 'Payment for $ref ($method)',
+              method.isEmpty ? tr('Payment for {0}', [ref]) : tr('Payment for {0} ({1})', [ref, tr(method)]),
               debit: p.amountPaid)));
         }
       }

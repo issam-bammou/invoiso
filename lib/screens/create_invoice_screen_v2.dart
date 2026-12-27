@@ -49,6 +49,7 @@ import 'package:invoiso/widgets/long_text_expand_button.dart';
 import 'package:invoiso/models/user.dart';
 import 'package:invoiso/services/refund_receipt_service.dart';
 import 'package:invoiso/services/backend_services.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 /// Stamped on a credit note that puts at least one line back into stock.
 const salesReturnTitle = 'Credit Note (Sales Return)';
@@ -1327,7 +1328,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                                 size: 14,
                                 color: isExpired ? Colors.red : Colors.orange[800]),
                             label: Text(
-                                '${isExpired ? 'Expired ' : 'Exp '}${DateFormat(_datePattern).format(expiryDate)}',
+                                '${isExpired ? tr('Expired ') : tr('Exp ')}${DateFormat(_datePattern).format(expiryDate)}',
                                 style: TextStyle(
                                     fontSize: AppFontSize.xsmall,
                                     color: isExpired ? Colors.red : null)),
@@ -1357,7 +1358,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                     decoration: InputDecoration(
                       labelText: _quantityLabel.trim().isNotEmpty
                           ? _quantityLabel.trim()
-                          : 'Quantity',
+                          : tr('Quantity'),
                       hintText: '1',
                       border: OutlineInputBorder(
                           borderRadius:
@@ -1417,7 +1418,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                   autofocus: !_showQuantity,
                   decoration: InputDecoration(
                     labelText: AppLocalizations.of(context)!.fieldUnitPriceOverrideLabel,
-                    helperText: 'Default: $_currencySymbol${product.price}',
+                    helperText: tr('Default: {0}{1}', [_currencySymbol, product.price]),
                     border: OutlineInputBorder(
                         borderRadius:
                             BorderRadius.circular(AppBorderRadius.xsmall)),
@@ -1440,7 +1441,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                     decoration: InputDecoration(
                       labelText: AppLocalizations.of(context)!.fieldExtraCostLabel,
                       hintText: '0.00',
-                      helperText: 'Flat fee added on top of the line total',
+                      helperText: tr('Flat fee added on top of the line total'),
                       border: OutlineInputBorder(
                           borderRadius:
                               BorderRadius.circular(AppBorderRadius.xsmall)),
@@ -2300,8 +2301,8 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                           ),
                           child: Text(
                             item.product.type == 'service'
-                                ? 'Service'
-                                : 'Product',
+                                ? tr('Service')
+                                : tr('Product'),
                             style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
@@ -2434,7 +2435,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                                 size: 14,
                                 color: isExpired ? Colors.red : Colors.orange[800]),
                             label: Text(
-                                '${isExpired ? 'Expired ' : 'Exp '}${DateFormat(_datePattern).format(expiryDate)}',
+                                '${isExpired ? tr('Expired ') : tr('Exp ')}${DateFormat(_datePattern).format(expiryDate)}',
                                 style: TextStyle(
                                     fontSize: AppFontSize.xsmall,
                                     color: isExpired ? Colors.red : null)),
@@ -2464,7 +2465,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                     decoration: InputDecoration(
                       labelText: _quantityLabel.trim().isNotEmpty
                           ? _quantityLabel.trim()
-                          : 'Quantity',
+                          : tr('Quantity'),
                       border: OutlineInputBorder(
                           borderRadius:
                               BorderRadius.circular(AppBorderRadius.xsmall)),
@@ -2522,7 +2523,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                   decoration: InputDecoration(
                     labelText: AppLocalizations.of(context)!.fieldUnitPriceOverrideLabel,
                     helperText:
-                        'Default: $_currencySymbol${item.product.price}',
+                        tr('Default: {0}{1}', [_currencySymbol, item.product.price]),
                     border: OutlineInputBorder(
                         borderRadius:
                             BorderRadius.circular(AppBorderRadius.xsmall)),
@@ -2544,7 +2545,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                     decoration: InputDecoration(
                       labelText: AppLocalizations.of(context)!.fieldExtraCostLabel,
                       hintText: '0.00',
-                      helperText: 'Flat fee added on top of the line total',
+                      helperText: tr('Flat fee added on top of the line total'),
                       border: OutlineInputBorder(
                           borderRadius:
                               BorderRadius.circular(AppBorderRadius.xsmall)),
@@ -2583,7 +2584,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                 final newName = nameController.text.trim();
                 final newHsn = hsnController.text.trim();
                 if (isAdHoc && newName.isEmpty) {
-                  setDialogState(() => nameError = 'Required');
+                  setDialogState(() => nameError = tr('Required'));
                   return;
                 }
                 final parsedUnitPrice = double.tryParse(unitPriceController.text);
@@ -2673,11 +2674,11 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
             final name = nameController.text.trim();
             final priceText = priceController.text.trim();
             final price = double.tryParse(priceText) ?? 0.0;
-            final newNameError = name.isEmpty ? 'Required' : null;
+            final newNameError = name.isEmpty ? tr('Required') : null;
             final newPriceError = priceText.isEmpty
-                ? 'Required'
+                ? tr('Required')
                 : price <= 0
-                    ? 'Must be > 0'
+                    ? tr('Must be > 0')
                     : null;
             if (newNameError != null || newPriceError != null) {
               setDialogState(() {
@@ -2849,7 +2850,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                     decoration: InputDecoration(
                       labelText: _quantityLabel.trim().isNotEmpty
                           ? _quantityLabel.trim()
-                          : 'Quantity',
+                          : tr('Quantity'),
                       hintText: '1',
                       border: OutlineInputBorder(
                           borderRadius:
@@ -2907,7 +2908,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                     decoration: InputDecoration(
                       labelText: AppLocalizations.of(context)!.fieldExtraCostLabel,
                       hintText: '0.00',
-                      helperText: 'Flat fee added on top of the line total',
+                      helperText: tr('Flat fee added on top of the line total'),
                       border: OutlineInputBorder(
                           borderRadius:
                               BorderRadius.circular(AppBorderRadius.xsmall)),
@@ -3624,7 +3625,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                   const SizedBox(width: 8),
                   Flexible(
                     child: Text(
-                      'CUSTOM FIELDS',
+                      tr('CUSTOM FIELDS'),
                       style: const TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
@@ -3657,7 +3658,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                 OutlinedButton.icon(
                   onPressed: _showCustomFieldsDialogV2,
                   icon: const Icon(Icons.edit_outlined, size: 16),
-                  label: Text(filled.isEmpty ? 'Add' : 'Edit'),
+                  label: Text(filled.isEmpty ? tr('Add') : tr('Edit')),
                   style: OutlinedButton.styleFrom(
                     visualDensity: VisualDensity.compact,
                     padding: const EdgeInsets.symmetric(
@@ -3691,7 +3692,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                   ? Align(
                       alignment: Alignment.topLeft,
                       child: Text(
-                        'No custom fields filled yet.',
+                        tr('No custom fields filled yet.'),
                         style: TextStyle(
                             fontSize: 12,
                             color:
@@ -3741,7 +3742,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
               children: [
                 Row(
                   children: [
-                    const Text('Custom Fields',
+                    Text(tr('Custom Fields'),
                         style: TextStyle(
                             fontSize: 16, fontWeight: FontWeight.bold)),
                     const Spacer(),
@@ -3894,7 +3895,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                       size: 18, color: Colors.teal[700]),
                   const SizedBox(width: 8),
                   Text(
-                    'Charges & Adjustments',
+                    tr('Charges & Adjustments'),
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
@@ -3944,7 +3945,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                     child: Padding(
                       padding: const EdgeInsets.only(bottom: 8),
                       child: Text(
-                        'Use a minus sign for deductions (e.g. freight paid by buyer).',
+                        tr('Use a minus sign for deductions (e.g. freight paid by buyer).'),
                         style: TextStyle(fontSize: 11, color: Colors.teal[700]),
                       ),
                     ),
@@ -3978,6 +3979,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                                     setState(() => row.label.text = v);
                                   },
                                   itemBuilder: (_) => AdjustmentLabels.presets
+                                      .map(tr)
                                       .map((l) => PopupMenuItem(
                                           value: l, child: Text(l)))
                                       .toList(),
@@ -4217,13 +4219,13 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
     return TextField(
       controller: controller,
       decoration: InputDecoration(
-        labelText: 'Description (optional)',
-        hintText: 'Extra detail printed under the item name',
+        labelText: tr('Description (optional)'),
+        hintText: tr('Extra detail printed under the item name'),
         border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(AppBorderRadius.xsmall)),
         prefixIcon: const Icon(Icons.notes_outlined, size: 18),
         suffixIcon: LongTextExpandButton(
-            title: 'Description', controller: controller,
+            title: tr('Description'), controller: controller,
             maxLength: DefaultValues.productDescriptionLength),
         filled: true,
         fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
@@ -4438,7 +4440,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
           children: [
             Expanded(
               child: Text(
-                'Amount Paid:',
+                tr('Amount Paid:'),
                 style: TextStyle(fontSize: 14, color: Colors.green[700]),
               ),
             ),
@@ -4461,8 +4463,8 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
               color: Colors.green,
               borderRadius: BorderRadius.circular(4),
             ),
-            child: const Text(
-              'PAID IN FULL',
+            child: Text(
+              tr('PAID IN FULL'),
               style: TextStyle(
                 color: Colors.white,
                 fontWeight: FontWeight.bold,
@@ -4477,7 +4479,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
             children: [
               Expanded(
                 child: Text(
-                  'Amount Due:',
+                  tr('Amount Due:'),
                   style: TextStyle(fontSize: 14, color: Colors.orange[800]),
                 ),
               ),
@@ -4899,7 +4901,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                         const SizedBox(width: 12),
                         Expanded(
                           child: Text(
-                            'Save "${nameController.text.trim()}" to your customer list for future use?',
+                            tr('Save "{0}" to your customer list for future use?', [nameController.text.trim()]),
                             style: TextStyle(
                                 fontSize: 13, color: Colors.amber.shade900),
                           ),
@@ -5207,17 +5209,14 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                         Flexible(
                           child: Text(
                             style: TextStyle(fontSize: compact ? 15 : 18),
-                            '$invoiceType Number : #[$currentInvoiceNumber]',
+                            tr('{0} Number : #[{1}]', [tr(invoiceType), currentInvoiceNumber]),
                             overflow: TextOverflow.ellipsis,
                             maxLines: 1,
                           ),
                         ),
                         const SizedBox(width: 6),
                         Tooltip(
-                          message: 'Invoice numbers are auto-generated.\n'
-                              'The next number is calculated from the last\n'
-                              'invoice in the database (including deleted ones).\n'
-                              'Manual editing is not supported.',
+                          message: tr('Invoice numbers are auto-generated.\nThe next number is calculated from the last\ninvoice in the database (including deleted ones).\nManual editing is not supported.'),
                           child: const Icon(Icons.info_outline,
                               size: 16, color: Colors.white70),
                         ),
@@ -6018,8 +6017,8 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                   size: 16,
                   color: Theme.of(context).colorScheme.onSurfaceVariant),
               const SizedBox(width: 8),
-              const Text(
-                'CUSTOMER DETAILS',
+              Text(
+                tr('CUSTOMER DETAILS'),
                 style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
@@ -6069,7 +6068,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                       if (!_customerFieldsUnlocked)
                         IconButton(
                           icon: const Icon(Icons.edit_outlined, size: 18),
-                          tooltip: 'Edit customer details',
+                          tooltip: tr('Edit customer details'),
                           visualDensity: VisualDensity.compact,
                           onPressed: () =>
                               setState(() => _customerFieldsUnlocked = true),
@@ -6125,7 +6124,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: Text(
-                'New or walk-in customer — enter their details below.',
+                tr('New or walk-in customer — enter their details below.'),
                 style: TextStyle(
                   fontSize: 11,
                   fontStyle: FontStyle.italic,
@@ -7000,7 +6999,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                               const TextSpan(text: '  ·  '),
                               TextSpan(
                                 text:
-                                    '${isExpired ? 'Expired ' : 'Exp '}${DateFormat(_datePattern).format(expiryDate)}',
+                                    '${isExpired ? tr('Expired ') : tr('Exp ')}${DateFormat(_datePattern).format(expiryDate)}',
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   color: isExpired ? Colors.red : Colors.orange[800],
@@ -7150,8 +7149,8 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                         ),
                         child: Text(
                           item.product.type == 'service'
-                              ? 'Service'
-                              : 'Product',
+                              ? tr('Service')
+                              : tr('Product'),
                           style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.w700,
@@ -7186,11 +7185,11 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                     runSpacing: 4,
                     children: [
                       if (item.unitPrice != null)
-                        _buildItemDetail('Price',
+                        _buildItemDetail(tr('Price'),
                             '$_currencySymbol${AmountFormat.money(item.effectivePrice)} *',
                             color: Colors.orange[700])
                       else
-                        _buildItemDetail('Price',
+                        _buildItemDetail(tr('Price'),
                             '$_currencySymbol${AmountFormat.money(item.product.price)}'),
                       if (item.batchId != null) ...[
                         // Batch-wise stock: tells lines of one product apart.
@@ -7208,13 +7207,13 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                             _lineMrp(item)!),
                       if (_taxMode == TaxMode.perItem)
                         _buildItemDetail(
-                            'Tax', '${AppFormatters.formatTaxRate(item.product.tax_rate)}%'),
+                            tr('Tax'), '${AppFormatters.formatTaxRate(item.product.tax_rate)}%'),
                       if (item.product.priceIncludesTax) ...[
                         _buildItemDetail(
-                            _taxMode == TaxMode.perItem ? '' : 'Tax',
-                            'Inclusive',
+                            _taxMode == TaxMode.perItem ? '' : tr('Tax'),
+                            tr('Inclusive'),
                             color: Colors.teal[700]),
-                        _buildItemDetail('Net Price',
+                        _buildItemDetail(tr('Net Price'),
                             '$_currencySymbol${AmountFormat.money(InvoiceTotalsCalculator.netPrice(price: item.effectivePrice, taxRatePercent: item.product.tax_rate, priceIncludesTax: true))}',
                             color: Colors.teal[700]),
                       ],
@@ -7225,20 +7224,20 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                         _buildItemDetail(
                             _quantityLabel.trim().isNotEmpty
                                 ? _quantityLabel.trim()
-                                : 'Qty',
+                                : tr('Qty'),
                             '${item.quantity == item.quantity.roundToDouble() ? item.quantity.toInt().toString() : item.quantity.toString()}'
                             '${item.effectiveUnit.trim().isEmpty ? '' : ' ${item.effectiveUnit}'}'),
                       if (_columnsConfig.defaultDiscount || item.discount > 0)
-                        _buildItemDetail('Discount',
+                        _buildItemDetail(tr('Discount'),
                             item.discountIsPercent
                                 ? '${item.discount.toStringAsFixed(2)}%'
-                                : '$_currencySymbol${AmountFormat.money(item.discount)}${item.discountPerUnit ? ' ×qty' : ''}'),
+                                : '$_currencySymbol${AmountFormat.money(item.discount)}${item.discountPerUnit ? tr(' ×qty') : ''}'),
                       if (!item.discountIsPercent && item.discountPerUnit && item.discount > 0)
-                        _buildItemDetail('Net',
-                            '$_currencySymbol${AmountFormat.money(item.effectivePrice - item.discount)}/item',
+                        _buildItemDetail(tr('Net'),
+                            '$_currencySymbol${AmountFormat.money(item.effectivePrice - item.discount)}${tr('/item')}',
                             color: Colors.teal[700]),
                       if (item.extraCost != null && item.extraCost! > 0)
-                        _buildItemDetail('Extra',
+                        _buildItemDetail(tr('Extra'),
                             '+$_currencySymbol${AmountFormat.money(item.extraCost!)}',
                             color: Colors.teal[700]),
                       // Credit note: qty still returnable (linked invoice)
@@ -7355,8 +7354,8 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
             children: [
               Row(
                 children: [
-                  const Text(
-                    'ITEMS',
+                  Text(
+                    tr('ITEMS'),
                     style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
@@ -7847,7 +7846,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
             ),
             FilledButton(
               onPressed: () => Navigator.pop(ctx, controller.text),
-              child: const Text('Save'),
+              child: Text(tr('Save')),
             ),
           ],
         ),
@@ -7932,7 +7931,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
             ),
             FilledButton(
               onPressed: () => Navigator.pop(ctx, dialogController.text),
-              child: const Text('Save'),
+              child: Text(tr('Save')),
             ),
           ],
         ),
@@ -8299,7 +8298,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           // Tax first (used on most invoices); notes last (occasional).
-                          _sectionLabelV2('Tax settings'),
+                          _sectionLabelV2(tr('Tax settings')),
                           _lockedV2(_taxSettingsSectionV2()),
                           const SizedBox(height: 18),
                           _lockedV2(_buildAdditionalCostsSection()),
@@ -8313,7 +8312,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                             _paymentSectionV2(total),
                           ],
                           const SizedBox(height: 18),
-                          _sectionLabelV2('Notes'),
+                          _sectionLabelV2(tr('Notes')),
                           _notesFieldV2(),
                         ],
                       ),
@@ -8469,7 +8468,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
               ],
               Flexible(
                 child: Tooltip(
-                  message: 'Shortcut: Ctrl+s',
+                  message: tr('Shortcut: Ctrl+s'),
                   child: ElevatedButton.icon(
                     onPressed: invoiceItems.isNotEmpty && !isLoading
                         ? (!hasSavedRow
@@ -8501,14 +8500,14 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                                 : Icons.update),
                     label: Text(
                       isLoading
-                          ? 'Processing...'
+                          ? tr('Processing...')
                           : (!hasSavedRow
-                              ? (compact ? 'Create $invoiceType' : 'Create $invoiceType (Ctrl+S)')
+                              ? (compact ? tr('Create $invoiceType') : '${tr('Create $invoiceType')} (Ctrl+S)')
                               : isDraftRow
                                   ? (compact
                                       ? AppLocalizations.of(context)!.createInvoiceFinalizeButton(_invoiceTypeLabel(invoiceType))
                                       : '${AppLocalizations.of(context)!.createInvoiceFinalizeButton(_invoiceTypeLabel(invoiceType))} (Ctrl+S)')
-                                  : (compact ? 'Update $invoiceType' : 'Update $invoiceType (Ctrl+S)')),
+                                  : (compact ? tr('Update $invoiceType') : '${tr('Update $invoiceType')} (Ctrl+S)')),
                       overflow: TextOverflow.ellipsis,
                       maxLines: 1,
                       style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
@@ -8589,7 +8588,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Tax first (used on most invoices); notes last (occasional).
-              _sectionLabelV2('Tax settings'),
+              _sectionLabelV2(tr('Tax settings')),
               _lockedV2(_taxSettingsSectionV2()),
               const SizedBox(height: 18),
               _lockedV2(_buildAdditionalCostsSection()),
@@ -8603,7 +8602,7 @@ class _CreateInvoiceScreenV2State extends ConsumerState<CreateInvoiceScreenV2> {
                 _paymentSectionV2(total),
               ],
               const SizedBox(height: 18),
-              _sectionLabelV2('Notes'),
+              _sectionLabelV2(tr('Notes')),
               _notesFieldV2(),
             ],
           ),

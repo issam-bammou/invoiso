@@ -7,6 +7,7 @@ import 'package:invoiso/services/gst/gstr1_builder.dart';
 import 'package:invoiso/utils/amount_in_words.dart';
 import 'pdf_settings.dart';
 import 'pdf_widgets.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 /// Invoice + PDF settings → the template engine's data map. The engine never
 /// sees app classes (contract: `packages/invoiso_template_engine`).
@@ -93,8 +94,8 @@ Map<String, dynamic> buildTemplateData(
   final numberLabel =
       (invoice.type == 'Quotation' || invoice.type == 'Delivery Note') &&
           (invoice.invoiceTitle?.isNotEmpty ?? false)
-      ? '${invoice.invoiceTitle} No.'
-      : '${invoice.type} No.';
+      ? tr('{0} No.', [tr(invoice.invoiceTitle!)])
+      : tr('{0} No.', [tr(invoice.type)]);
   final metaKeys = pdfMetadataColumnKeys
       .where((k) => s.metadataColumns[k] == true)
       .toList();
@@ -193,13 +194,13 @@ Map<String, dynamic> buildTemplateData(
               '-',
         },
         {
-          'label': 'Dated',
+          'label': tr('Dated'),
           'value': formatPdfDateTime(invoice.date, s.datePattern,
               showTime: s.showTimeInPdf, timeFormat: s.pdfTimeFormat),
         },
         if (invoice.dueDate != null)
           {
-            'label': 'Due Date',
+            'label': tr('Due Date'),
             'value': formatPdfDate(invoice.dueDate!, s.datePattern),
           },
       ],
@@ -214,13 +215,13 @@ Map<String, dynamic> buildTemplateData(
               '-',
         },
         {
-          'label': 'Dated',
+          'label': tr('Dated'),
           'value': formatPdfDateTime(invoice.date, s.datePattern,
               showTime: s.showTimeInPdf, timeFormat: s.pdfTimeFormat),
         },
         if (invoice.dueDate != null)
           {
-            'label': 'Due Date',
+            'label': tr('Due Date'),
             'value': formatPdfDate(invoice.dueDate!, s.datePattern),
           },
         for (final f in invoice.customFields)
@@ -330,8 +331,8 @@ Map<String, dynamic> buildTemplateData(
       // Extra (invoice-level) discount row, as in the built-ins.
       'extraDiscount': invoice.invoiceDiscountAmount,
       'extraDiscountLabel': invoice.invoiceDiscountType == InvoiceDiscountType.percent
-          ? 'Extra Discount (${invoice.invoiceDiscountValue.toStringAsFixed(1)}%)'
-          : 'Extra Discount',
+          ? tr('Extra Discount ({0}%)', [invoice.invoiceDiscountValue.toStringAsFixed(1)])
+          : tr('Extra Discount'),
       'previousBalanceDue': previousBalanceDue,
       'totalDue': totalDue,
       'roundedTotal': s.showRoundOff
@@ -358,7 +359,7 @@ Map<String, dynamic> buildTemplateData(
       'qrLabel': qrLabel ?? '',
       // QR box title: the uploaded QR's label, else "Pay via UPI"; empty when
       // no QR prints.
-      'qrTitle': !showUpiQr ? '' : (qrLabel ?? 'Pay via UPI'),
+      'qrTitle': !showUpiQr ? '' : (qrLabel ?? tr('Pay via UPI')),
     },
     'bank': {
       'name': bankAccount?.bankName ?? '',
@@ -380,7 +381,7 @@ Map<String, dynamic> buildTemplateData(
       // always set (layouts use it to tell this app from 4.6.0).
       'showHsn': s.showHsnColumn &&
           invoice.items.any((i) => i.product.hsncode.trim().isNotEmpty),
-      'hsnLabel': isIndiaCountry(company?.country) ? 'HSN/SAC' : 'HS Code',
+      'hsnLabel': isIndiaCountry(company?.country) ? 'HSN/SAC' : tr('HS Code'),
       'showQuantity': s.showQuantity,
       'showDiscount': s.showDiscount,
       // Like the built-ins: the Product/Service tag only when the business

@@ -7,6 +7,7 @@ import '../common/supported_currencies.dart';
 import '../models/custom_field_def.dart';
 import '../models/custom_invoice_layout.dart';
 import 'database_helper.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 class SettingsService {
   static final dbHelper = DatabaseHelper();
@@ -61,7 +62,7 @@ class SettingsService {
   static String normalizePdfThemeColor(String hexColor) {
     final normalized = hexColor.trim().replaceFirst('#', '').toUpperCase();
     if (!RegExp(r'^[0-9A-F]{6}$').hasMatch(normalized)) {
-      throw ArgumentError('PDF theme color must be a 6-digit hex value.');
+      throw ArgumentError(tr('PDF theme color must be a 6-digit hex value.'));
     }
     return '#$normalized';
   }
@@ -173,7 +174,7 @@ class SettingsService {
       final defaults = [
         for (var i = 0; i < _defaultCustomFieldLabels.length; i++)
           CustomFieldDef(
-              id: 'cf-${i + 1}', label: _defaultCustomFieldLabels[i], sortOrder: i),
+              id: 'cf-${i + 1}', label: tr(_defaultCustomFieldLabels[i]), sortOrder: i),
       ];
       await setCustomFieldDefs(defaults);
       return defaults;

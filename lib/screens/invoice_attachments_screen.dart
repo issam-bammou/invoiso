@@ -11,6 +11,7 @@ import 'package:invoiso/models/invoice.dart';
 import 'package:invoiso/models/invoice_attachment.dart';
 import 'package:invoiso/utils/error_handler.dart';
 import 'package:invoiso/services/backend_services.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 /// Customer / Private photo tabs for one invoice. Edits a copy of the drafts
 /// it is given and returns them on Done (null on back / discard) — the caller
@@ -36,7 +37,7 @@ class InvoiceAttachmentsScreen extends StatefulWidget {
     final drafts = await BackendServices.attachments.draftsFor(invoice.id);
     if (!context.mounted) return false;
     final result = await open(context,
-        document: '${invoice.type} #${invoice.invoiceNumber ?? invoice.id}',
+        document: '${tr(invoice.type)} #${invoice.invoiceNumber ?? invoice.id}',
         initial: drafts);
     if (result == null) return false;
     try {

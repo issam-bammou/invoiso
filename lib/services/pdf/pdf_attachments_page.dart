@@ -4,6 +4,7 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:invoiso/common/constants.dart';
 import 'package:invoiso/models/invoice.dart';
 import 'package:invoiso/models/invoice_attachment.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 /// "Attachments" section appended to the end of a template's page flow: the
 /// customer photos in [Invoice.pdfAttachments], as a grid or one per row with
@@ -124,7 +125,7 @@ List<pw.Widget> buildAttachmentsSection(
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
           pw.SizedBox(height: 14 * pageScale),
-          pw.Text('Attachments',
+          pw.Text(tr('Attachments'),
               style: pw.TextStyle(
                   fontSize: captionFs * 4 / 3,
                   fontWeight: pw.FontWeight.bold)),
@@ -140,4 +141,6 @@ List<pw.Widget> buildAttachmentsSection(
 /// "N photo(s) attached" line for the invoice body (beside / under the
 /// totals), pointing at the Attachments section.
 String attachedPhotosNote(int count) =>
-    '$count photo${count == 1 ? '' : 's'} attached - see Attachments below';
+    count == 1
+        ? tr('1 photo attached - see Attachments below')
+        : tr('{0} photos attached - see Attachments below', [count]);

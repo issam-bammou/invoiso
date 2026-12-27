@@ -7,6 +7,7 @@ import 'package:invoiso/services/help_search/help_search_service.dart';
 import 'package:invoiso/services/help_search/highlight_util.dart';
 import 'package:invoiso/services/help_search/searchable_item.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 /// Opens the Help & Settings search as a centered popup dialog.
 Future<void> showHelpSearchDialog(BuildContext context) {
@@ -149,7 +150,7 @@ class _HelpSearchScreenState extends State<HelpSearchScreen> {
               children: [
                 Expanded(
                   child: Text(
-                    'Search Help & Settings',
+                    tr('Search Help & Settings'),
                     style: Theme.of(context)
                         .textTheme
                         .titleLarge
@@ -159,12 +160,12 @@ class _HelpSearchScreenState extends State<HelpSearchScreen> {
                 TextButton.icon(
                   onPressed: _contactSupport,
                   icon: const Icon(Icons.support_agent_outlined, size: 18),
-                  label: const Text('Contact Support'),
+                  label: Text(tr('Contact Support')),
                 ),
                 const SizedBox(width: 4),
                 IconButton(
                   icon: const Icon(Icons.close),
-                  tooltip: 'Close',
+                  tooltip: tr('Close'),
                   onPressed: () => Navigator.of(context).pop(),
                 ),
               ],
@@ -185,8 +186,8 @@ class _HelpSearchScreenState extends State<HelpSearchScreen> {
               padding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
               child: Text(
                 _results.isEmpty
-                    ? 'No matching results'
-                    : '${_results.length} result${_results.length == 1 ? '' : 's'}',
+                    ? tr('No matching results')
+                    : (_results.length == 1 ? tr('{0} result', [1]) : tr('{0} results', [_results.length])),
                 style: Theme.of(context)
                     .textTheme
                     .labelMedium
@@ -204,14 +205,14 @@ class _HelpSearchScreenState extends State<HelpSearchScreen> {
                 return _controller.text.trim().isEmpty && _selectedCategory == null
                     ? _EmptyState(
                         icon: Icons.search,
-                        text: 'Type to search, or pick a category to browse',
+                        text: tr('Type to search, or pick a category to browse'),
                         colors: colors,
                       )
                     : _EmptyState(
                         icon: Icons.search_off,
-                        text: "Can't find what you're looking for?",
+                        text: tr('Can\'t find what you\'re looking for?'),
                         colors: colors,
-                        actionLabel: 'Contact Support',
+                        actionLabel: tr('Contact Support'),
                         onAction: _contactSupport,
                       );
               },
@@ -262,7 +263,7 @@ class _HelpSearchScreenState extends State<HelpSearchScreen> {
           child: _selected == null
               ? _EmptyState(
                   icon: Icons.chat_bubble_outline,
-                  text: 'Select a question to see the answer',
+                  text: tr('Select a question to see the answer'),
                   colors: colors,
                 )
               : Padding(
@@ -312,10 +313,10 @@ class _CategoryChips extends StatelessWidget {
       scrollDirection: Axis.horizontal,
       child: Row(
         children: [
-          _chip(context, label: 'All', value: null),
+          _chip(context, label: tr('All'), value: null),
           for (final category in categories) ...[
             const SizedBox(width: 8),
-            _chip(context, label: category, value: category),
+            _chip(context, label: tr(category), value: category),
           ],
         ],
       ),
@@ -355,7 +356,7 @@ class _SearchField extends StatelessWidget {
             autofocus: true,
             onChanged: onChanged,
             decoration: InputDecoration(
-              hintText: 'Ask a question, e.g. "forgot password"',
+              hintText: tr('Ask a question, e.g. "forgot password"'),
               prefixIcon: const Icon(Icons.search),
               suffixIcon: controller.text.isEmpty
                   ? null

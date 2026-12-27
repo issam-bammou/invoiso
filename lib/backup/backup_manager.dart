@@ -17,6 +17,7 @@ import 'package:uuid/uuid.dart';
 import 'package:invoiso/common/common.dart';
 import 'package:invoiso/models/backup_info.dart';
 import 'package:invoiso/models/backup_results.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 class BackupManager {
   static const String _backupExtension = '.invoicedb';
@@ -79,14 +80,14 @@ class BackupManager {
 
       return BackupResult(
         success: true,
-        message: 'Backup created successfully',
+        message: tr('Backup created successfully'),
         filePath: backupPath,
         timestamp: DateTime.now(),
       );
     } catch (e) {
       return BackupResult(
         success: false,
-        message: 'Backup failed: ${e.toString()}',
+        message: tr('Backup failed: {0}', [e.toString()]),
       );
     }
   }
@@ -202,7 +203,7 @@ class BackupManager {
     }
     final db = File(join(outDir, _zipDbName));
     if (!await db.exists()) {
-      throw const FormatException('Backup archive has no database');
+      throw FormatException(tr('Backup archive has no database'));
     }
     return db;
   }
@@ -260,7 +261,7 @@ class BackupManager {
       if (!await backupFile.exists()) {
         return BackupResult(
           success: false,
-          message: 'Backup file not found',
+          message: tr('Backup file not found'),
         );
       }
 
@@ -268,7 +269,7 @@ class BackupManager {
       if (!await verifyBackup(backupPath)) {
         return BackupResult(
           success: false,
-          message: 'Backup file is corrupted or invalid',
+          message: tr('Backup file is corrupted or invalid'),
         );
       }
 
@@ -281,20 +282,20 @@ class BackupManager {
       } else {
         return BackupResult(
           success: false,
-          message: 'Unsupported backup format',
+          message: tr('Unsupported backup format'),
         );
       }
 
       return BackupResult(
         success: true,
-        message: 'Backup restored successfully',
+        message: tr('Backup restored successfully'),
         filePath: backupPath,
         timestamp: DateTime.now(),
       );
     } catch (e) {
       return BackupResult(
         success: false,
-        message: 'Restore failed: ${e.toString()}',
+        message: tr('Restore failed: {0}', [e.toString()]),
       );
     }
   }
@@ -335,8 +336,7 @@ class BackupManager {
     await backupDb.close();
     if (backupVersion > DatabaseHelper().dbVersion) {
       throw Exception(
-        'This backup was created by a newer version of the app '
-        '(database v$backupVersion). Update the app to restore it.',
+        tr('This backup was created by a newer version of the app (database v{0}). Update the app to restore it.', [backupVersion]),
       );
     }
 
@@ -379,8 +379,7 @@ class BackupManager {
         // user's data, so keep it and tell the user where it is.
         keepSafetyCopy = true;
         throw Exception(
-          'Restore failed ($e) and rollback failed ($rollbackError). '
-          'Your previous data is saved at: $safetyPath',
+          tr('Restore failed ({0}) and rollback failed ({1}). Your previous data is saved at: {2}', [e, rollbackError, safetyPath]),
         );
       }
       rethrow;
@@ -406,8 +405,7 @@ class BackupManager {
       final backupVersion = metadata['version'] as String?;
       if (backupVersion != null && backupVersion != supportedVersion) {
         throw Exception(
-          'Incompatible backup version: $backupVersion. '
-          'This backup was created with a newer version of the app.',
+          tr('Incompatible backup version: {0}. This backup was created with a newer version of the app.', [backupVersion]),
         );
       }
     }
@@ -431,8 +429,7 @@ class BackupManager {
               .firstOrNull;
       if (unknown != null) {
         throw Exception(
-          'This backup was created by a newer version of the app '
-          '(unknown $unknown). Update the app to restore it.',
+          tr('This backup was created by a newer version of the app (unknown {0}). Update the app to restore it.', [unknown]),
         );
       }
     }
@@ -601,12 +598,12 @@ class BackupManager {
 
       return BackupResult(
         success: false,
-        message: 'No file selected',
+        message: tr('No file selected'),
       );
     } catch (e) {
       return BackupResult(
         success: false,
-        message: 'Import failed: ${e.toString()}',
+        message: tr('Import failed: {0}', [e.toString()]),
       );
     }
   }
@@ -616,7 +613,7 @@ class BackupManager {
     try {
       final file = File(backupPath);
       if (!await file.exists()) {
-        return BackupResult(success: false, message: 'Backup file not found');
+        return BackupResult(success: false, message: tr('Backup file not found'));
       }
 
       final downloadsDir = await _getDownloadsDirectory();
@@ -627,12 +624,12 @@ class BackupManager {
 
       return BackupResult(
         success: true,
-        message: 'Backup downloaded to Downloads folder',
+        message: tr('Backup downloaded to Downloads folder'),
         filePath: newPath,
         timestamp: DateTime.now(),
       );
     } catch (e) {
-      return BackupResult(success: false, message: 'Download failed: ${e.toString()}');
+      return BackupResult(success: false, message: tr('Download failed: {0}', [e.toString()]));
     }
   }
 

@@ -1,3 +1,4 @@
+import 'package:invoiso/l10n/tr.dart';
 class CustomerIdentity {
   const CustomerIdentity._();
 
@@ -13,6 +14,8 @@ class CustomerIdentity {
 
   static String displayName(String? name) {
     final trimmed = name?.trim();
-    return trimmed == null || trimmed.isEmpty ? unknownName : trimmed;
+    return trimmed == null || trimmed.isEmpty || trimmed == unknownName
+        ? tr(unknownName)
+        : trimmed;
   }
 }

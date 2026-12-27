@@ -19,6 +19,7 @@ import 'package:invoiso/models/invoice.dart';
 import 'package:invoiso/models/invoice_item.dart';
 import 'package:invoiso/models/refund.dart';
 import 'package:invoiso/utils/app_logger.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 const _tag = 'ReturnService';
 const _eps = InvoiceCalculator.moneyEpsilon;
@@ -270,12 +271,12 @@ class ReturnService {
         .toDouble();
     if (applied - refunded > _eps) {
       throw StateError(
-          'Cannot void: some of this credit note has already been applied to an invoice');
+          tr('Cannot void: some of this credit note has already been applied to an invoice'));
     }
     // Paid-out cash can't be un-recorded — void would erase the refund rows.
     if (refunded > _eps) {
       throw StateError(
-          'Cannot void: a refund was already paid against this credit note');
+          tr('Cannot void: a refund was already paid against this credit note'));
     }
 
     await _restock(cn, direction: -1);

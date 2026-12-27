@@ -9,6 +9,7 @@ import 'package:invoiso/providers/repositories.dart';
 import 'package:invoiso/services/pdf/pdf_settings.dart';
 import 'package:invoiso/services/pdf/pdf_widgets.dart'
     show pdfMetadataColumnKeys, pdfMetaHeaderText;
+import 'package:invoiso/l10n/tr.dart';
 
 /// Settings → Column Labels: document texts (title, number, customer) and
 /// item-table headings for the built-in PDF templates and thermal receipts.
@@ -162,7 +163,7 @@ class _ColumnLabelsSettingsScreenState
             icon: const Icon(Icons.arrow_drop_down),
             onSelected: (v) => setState(() => _controllers[key]!.text = v),
             itemBuilder: (_) => [
-              for (final s in _suggestions[key]!)
+              for (final s in _suggestions[key]!.map(tr).toSet())
                 PopupMenuItem(value: s, child: Text(s)),
             ],
           ),
@@ -307,22 +308,22 @@ class _ColumnLabelsSettingsScreenState
                           Text(l10n.documentLabelsColumnsSectionTitle,
                               style: const TextStyle(fontWeight: FontWeight.bold)),
                           const SizedBox(height: 12),
-                          _field('slNo', l10n.columnLabelsSlNoLabel, 'Sl No',
+                          _field('slNo', l10n.columnLabelsSlNoLabel, tr('Sl No'),
                               Icons.format_list_numbered),
                           _field('item', l10n.columnLabelsItemLabel,
-                              'Item Name', Icons.inventory_2_outlined),
+                              tr('Item Name'), Icons.inventory_2_outlined),
                           _field(_qtyKey, l10n.invoiceSettingsQuantityColumnLabel,
-                              'Qty', Icons.tag,
+                              tr('Qty'), Icons.tag,
                               helper: l10n.columnLabelsQtyNote),
                           _field('hsn', l10n.columnLabelsHsnLabel,
-                              _isIndia ? 'HSN/SAC' : 'HS Code', Icons.qr_code_2),
+                              _isIndia ? 'HSN/SAC' : tr('HS Code'), Icons.qr_code_2),
                           _field('price', l10n.columnLabelsPriceLabel,
-                              'Price / Rate', Icons.sell_outlined),
-                          _field('tax', l10n.columnLabelsTaxLabel, 'Tax',
+                              tr('Price / Rate'), Icons.sell_outlined),
+                          _field('tax', l10n.columnLabelsTaxLabel, tr('Tax'),
                               Icons.percent),
                           _field('discount', l10n.columnLabelsDiscountLabel,
-                              'Discount', Icons.discount_outlined),
-                          _field('total', l10n.columnLabelsTotalLabel, 'Total',
+                              tr('Discount'), Icons.discount_outlined),
+                          _field('total', l10n.columnLabelsTotalLabel, tr('Total'),
                               Icons.functions),
                           const SizedBox(height: 12),
                           Text(l10n.pdfSettingsMetadataColumnsLabel,

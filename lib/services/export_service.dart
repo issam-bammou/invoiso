@@ -15,6 +15,7 @@ import 'package:invoiso/models/invoice.dart';
 import 'package:invoiso/services/pdf_service.dart';
 import 'package:invoiso/utils/formatters.dart';
 import 'package:invoiso/utils/fs_utils.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 /// Invoice CSV export columns, in file order.
 enum InvoiceCsvColumn {
@@ -53,29 +54,29 @@ enum InvoiceCsvColumn {
 
   /// CSV header (also the picker label); [docType] names the ID column.
   String header(String docType) => switch (this) {
-        id => '$docType ID',
-        date => 'Date',
-        dueDate => 'Due Date',
-        customer => 'Customer',
-        phone => 'Phone',
-        email => 'Email',
-        address => 'Address',
-        customerGstin => 'Customer GSTIN',
-        placeOfSupply => 'Place of Supply',
-        type => 'Type',
-        status => 'Status',
-        subtotal => 'Subtotal',
-        discount => 'Discount',
-        charges => 'Charges',
-        tax => 'Tax',
-        total => 'Total',
-        paid => 'Paid',
-        balance => 'Balance Due',
-        currency => 'Currency',
+        id => tr('{0} ID', [tr(docType)]),
+        date => tr('Date'),
+        dueDate => tr('Due Date'),
+        customer => tr('Customer'),
+        phone => tr('Phone'),
+        email => tr('Email'),
+        address => tr('Address'),
+        customerGstin => tr('Customer GSTIN'),
+        placeOfSupply => tr('Place of Supply'),
+        type => tr('Type'),
+        status => tr('Status'),
+        subtotal => tr('Subtotal'),
+        discount => tr('Discount'),
+        charges => tr('Charges'),
+        tax => tr('Tax'),
+        total => tr('Total'),
+        paid => tr('Paid'),
+        balance => tr('Balance Due'),
+        currency => tr('Currency'),
         upi => 'UPI',
-        items => 'Items',
-        notes => 'Notes',
-        privateNotes => 'Private Notes',
+        items => tr('Items'),
+        notes => tr('Notes'),
+        privateNotes => tr('Private Notes'),
       };
 }
 
@@ -95,7 +96,7 @@ class ExportService {
     final filename = '${prefix}_${DateTime.now().millisecondsSinceEpoch}.csv';
 
     final savePath = await FilePicker.platform.saveFile(
-      dialogTitle: 'Save $type CSV',
+      dialogTitle: tr('Save {0} CSV', [tr(type)]),
       fileName: filename,
       type: FileType.custom,
       allowedExtensions: ['csv'],

@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:invoiso/common/common.dart';
 import 'package:invoiso/services/backend_services.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 /// Leading characters that make Excel/LibreOffice treat a cell as a formula.
 const _csvFormulaTriggers = ['=', '+', '-', '@', '\t', '\r'];
@@ -66,7 +67,7 @@ class AppFormatters {
   static final _numberFormat = NumberFormat('#,##0.00');
 
   static String formatDate(DateTime? date) =>
-      date != null ? _dateFormat.format(date) : 'Unknown date';
+      date != null ? _dateFormat.format(date) : tr('Unknown date');
 
   static String formatShortDate(DateTime? date, {String pattern = 'dd/MM/yyyy'}) =>
       date != null ? DateFormat(pattern).format(date) : '-';

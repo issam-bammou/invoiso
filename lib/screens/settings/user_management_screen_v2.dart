@@ -8,6 +8,7 @@ import 'package:invoiso/providers/app_config_provider.dart';
 import 'package:invoiso/screens/auth/recovery_code_screen.dart';
 import 'package:invoiso/services/auth/password_recovery.dart';
 import 'package:invoiso/utils/password_utils.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 class UserManagementScreenV2 extends ConsumerStatefulWidget {
   final User currentUser;
@@ -884,25 +885,25 @@ class _UserManagementScreenV2State extends ConsumerState<UserManagementScreenV2>
     return Row(
       children: [
         _statCardV2(
-          label: 'Total Users',
+          label: tr('Total Users'),
           value: '${_users.length}',
-          subtitle: 'All users',
+          subtitle: tr('All users'),
           icon: Icons.groups_outlined,
           accent: Theme.of(context).primaryColor,
         ),
         const SizedBox(width: 12),
         _statCardV2(
-          label: 'Admin Users',
+          label: tr('Admin Users'),
           value: '$_adminCountV2',
-          subtitle: 'Full access',
+          subtitle: tr('Full access'),
           icon: Icons.admin_panel_settings_outlined,
           accent: Colors.purple,
         ),
         const SizedBox(width: 12),
         _statCardV2(
-          label: 'Regular Users',
+          label: tr('Regular Users'),
           value: '$_regularCountV2',
-          subtitle: 'Standard access',
+          subtitle: tr('Standard access'),
           icon: Icons.person_outline,
           accent: Colors.blue,
         ),

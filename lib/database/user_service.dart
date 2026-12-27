@@ -3,6 +3,7 @@ import 'package:invoiso/utils/session_manager.dart';
 import 'database_helper.dart';
 import 'package:invoiso/utils/app_logger.dart';
 import 'package:invoiso/utils/password_utils.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 const _tag = 'UserService';
 
@@ -140,7 +141,7 @@ class UserService {
       return result;
     } catch (e) {
       AppLogger.e(_tag, 'Error deleting user', e);
-      throw Exception('Failed to delete user: $e');
+      throw Exception(tr('Failed to delete user: {0}', [e]));
     }
   }
 

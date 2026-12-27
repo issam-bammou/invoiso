@@ -1,4 +1,3 @@
-import 'package:intl/intl.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:invoiso/common/common.dart';
@@ -9,6 +8,7 @@ import 'package:invoiso/models/customer_field_settings.dart';
 import 'package:invoiso/services/pdf/pdf_settings.dart';
 import 'pdf_widgets.dart';
 import 'package:invoiso/utils/formatters.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 const double _thermalMargin = 4 * PdfPageFormat.mm;
 
@@ -150,7 +150,7 @@ pw.Page buildThermalTemplate(
       !hidePrices && invoice.taxMode == TaxMode.perItem && showTaxColumn;
   final qtyLabel = invoice.quantityLabel?.isNotEmpty == true
       ? invoice.quantityLabel!
-      : 'Qty';
+      : tr('Qty');
   // Sub-lines indent past the Sl column; flush left when it's hidden.
   final detailIndent = showSlNo ? 12.0 : 0.0;
   final tableIndent = showSlNo ? 14.0 : 0.0;
@@ -209,7 +209,7 @@ pw.Page buildThermalTemplate(
                       pw.SizedBox(width: 4),
                     ],
                     pw.Expanded(
-                      child: pw.Text('${columnLabels['price'] ?? 'Rate'}:$rate',
+                      child: pw.Text('${columnLabels['price'] ?? tr('Rate')}:$rate',
                           style: const pw.TextStyle(fontSize: smallFs)),
                     ),
                     if (showItemTax) ...[
@@ -239,7 +239,7 @@ pw.Page buildThermalTemplate(
                 pw.Padding(
                   padding: pw.EdgeInsets.only(left: detailIndent),
                   child: pw.Text(
-                    '${columnLabels['discount'] ?? 'Disc'}: -${AmountFormat.money(item.totalDiscount)}'
+                    '${columnLabels['discount'] ?? tr('Disc')}: -${AmountFormat.money(item.totalDiscount)}'
                     '${item.discountIsPercent ? ' (${item.discount == item.discount.roundToDouble() ? item.discount.toInt() : item.discount}%)' : ''}',
                     style: const pw.TextStyle(
                         fontSize: smallFs, color: PdfColors.orange800),
@@ -311,7 +311,7 @@ pw.Page buildThermalTemplate(
                 pw.Padding(
                   padding: pw.EdgeInsets.only(left: tableIndent),
                   child: pw.Text(
-                    '${columnLabels['discount'] ?? 'Discount'}: -${AmountFormat.money(item.totalDiscount)}'
+                    '${columnLabels['discount'] ?? tr('Discount')}: -${AmountFormat.money(item.totalDiscount)}'
                     '${item.discountIsPercent ? ' (${item.discount == item.discount.roundToDouble() ? item.discount.toInt() : item.discount}%)' : ''}',
                     style: const pw.TextStyle(
                         fontSize: smallFs, color: PdfColors.orange800),
@@ -334,9 +334,9 @@ pw.Page buildThermalTemplate(
 
     return [
       pw.SizedBox(height: 4),
-      centerText('=== TAX SUMMARY ===', fontSize: smallFs, bold: true),
+      centerText(tr('=== TAX SUMMARY ==='), fontSize: smallFs, bold: true),
       pw.SizedBox(height: 2),
-      labelValue('Taxable Amt:',
+      labelValue(tr('Taxable Amt:'),
           '$currencySymbol ${AmountFormat.money(totalTaxable)}',
           fontSize: smallFs),
       if (showCgstSgst && isIndia && invoice.isInterState)
@@ -348,7 +348,7 @@ pw.Page buildThermalTemplate(
         labelValue('CGST:', '$currencySymbol ${AmountFormat.money(totalTax / 2)}',
             fontSize: smallFs),
       ],
-      labelValue('Total Tax:', '$currencySymbol ${AmountFormat.money(totalTax)}',
+      labelValue(tr('Total Tax:'), '$currencySymbol ${AmountFormat.money(totalTax)}',
           fontSize: smallFs),
     ];
   }
@@ -359,7 +359,7 @@ pw.Page buildThermalTemplate(
     final netTotal = roundNetTotal(invoice.total + previousBalanceDue);
     return [
       if (invoice.status == 'declined')
-        centerText('*** DECLINED ***', fontSize: titleFs, bold: true),
+        centerText(tr('*** DECLINED ***'), fontSize: titleFs, bold: true),
       // ── Business Header ──
       // Scaled relative to 'medium' so the default size stays at titleFs.
       centerText(showCompanyName ? (company?.name ?? '') : '',
@@ -372,7 +372,7 @@ pw.Page buildThermalTemplate(
         centerText(company!.address, fontSize: smallFs),
       packedLine([
         if (showPhone && (company?.phone ?? '').isNotEmpty)
-          'Ph: ${company!.phone}',
+          tr('Ph: {0}', [company!.phone]),
         if (showEmail && (company?.email ?? '').isNotEmpty) company!.email,
         if (showWebsite && (company?.website ?? '').isNotEmpty)
           company!.website,
@@ -401,7 +401,7 @@ pw.Page buildThermalTemplate(
             pw.Text(
                 '${invoice.thermalNumberLabel}: ${invoice.pdfNumberText(invoicePrefix, showLeadingZeros: showLeadingZeros)}',
                 style: const pw.TextStyle(fontSize: bodyFs)),
-          pw.Text('Date: $dateStr',
+          pw.Text(tr('Date: {0}', [dateStr]),
               style: const pw.TextStyle(fontSize: bodyFs)),
         ],
       ),
@@ -409,8 +409,8 @@ pw.Page buildThermalTemplate(
         pw.Row(
           mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
           children: [
-            pw.Text('Due:', style: const pw.TextStyle(fontSize: bodyFs)),
-            pw.Text(DateFormat(datePattern, 'en_US').format(invoice.dueDate!),
+            pw.Text(tr('Due:'), style: const pw.TextStyle(fontSize: bodyFs)),
+            pw.Text(formatPdfDate(invoice.dueDate!, datePattern),
                 style: const pw.TextStyle(fontSize: bodyFs)),
           ],
         ),
@@ -418,7 +418,7 @@ pw.Page buildThermalTemplate(
       pw.SizedBox(height: 2),
 
       // ── Customer ──
-      pw.Text('Name: ${invoice.customer.name}',
+      pw.Text(tr('Name: {0}', [invoice.customer.name]),
           style: pw.TextStyle(
               fontSize: bodyFs, fontWeight: pw.FontWeight.bold)),
       if (showCustomerBusinessName && invoice.customer.businessName.isNotEmpty)
@@ -428,7 +428,7 @@ pw.Page buildThermalTemplate(
         pw.Text(invoice.customer.address,
             style: const pw.TextStyle(fontSize: smallFs)),
       if (showCustomerPhone && invoice.customer.phone.isNotEmpty)
-        pw.Text('Ph: ${invoice.customer.phone}',
+        pw.Text(tr('Ph: {0}', [invoice.customer.phone]),
             style: const pw.TextStyle(fontSize: smallFs)),
       if (showCustomerEmail && invoice.customer.email.isNotEmpty)
         pw.Text(invoice.customer.email,
@@ -443,10 +443,10 @@ pw.Page buildThermalTemplate(
         pw.Text(line, style: const pw.TextStyle(fontSize: smallFs)),
       if (showShipTo(invoice.customer, customerFields)) ...[
         pw.SizedBox(height: 2),
-        pw.Text('Ship To:',
+        pw.Text(tr('Ship To:'),
             style: pw.TextStyle(
                 fontSize: bodyFs, fontWeight: pw.FontWeight.bold)),
-        for (final line in shipToLines(invoice.customer, phonePrefix: 'Ph: '))
+        for (final line in shipToLines(invoice.customer, phonePrefix: tr('Ph: ')))
           pw.Text(line, style: const pw.TextStyle(fontSize: smallFs)),
       ],
       pw.SizedBox(height: 3),
@@ -463,10 +463,10 @@ pw.Page buildThermalTemplate(
                     style: pw.TextStyle(
                         fontSize: smallFs, fontWeight: pw.FontWeight.bold))),
             pw.Expanded(
-                child: pw.Text(columnLabels['item'] ?? 'Item',
+                child: pw.Text(columnLabels['item'] ?? tr('Item'),
                     style: pw.TextStyle(
                         fontSize: smallFs, fontWeight: pw.FontWeight.bold))),
-            pw.Text(columnLabels['total'] ?? 'Total',
+            pw.Text(columnLabels['total'] ?? tr('Total'),
                 style: pw.TextStyle(
                     fontSize: smallFs, fontWeight: pw.FontWeight.bold)),
           ],
@@ -477,11 +477,11 @@ pw.Page buildThermalTemplate(
             if (showSlNo)
             pw.SizedBox(
                 width: 14,
-                child: pw.Text(columnLabels['slNo'] ?? 'Sl',
+                child: pw.Text(columnLabels['slNo'] ?? tr('Sl'),
                     style: pw.TextStyle(
                         fontSize: smallFs, fontWeight: pw.FontWeight.bold))),
             pw.Expanded(
-                child: pw.Text(columnLabels['item'] ?? 'Description',
+                child: pw.Text(columnLabels['item'] ?? tr('Description'),
                     style: pw.TextStyle(
                         fontSize: smallFs, fontWeight: pw.FontWeight.bold))),
             if (showQuantity)
@@ -494,20 +494,20 @@ pw.Page buildThermalTemplate(
             if (!hidePrices)
             pw.SizedBox(
                 width: 30,
-                child: pw.Text(columnLabels['price'] ?? 'Rate',
+                child: pw.Text(columnLabels['price'] ?? tr('Rate'),
                     style: pw.TextStyle(
                         fontSize: smallFs, fontWeight: pw.FontWeight.bold))),
             if (showItemTax)
               pw.SizedBox(
                   width: 18,
                   // GST keeps its statutory heading; otherwise the custom Tax label.
-                  child: pw.Text(showGst ? 'GST%' : (columnLabels['tax'] ?? 'Tax%'),
+                  child: pw.Text(showGst ? tr('GST%') : (columnLabels['tax'] ?? tr('Tax%')),
                       style: pw.TextStyle(
                           fontSize: smallFs, fontWeight: pw.FontWeight.bold))),
             if (!hidePrices)
             pw.SizedBox(
                 width: totalColumnWidth,
-                child: pw.Text(columnLabels['total'] ?? 'Total',
+                child: pw.Text(columnLabels['total'] ?? tr('Total'),
                     textAlign: pw.TextAlign.right,
                     style: pw.TextStyle(
                         fontSize: smallFs, fontWeight: pw.FontWeight.bold))),
@@ -524,7 +524,7 @@ pw.Page buildThermalTemplate(
           pw.Padding(
             padding: pw.EdgeInsets.only(left: detailIndent),
             child: pw.Text(
-                'Total $qtyLabel:${totalQuantity == totalQuantity.roundToDouble() ? totalQuantity.toInt().toString() : totalQuantity.toStringAsFixed(2)}',
+                tr('Total {0}:{1}', [qtyLabel, totalQuantity == totalQuantity.roundToDouble() ? totalQuantity.toInt().toString() : totalQuantity.toStringAsFixed(2)]),
                 style: pw.TextStyle(
                     fontSize: smallFs, fontWeight: pw.FontWeight.bold)),
           )
@@ -532,7 +532,7 @@ pw.Page buildThermalTemplate(
           pw.Row(
             children: [
               pw.Expanded(
-                  child: pw.Text('Total $qtyLabel',
+                  child: pw.Text(tr('Total {0}', [qtyLabel]),
                       style: pw.TextStyle(
                           fontSize: smallFs, fontWeight: pw.FontWeight.bold))),
               pw.SizedBox(
@@ -555,15 +555,15 @@ pw.Page buildThermalTemplate(
       // ── Totals (none on a no-price delivery note) ──
       if (!hidePrices) ...[
         pw.SizedBox(height: 2),
-        labelValue('Subtotal:',
+        labelValue(tr('Subtotal:'),
             '$currencySymbol ${AmountFormat.money(invoice.grossSubtotal)}'),
         if (invoice.totalDiscount > 0)
-          labelValue('Discount:',
+          labelValue(tr('Discount:'),
               '-$currencySymbol ${AmountFormat.money(invoice.taxableDiscount)}'),
         // Taxed charges are part of the taxable value → before the tax row.
         for (final c in invoice.additionalCosts)
           if (invoice.chargeTaxableValue(c) case final v?)
-            labelValue(c.label.isEmpty ? 'Extra Cost' : c.label,
+            labelValue(c.label.isEmpty ? tr('Extra Cost') : c.label,
                 v < 0
                     ? '-$currencySymbol ${AmountFormat.money(-v)}'
                     : '$currencySymbol ${AmountFormat.money(v)}'),
@@ -572,21 +572,21 @@ pw.Page buildThermalTemplate(
               '$currencySymbol ${AmountFormat.money(invoice.tax)}'),
         for (final c in invoice.additionalCosts)
           if (invoice.chargeTaxableValue(c) == null)
-            labelValue(c.label.isEmpty ? 'Extra Cost' : c.label,
+            labelValue(c.label.isEmpty ? tr('Extra Cost') : c.label,
                 c.amount < 0
                     ? '-$currencySymbol ${AmountFormat.money(-c.amount)}'
                     : '$currencySymbol ${AmountFormat.money(c.amount)}'),
         if (invoice.invoiceDiscountAmount > 0)
           labelValue(invoice.invoiceDiscountType == InvoiceDiscountType.percent
-              ? "Extra Discount (${invoice.invoiceDiscountValue.toStringAsFixed(1)}%)"
-              : "Extra Discount ",
+              ? tr('Extra Discount ({0}%)', [invoice.invoiceDiscountValue.toStringAsFixed(1)])
+              : tr('Extra Discount '),
             "-$currencySymbol ${AmountFormat.money(invoice.invoiceDiscountAmount)}",),
 
         pw.SizedBox(height: 2),
         pw.Row(
           mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
           children: [
-            pw.Text('TOTAL',
+            pw.Text(tr('TOTAL'),
                 style: pw.TextStyle(
                     fontSize: boldFs, fontWeight: pw.FontWeight.bold)),
             pw.Text(
@@ -596,20 +596,20 @@ pw.Page buildThermalTemplate(
           ],
         ),
         if (previousBalanceDue > 0) ...[
-          labelValue('Prev Balance Due:',
+          labelValue(tr('Prev Balance Due:'),
               '$currencySymbol ${AmountFormat.money(previousBalanceDue)}'),
-          labelValue('Total Due',
+          labelValue(tr('Total Due'),
               '$currencySymbol ${AmountFormat.money(invoice.total + previousBalanceDue)}',
               valueIsBold: true),
         ],
         if (showRoundOff) ...[
           pw.SizedBox(height: 2),
-          labelValue('Round off:',
+          labelValue(tr('Round off:'),
               '$currencySymbol ${AmountFormat.money(netTotal.roundOff)}'),
           pw.Row(
             mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
             children: [
-              pw.Text('NET AMOUNT',
+              pw.Text(tr('NET AMOUNT'),
                   style: pw.TextStyle(
                       fontSize: boldFs, fontWeight: pw.FontWeight.bold)),
               pw.Text('$currencySymbol ${AmountFormat.money(netTotal.rounded)}',
@@ -626,13 +626,13 @@ pw.Page buildThermalTemplate(
 
         if (invoice.amountPaid > 0) ...[
           pw.SizedBox(height: 2),
-          labelValue('Paid:',
+          labelValue(tr('Paid:'),
               '$currencySymbol ${AmountFormat.money(invoice.amountPaid)}'),
           pw.Row(
             mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
             children: [
               pw.Text(
-                  invoice.balanceDue <= 0 ? 'PAID IN FULL' : 'Balance Due',
+                  invoice.balanceDue <= 0 ? tr('PAID IN FULL') : tr('Balance Due'),
                   style: pw.TextStyle(
                       fontSize: bodyFs, fontWeight: pw.FontWeight.bold)),
               if (invoice.balanceDue > 0)
@@ -662,7 +662,7 @@ pw.Page buildThermalTemplate(
       if ((invoice.notes ?? '').isNotEmpty) ...[
         pw.SizedBox(height: 4),
         dashedSep(),
-        pw.Text('NOTES',
+        pw.Text(tr('NOTES'),
             style: pw.TextStyle(
                 fontSize: smallFs, fontWeight: pw.FontWeight.bold)),
         pw.Text(invoice.notes!,
@@ -676,7 +676,7 @@ pw.Page buildThermalTemplate(
             width: 90,
             decoration: const pw.BoxDecoration(
                 border: pw.Border(top: pw.BorderSide(width: 0.5)))),
-        pw.Text("Receiver's Signature",
+        pw.Text(tr('Receiver\'s Signature'),
             style: const pw.TextStyle(fontSize: smallFs)),
       ],
 
@@ -691,7 +691,7 @@ pw.Page buildThermalTemplate(
             fontSize: smallFs, color: PdfColors.grey600),
       if (showFooterBranding) ...[
         pw.SizedBox(height: 4),
-        centerText('Generated by Invoiso', fontSize: (smallFs-1), color: PdfColors.grey500),
+        centerText(tr('Generated by Invoiso'), fontSize: (smallFs-1), color: PdfColors.grey500),
       ],
       pw.SizedBox(height: 4),
     ];

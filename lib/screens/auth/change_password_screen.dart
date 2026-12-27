@@ -6,6 +6,7 @@ import 'package:invoiso/models/user.dart';
 import 'package:invoiso/screens/auth/recovery_code_screen.dart';
 import 'package:invoiso/utils/password_utils.dart';
 import 'package:invoiso/utils/post_auth_navigation.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 class ChangePasswordScreen extends ConsumerStatefulWidget {
   final User user;
@@ -58,19 +59,19 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
 
     // Validate new password length
     if (newPassword.length < 8) {
-      setState(() => _errorMessage = 'New password must be at least 8 characters.');
+      setState(() => _errorMessage = tr('New password must be at least 8 characters.'));
       return;
     }
 
     // Validate new password not same as username
     if (newPassword.toLowerCase() == widget.user.username.toLowerCase()) {
-      setState(() => _errorMessage = 'Password cannot be the same as your username.');
+      setState(() => _errorMessage = tr('Password cannot be the same as your username.'));
       return;
     }
 
     // Validate confirmation matches
     if (newPassword != confirmPassword) {
-      setState(() => _errorMessage = 'Passwords do not match.');
+      setState(() => _errorMessage = tr('Passwords do not match.'));
       return;
     }
 
@@ -83,7 +84,7 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
         widget.user.salt,
       );
       if (!valid) {
-        setState(() => _errorMessage = 'Current password is incorrect.');
+        setState(() => _errorMessage = tr('Current password is incorrect.'));
         return;
       }
     }
@@ -99,8 +100,8 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Password changed successfully.'),
+        SnackBar(
+          content: Text(tr('Password changed successfully.')),
           backgroundColor: Colors.green,
         ),
       );
@@ -115,7 +116,7 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
       if (!mounted) return;
       setState(() {
         _isLoading = false;
-        _errorMessage = 'Failed to change password. Please try again.';
+        _errorMessage = tr('Failed to change password. Please try again.');
       });
     }
   }
@@ -163,7 +164,7 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                widget.forced ? 'Change Password Required' : 'Change Password',
+                                widget.forced ? tr('Change Password Required') : tr('Change Password'),
                                 style: const TextStyle(
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
@@ -171,7 +172,7 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
                               ),
                               if (widget.forced)
                                 Text(
-                                  'You must set a new password before continuing.',
+                                  tr('You must set a new password before continuing.'),
                                   style: TextStyle(
                                     fontSize: 13,
                                     color: Colors.orange[700],
@@ -199,7 +200,7 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
-                              'Remember this password.',
+                              tr('Remember this password.'),
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
@@ -222,7 +223,7 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
                         textInputAction: TextInputAction.next,
                         onSubmitted: (_) => _newPasswordFocus.requestFocus(),
                         decoration: InputDecoration(
-                            labelText: 'Current Password',
+                            labelText: tr('Current Password'),
                             prefixIcon: Icon(Icons.lock_outline),
                             border: OutlineInputBorder(),
                             suffixIcon: IconButton(
@@ -245,7 +246,7 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
                       textInputAction: TextInputAction.next,
                       onSubmitted: (_) => _confirmPasswordFocus.requestFocus(),
                       decoration: InputDecoration(
-                          labelText: 'New Password (min 8 characters)',
+                          labelText: tr('New Password (min 8 characters)'),
                           prefixIcon: const Icon(Icons.lock),
                           border: const OutlineInputBorder(),
                           suffixIcon: IconButton(
@@ -267,7 +268,7 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
                       textInputAction: TextInputAction.done,
                       onSubmitted: (_) => _isLoading ? null : _changePassword(),
                       decoration: InputDecoration(
-                          labelText: 'Confirm New Password',
+                          labelText: tr('Confirm New Password'),
                           prefixIcon: const Icon(Icons.lock),
                           border: const OutlineInputBorder(),
                           suffixIcon: IconButton(
@@ -324,7 +325,7 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
                             strokeWidth: 2,
                           ),
                         )
-                            : const Text('Change Password'),
+                            : Text(tr('Change Password')),
                       ),
                     ),
                   ],

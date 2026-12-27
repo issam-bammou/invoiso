@@ -2,6 +2,7 @@ import 'package:invoiso/common/common.dart';
 import 'package:invoiso/models/company_info.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
+import 'package:invoiso/l10n/tr.dart';
 
 /// Shared professional header for report-style PDFs (customer statement,
 /// daily report, ...): company block on the left, report title + generation
@@ -33,10 +34,10 @@ class PdfReportHeader {
                     pw.Text(company!.address,
                         style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey700)),
                   if ((company?.phone ?? '').isNotEmpty)
-                    pw.Text('Phone: ${company!.phone}',
+                    pw.Text(tr('Phone: {0}', [company!.phone]),
                         style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey700)),
                   if ((company?.email ?? '').isNotEmpty)
-                    pw.Text('Email: ${company!.email}',
+                    pw.Text(tr('Email: {0}', [company!.email]),
                         style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey700)),
                   if ((company?.website ?? '').isNotEmpty)
                     pw.Text(company!.website,
@@ -54,7 +55,7 @@ class PdfReportHeader {
                     style: pw.TextStyle(
                         fontSize: 12, fontWeight: pw.FontWeight.bold, color: accentColor)),
                 pw.SizedBox(height: 4),
-                pw.Text('Date: $generatedOn',
+                pw.Text(tr('Date: {0}', [generatedOn]),
                     style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey700)),
               ],
             ),

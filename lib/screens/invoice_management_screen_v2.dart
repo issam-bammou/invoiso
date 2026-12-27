@@ -34,6 +34,7 @@ import 'package:invoiso/widgets/customer_info_button.dart';
 import 'package:invoiso/utils/formatters.dart';
 import 'package:invoiso/widgets/discovery_banner.dart';
 import 'package:uuid/uuid.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 // An invoice with an active delivery note can't be voided or deleted (the
 // service refuses); names the note to cancel first. True = blocked.
@@ -99,6 +100,12 @@ class _InvoiceManagementScreenV2State
         return l10n.labelInvoice;
     }
   }
+
+  // widget.filterType inside a list sentence. French titles read
+  // "Gestion des devis": plural, lower case.
+  String get _typePlural => tr('${widget.filterType}s');
+  String get _typeForTitle =>
+      isFrenchUi ? _typePlural.toLowerCase() : widget.filterType;
 
   bool get _isDeliveryNoteList => widget.filterType == 'Delivery Note';
 
@@ -563,7 +570,7 @@ class _InvoiceManagementScreenV2State
                   color: Theme.of(context).primaryColor),
               const SizedBox(width: 10),
               Text(AppLocalizations.of(context)!
-                  .invoiceMgmtExportToCsvTitle('${widget.filterType}s')),
+                  .invoiceMgmtExportToCsvTitle(_typePlural)),
             ],
           ),
           content: SizedBox(
@@ -1470,7 +1477,7 @@ class _InvoiceManagementScreenV2State
       return byId[ic.id] ??
           Customer(
             id: ic.id,
-            name: ic.name.isEmpty ? 'Unknown' : ic.name,
+            name: ic.name.isEmpty ? tr('Unknown') : ic.name,
             email: '',
             phone: '',
             address: '',
@@ -1491,7 +1498,7 @@ class _InvoiceManagementScreenV2State
                   .toList();
           return AlertDialog(
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-            title: const Text('Filter by Customer'),
+            title: Text(tr('Filter by Customer')),
             content: SizedBox(
               width: 380,
               height: 440,
@@ -1499,8 +1506,8 @@ class _InvoiceManagementScreenV2State
                 children: [
                   TextField(
                     autofocus: true,
-                    decoration: const InputDecoration(
-                      hintText: 'Search customers…',
+                    decoration: InputDecoration(
+                      hintText: tr('Search customers…'),
                       prefixIcon: Icon(Icons.search, size: 20),
                       border: OutlineInputBorder(),
                       isDense: true,
@@ -1510,7 +1517,7 @@ class _InvoiceManagementScreenV2State
                   const SizedBox(height: 12),
                   Expanded(
                     child: filtered.isEmpty
-                        ? const Center(child: Text('No customers found'))
+                        ? Center(child: Text(tr('No customers found')))
                         : ListView.builder(
                             itemCount: filtered.length,
                             itemBuilder: (context, i) {
@@ -1519,7 +1526,7 @@ class _InvoiceManagementScreenV2State
                               return ListTile(
                                 title: Text(c.name),
                                 subtitle: !isSaved
-                                    ? const Text('Not saved as a customer')
+                                    ? Text(tr('Not saved as a customer'))
                                     : c.businessName.isNotEmpty
                                         ? Text(c.businessName)
                                         : null,
@@ -1534,7 +1541,7 @@ class _InvoiceManagementScreenV2State
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(dialogContext),
-                child: const Text('Cancel'),
+                child: Text(tr('Cancel')),
               ),
             ],
           );
@@ -1892,7 +1899,7 @@ class _InvoiceManagementScreenV2State
         ? OutlinedButton.icon(
             onPressed: _pickCustomerFilterV2,
             icon: const Icon(Icons.person_outline, size: 18),
-            label: const Text('Customer'),
+            label: Text(tr('Customer')),
           )
         : InputChip(
             avatar: const Icon(Icons.person, size: 16),
@@ -2689,7 +2696,7 @@ class _InvoiceManagementScreenV2State
           const SizedBox(height: 16),
           Text(
             _searchQuery.isEmpty
-                ? l10n.invoiceMgmtNoFilteredTypeFoundMessage('${widget.filterType.toLowerCase()}s')
+                ? l10n.invoiceMgmtNoFilteredTypeFoundMessage(_typePlural.toLowerCase())
                 : l10n.invoiceMgmtNoResultsForQueryMessage(_searchQuery),
             style: TextStyle(
                 fontSize: 17, color: Theme.of(context).colorScheme.onSurfaceVariant, fontWeight: FontWeight.w600),
@@ -2697,7 +2704,7 @@ class _InvoiceManagementScreenV2State
           const SizedBox(height: 6),
           Text(
             _searchQuery.isEmpty
-                ? l10n.invoiceMgmtCreateFirstTypeMessage(widget.filterType.toLowerCase())
+                ? l10n.invoiceMgmtCreateFirstTypeMessage(tr(widget.filterType).toLowerCase())
                 : l10n.invoiceMgmtTryAdjustingFiltersMessage,
             style: TextStyle(fontSize: 13.5, color: Theme.of(context).colorScheme.onSurfaceVariant),
           ),
@@ -2800,7 +2807,7 @@ class _InvoiceManagementScreenV2State
       return Scaffold(
         backgroundColor: Theme.of(context).brightness == Brightness.dark ? null : Colors.grey[50],
         appBar: AppBar(
-          title: Text(AppLocalizations.of(context)!.invoiceMgmtManagementTitle(widget.filterType)),
+          title: Text(AppLocalizations.of(context)!.invoiceMgmtManagementTitle(_typeForTitle)),
           backgroundColor: Theme.of(context).appBarTheme.backgroundColor ?? Theme.of(context).primaryColor,
           foregroundColor: Colors.white,
           elevation: 0,

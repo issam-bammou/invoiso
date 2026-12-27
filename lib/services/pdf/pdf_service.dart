@@ -35,6 +35,7 @@ import 'template_data_adapter.dart';
 import 'pdf_attachments_page.dart';
 import 'package:invoiso/utils/formatters.dart';
 import 'package:invoiso/services/templates/active_template_pack.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 class PDFService {
   static Uint8List? _logoBytesCache;
@@ -342,7 +343,7 @@ class PDFService {
           s.paymentQrEntries.firstOrNull;
       if (qr != null && qr.imageBase64.isNotEmpty) {
         qrImageBytes = base64Decode(qr.imageBase64);
-        qrLabel = qr.label.trim().isNotEmpty ? qr.label.trim() : 'Scan to Pay';
+        qrLabel = qr.label.trim().isNotEmpty ? qr.label.trim() : tr('Scan to Pay');
       }
       effectiveUpiId = null;
     }
@@ -399,7 +400,7 @@ class PDFService {
         showTaxId: s.showTaxId,
         showHsn: s.showHsnColumn,
         hsnLabel: s.columnLabels['hsn'] ??
-            (isIndiaCountry(s.company?.country) ? 'HSN/SAC' : 'HS Code'),
+            (isIndiaCountry(s.company?.country) ? 'HSN/SAC' : tr('HS Code')),
         showSlNo: s.showSlNo,
         showAliasName: s.showAliasName,
         showDescription: s.showDescription,
@@ -536,7 +537,7 @@ class PDFService {
     final showHsnColumn = s.showHsnColumn &&
         invoice.items.any((i) => i.product.hsncode.trim().isNotEmpty);
     final hsnLabel = s.columnLabels['hsn'] ??
-        (isIndiaCountry(s.company?.country) ? 'HSN/SAC' : 'HS Code');
+        (isIndiaCountry(s.company?.country) ? 'HSN/SAC' : tr('HS Code'));
 
     switch (s.template) {
       case InvoiceTemplate.classic:
@@ -917,7 +918,7 @@ class PDFService {
           showTaxId: s.showTaxId,
           showHsn: s.showHsnColumn,
           hsnLabel: s.columnLabels['hsn'] ??
-              (isIndiaCountry(s.company?.country) ? 'HSN' : 'HS Code'),
+              (isIndiaCountry(s.company?.country) ? 'HSN' : tr('HS Code')),
           columnLabels: s.columnLabels,
           showQuantity: s.showQuantity,
           showDiscount: s.showDiscount,
@@ -1103,7 +1104,7 @@ class PDFService {
   static Future<void> savePdfWithPicker(
       BuildContext context, Uint8List pdfBytes, String filename) async {
     final savePath = await FilePicker.platform.saveFile(
-      dialogTitle: 'Save Invoice PDF',
+      dialogTitle: tr('Save Invoice PDF'),
       fileName: filename,
       type: FileType.custom,
       allowedExtensions: ['pdf'],
@@ -1124,7 +1125,7 @@ class PDFService {
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Saved: $finalPath'),
+          content: Text(tr('Saved: {0}', [finalPath])),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -1142,7 +1143,7 @@ class PDFService {
     } catch (e) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error downloading PDF: $e')),
+          SnackBar(content: Text(tr('Error downloading PDF: {0}', [e]))),
         );
       }
     }
@@ -1184,7 +1185,7 @@ class PDFService {
                   if (!invoice.isDraft) ...[
                   IconButton(
                     icon: const Icon(Icons.print_outlined),
-                    tooltip: 'Print',
+                    tooltip: tr('Print'),
                     onPressed: () async {
                       final template = await BackendServices.settings.getInvoiceTemplate();
                       if (template == InvoiceTemplate.thermal) {
@@ -1205,14 +1206,14 @@ class PDFService {
                   ),
                   IconButton(
                     icon: const Icon(Icons.download_outlined),
-                    tooltip: 'Download',
+                    tooltip: tr('Download'),
                     onPressed: () =>
                         _downloadWithPicker(context, pdfBytes, invoice),
                   ),
                   ],
                   IconButton(
                     icon: const Icon(Icons.close),
-                    tooltip: 'Close',
+                    tooltip: tr('Close'),
                     onPressed: () => Navigator.pop(dialogContext),
                   ),
                 ],

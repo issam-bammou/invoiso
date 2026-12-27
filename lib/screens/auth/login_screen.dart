@@ -30,6 +30,7 @@ import 'package:invoiso/providers/app_config_provider.dart';
 import 'package:invoiso/utils/post_auth_navigation.dart';
 import 'package:invoiso/utils/window_title.dart';
 import 'package:invoiso/widgets/company_avatar.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 // Login Screen
 class LoginScreen extends ConsumerStatefulWidget {
@@ -194,12 +195,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final username = _usernameController.text.trim();
     final password = _passwordController.text;
 
-    final usernameText = cfg.isCloud ? "Email" : "Username";
+    final usernameText = cfg.isCloud ? tr('Email') : tr('Username');
 
     if (username.isEmpty || password.isEmpty) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Please enter $usernameText and password')),
+        SnackBar(content: Text(tr('Please enter {0} and password', [usernameText]))),
       );
       return;
     }
@@ -227,7 +228,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       if (!mounted) return;
       setState(() => _failedLogins++);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Invalid credentials')),
+        SnackBar(content: Text(tr('Invalid credentials'))),
       );
       return;
     }
@@ -323,21 +324,21 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   Widget _buildBrandPanel(AppEditionConfig cfg) {
     final headline = cfg.isCloud
-        ? 'Your billing, on every device.'
-        : 'Billing that lives on your computer.';
+        ? tr('Your billing, on every device.')
+        : tr('Billing that lives on your computer.');
     final body = cfg.isCloud
-        ? 'Invoices, purchases, stock and GST reports — synced across every device your team signs in from.'
-        : 'Invoices, purchases, stock and GST reports — all stored on this device and available without an internet connection.';
+        ? tr('Invoices, purchases, stock and GST reports — synced across every device your team signs in from.')
+        : tr('Invoices, purchases, stock and GST reports — all stored on this device and available without an internet connection.');
     final bullets = cfg.isCloud
-        ? const [
-            (Icons.devices_outlined, 'Sign in from any device'),
-            (Icons.description_outlined, 'GST invoices, returns and reports'),
-            (Icons.group_outlined, 'Team members with their own logins'),
+        ? [
+            (Icons.devices_outlined, tr('Sign in from any device')),
+            (Icons.description_outlined, tr('GST invoices, returns and reports')),
+            (Icons.group_outlined, tr('Team members with their own logins')),
           ]
-        : const [
-            (Icons.wifi_off_outlined, 'Works fully offline'),
-            (Icons.description_outlined, 'GST invoices, returns and reports'),
-            (Icons.lock_outline, 'Your data never leaves this device'),
+        : [
+            (Icons.wifi_off_outlined, tr('Works fully offline')),
+            (Icons.description_outlined, tr('GST invoices, returns and reports')),
+            (Icons.lock_outline, tr('Your data never leaves this device')),
           ];
     return Container(
       color: _brandNavy,
@@ -450,7 +451,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: const Color(0x14FFFFFF)),
           ),
-          child: const Row(
+          child: Row(
             children: [
               Icon(Icons.cloud_outlined, color: Color(0xFF93B4F5), size: 22),
               SizedBox(width: 14),
@@ -459,12 +460,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   TextSpan(
                     children: [
                       TextSpan(
-                        text: 'Need multi-device access? ',
+                        text: tr('Need multi-device access? '),
                         style: TextStyle(
                             color: Colors.white, fontWeight: FontWeight.w600),
                       ),
                       TextSpan(
-                          text: 'Invoiso Cloud Edition syncs across devices.'),
+                          text: tr('Invoiso Cloud Edition syncs across devices.')),
                     ],
                   ),
                   style: TextStyle(
@@ -473,7 +474,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               ),
               SizedBox(width: 12),
               Text(
-                'Learn more →',
+                tr('Learn more →'),
                 style: TextStyle(
                     color: Color(0xFF7EA6FF),
                     fontSize: 13,
@@ -537,7 +538,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         const SizedBox(height: 24),
                       ],
                       Text(
-                        'Welcome back',
+                        tr('Welcome back'),
                         style: TextStyle(
                             fontSize: 30,
                             fontWeight: FontWeight.w700,
@@ -546,7 +547,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Sign in to continue to your workspace.',
+                        tr('Sign in to continue to your workspace.'),
                         style: TextStyle(fontSize: 15, color: muted),
                       ),
                       const SizedBox(height: 28),
@@ -566,23 +567,23 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                 child: Text.rich(
                                   TextSpan(
                                     children: [
-                                      const TextSpan(
+                                      TextSpan(
                                           text:
-                                              'First time here? Log in with username '),
+                                              tr('First time here? Log in with username ')),
                                       TextSpan(
                                           text: 'admin',
                                           style: TextStyle(
                                               fontWeight: FontWeight.bold,
                                               color: Colors.orange.shade700)),
-                                      const TextSpan(text: ' and password '),
+                                      TextSpan(text: tr(' and password ')),
                                       TextSpan(
                                           text: 'admin',
                                           style: TextStyle(
                                               fontWeight: FontWeight.bold,
                                               color: Colors.orange.shade700)),
-                                      const TextSpan(
+                                      TextSpan(
                                           text:
-                                              ', then set your own password when prompted.'),
+                                              tr(', then set your own password when prompted.')),
                                     ],
                                   ),
                                   style: TextStyle(fontSize: 13, color: muted),
@@ -627,14 +628,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         ),
                         const SizedBox(height: 20),
                       ],
-                      _fieldLabel(cfg.isCloud ? 'Email' : 'Username'),
+                      _fieldLabel(cfg.isCloud ? tr('Email') : tr('Username')),
                       TextField(
                         controller: _usernameController,
                         decoration: _inputDecoration(
                           icon: Icons.person_outline,
                           hint: cfg.isCloud
-                              ? 'Enter your email'
-                              : 'Enter your username',
+                              ? tr('Enter your email')
+                              : tr('Enter your username'),
                         ),
                         keyboardType: cfg.isCloud
                             ? TextInputType.emailAddress
@@ -642,18 +643,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         textInputAction: TextInputAction.next,
                       ),
                       const SizedBox(height: 20),
-                      _fieldLabel('Password'),
+                      _fieldLabel(tr('Password')),
                       TextField(
                         controller: _passwordController,
                         obscureText: _obscurePassword,
                         onSubmitted: (_) => _login(cfg),
                         decoration: _inputDecoration(
                           icon: Icons.lock_outline,
-                          hint: 'Enter your password',
+                          hint: tr('Enter your password'),
                           suffix: IconButton(
                             tooltip: _obscurePassword
-                                ? 'Show password'
-                                : 'Hide password',
+                                ? tr('Show password')
+                                : tr('Hide password'),
                             icon: Icon(_obscurePassword
                                 ? Icons.visibility_outlined
                                 : Icons.visibility_off_outlined),
@@ -666,7 +667,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         Padding(
                           padding: const EdgeInsets.only(top: 6),
                           child: Text(
-                            'Caps Lock is on',
+                            tr('Caps Lock is on'),
                             style: TextStyle(
                                 fontSize: 12,
                                 color: isDark
@@ -702,7 +703,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                     ),
                                   ),
                                   const SizedBox(width: 10),
-                                  Text('Remember username',
+                                  Text(tr('Remember username'),
                                       style: TextStyle(
                                           fontSize: 14, color: muted)),
                                 ],
@@ -772,10 +773,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                     strokeWidth: 2,
                                   ),
                                 )
-                              : const Row(
+                              : Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Text('Sign in'),
+                                    Text(tr('Sign in')),
                                     SizedBox(width: 10),
                                     Icon(Icons.arrow_forward, size: 18),
                                   ],
@@ -785,7 +786,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       if (wide) ...[
                         const SizedBox(height: 12),
                         Text(
-                          'Press Enter to sign in',
+                          tr('Press Enter to sign in'),
                           textAlign: TextAlign.center,
                           style: TextStyle(fontSize: 12, color: muted),
                         ),
@@ -795,8 +796,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         TextButton.icon(
                           onPressed: _openCloudInfo,
                           icon: const Icon(Icons.cloud_outlined, size: 18),
-                          label: const Text(
-                              'Need multi-device access? Try Invoiso Cloud →'),
+                          label: Text(
+                              tr('Need multi-device access? Try Invoiso Cloud →')),
                         ),
                       ],
                     ],
@@ -819,7 +820,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   () => launchUrl(Uri.parse(AppConfig.website),
                       mode: LaunchMode.externalApplication),
                 ),
-                _footerLink('Contact support',
+                _footerLink(tr('Contact support'),
                     () => showHelpSearchDialog(context)),
               ],
             ),
@@ -951,7 +952,7 @@ class _InvoicePreview extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      const Text('Tax invoice',
+                      Text(tr('Tax invoice'),
                           style: TextStyle(
                               color: Color(0xFFDCE5F7),
                               fontSize: 13,
@@ -964,7 +965,7 @@ class _InvoicePreview extends StatelessWidget {
                           color: const Color(0xFF6EE7A8),
                           borderRadius: BorderRadius.circular(99),
                         ),
-                        child: const Text('Paid',
+                        child: Text(tr('Paid'),
                             style: TextStyle(
                                 color: Color(0xFF052E1A),
                                 fontSize: 11,

@@ -14,6 +14,7 @@ import 'package:invoiso/models/invoice_item.dart';
 import 'package:invoiso/utils/amount_in_words.dart';
 import 'package:invoiso/utils/formatters.dart';
 import 'package:invoiso_template_engine/invoiso_template_engine.dart' show ColumnFit, FitCellText;
+import 'package:invoiso/l10n/tr.dart';
 
 /// Tracks how much table-row height has been painted so far, so the
 /// watermark image reads as one continuous strip running down the items
@@ -85,7 +86,7 @@ pw.Widget buildFullPageWatermark(Uint8List bytes, double opacity) {
 }
 
 /// Diagonal stamp drawn over every page of a declined (voided) invoice.
-pw.Widget buildDeclinedStamp({String text = 'DECLINED'}) {
+pw.Widget buildDeclinedStamp({String? text}) {
   return pw.FullPage(
     ignoreMargins: true,
     child: pw.Center(
@@ -93,7 +94,7 @@ pw.Widget buildDeclinedStamp({String text = 'DECLINED'}) {
         angle: 0.6,
         child: pw.Opacity(
           opacity: 0.25,
-          child: pw.Text(text,
+          child: pw.Text(text ?? tr('DECLINED'),
               style: pw.TextStyle(
                   fontSize: 72,
                   fontWeight: pw.FontWeight.bold,
@@ -161,25 +162,25 @@ pw.Widget companyRegistrationsWrap(
 String pdfMetaHeaderText(String key, {bool short = false}) {
   switch (key) {
     case 'storageLocation':
-      return 'Storage';
+      return tr('Storage');
     case 'containerNumber':
-      return 'Container No.';
+      return tr('Container No.');
     case 'batchNumber':
-      return 'Batch No.';
+      return tr('Batch No.');
     case 'expiryDate':
-      return 'Expiry';
+      return tr('Expiry');
     case 'manufactureDate':
-      return 'Mfg. Date';
+      return tr('Mfg. Date');
     case 'manufactureName':
-      return short ? 'Mfr.' : 'Mfr. Name';
+      return short ? tr('Mfr.') : tr('Mfr. Name');
     case 'supplierName':
-      return 'Supplier';
+      return tr('Supplier');
     case 'skuCode':
       return 'SKU';
     case 'notes':
-      return 'Notes';
+      return tr('Notes');
     case 'mrp':
-      return 'MRP';
+      return tr('MRP');
     default:
       return key;
   }
@@ -242,7 +243,7 @@ pw.Widget buildSignatureWidget(
       children: [
         pw.Image(signatureImage, height: imageHeight),
         pw.SizedBox(height: labelGap),
-        pw.Text('Authorised Signature',
+        pw.Text(tr('Authorised Signature'),
             style: pw.TextStyle(
                 fontSize: labelFontSize, color: PdfColors.grey600)),
       ],
@@ -289,7 +290,7 @@ pw.Widget buildBankUpiRow({
         pw.SizedBox(width: gap),
         buildQrImageSection(
           imageBytes: qrImageBytes,
-          title: qrLabel ?? 'Scan to Pay',
+          title: qrLabel ?? tr('Scan to Pay'),
           amount: amount,
           currencyCode: currencyCode,
           accentColor: accentColor,
@@ -355,7 +356,7 @@ pw.Widget buildBankDetailsSection({
       mainAxisSize: pw.MainAxisSize.min,
       children: [
         pw.Text(
-          'Bank Account Details',
+          tr('Bank Account Details'),
           style: pw.TextStyle(
             fontSize: titleFontSize,
             fontWeight: pw.FontWeight.bold,
@@ -364,10 +365,10 @@ pw.Widget buildBankDetailsSection({
         ),
         pw.SizedBox(height: 5),
         if (bankAccount.label.isNotEmpty)
-          row('Account Name', bankAccount.label),
+          row(tr('Account Name'), bankAccount.label),
         if (bankAccount.bankName.isNotEmpty)
-          row('Bank', bankAccount.bankName),
-        row('Account No.', bankAccount.accountNumber),
+          row(tr('Bank'), bankAccount.bankName),
+        row(tr('Account No.'), bankAccount.accountNumber),
         if (bankAccount.ifscCode.isNotEmpty)
           row(bankAccount.codeLabel, bankAccount.ifscCode),
         if (bankAccount.iban.isNotEmpty)
@@ -474,7 +475,7 @@ pw.Widget buildUpiQrSection({
       crossAxisAlignment: pw.CrossAxisAlignment.center,
       children: [
         pw.Text(
-          'Pay via UPI',
+          tr('Pay via UPI'),
           style: pw.TextStyle(
             fontSize: titleFontSize,
             fontWeight: pw.FontWeight.bold,
@@ -566,7 +567,7 @@ pw.Widget buildEnhancedTotals(
   final rowVerticalPadding = compactStyle?.rowVerticalPadding;
   final borderRadius = compactStyle?.borderRadius ?? 6.0;
   pw.Widget chargeRow(String label, double amount) => pdfTotalRow(
-        label.isEmpty ? 'Extra Cost' : label,
+        label.isEmpty ? tr('Extra Cost') : label,
         amount < 0
             ? "-$currencySymbol ${AmountFormat.money(-amount)}"
             : "$currencySymbol ${AmountFormat.money(amount)}",
@@ -584,7 +585,7 @@ pw.Widget buildEnhancedTotals(
     child: pw.Column(
       children: [
         pdfTotalRow(
-          "Subtotal",
+          tr('Subtotal'),
           "$currencySymbol ${AmountFormat.money(invoice.totalDiscount > 0 ? invoice.grossSubtotal : invoice.subtotal)}",
           fontSize: rowFontSize,
           horizontalPadding: rowHorizontalPadding,
@@ -592,7 +593,7 @@ pw.Widget buildEnhancedTotals(
         ),
         if (invoice.totalDiscount > 0)
           pdfTotalRow(
-            "Discount",
+            tr('Discount'),
             "-$currencySymbol ${AmountFormat.money(invoice.taxableDiscount)}",
             color: PdfColors.orange800,
             fontSize: rowFontSize,
@@ -629,8 +630,8 @@ pw.Widget buildEnhancedTotals(
         if (invoice.invoiceDiscountAmount > 0)
           pdfTotalRow(
             invoice.invoiceDiscountType == InvoiceDiscountType.percent
-                ? "Extra Discount (${invoice.invoiceDiscountValue.toStringAsFixed(1)}%)"
-                : "Extra Discount ",
+                ? tr('Extra Discount ({0}%)', [invoice.invoiceDiscountValue.toStringAsFixed(1)])
+                : tr('Extra Discount '),
             "-$currencySymbol ${AmountFormat.money(invoice.invoiceDiscountAmount)}",
             color: PdfColors.orange800,
             fontSize: rowFontSize,
@@ -652,7 +653,7 @@ pw.Widget buildEnhancedTotals(
           child: pw.Row(
             mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
             children: [
-              pw.Text("Total",
+              pw.Text(tr('Total'),
                   style: pw.TextStyle(
                       fontSize: highlightFontSize,
                       fontWeight: pw.FontWeight.bold,
@@ -667,7 +668,7 @@ pw.Widget buildEnhancedTotals(
         ),
         if (hasPreviousBalance) ...[
           pdfTotalRow(
-            "Previous Balance Due",
+            tr('Previous Balance Due'),
             "$currencySymbol ${AmountFormat.money(previousBalanceDue)}",
             color: PdfColors.orange800,
             fontSize: rowFontSize,
@@ -689,7 +690,7 @@ pw.Widget buildEnhancedTotals(
             child: pw.Row(
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               children: [
-                pw.Text("Total Due",
+                pw.Text(tr('Total Due'),
                     style: pw.TextStyle(
                         fontSize: highlightFontSize,
                         fontWeight: pw.FontWeight.bold,
@@ -705,7 +706,7 @@ pw.Widget buildEnhancedTotals(
         ],
         if (showRoundOff) ...[
           pdfTotalRow(
-            "Round off",
+            tr('Round off'),
             "$currencySymbol ${AmountFormat.money(netTotal.roundOff)}",
             fontSize: rowFontSize,
             horizontalPadding: rowHorizontalPadding,
@@ -726,7 +727,7 @@ pw.Widget buildEnhancedTotals(
             child: pw.Row(
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               children: [
-                pw.Text("Net Amount",
+                pw.Text(tr('Net Amount'),
                     style: pw.TextStyle(
                         fontSize: highlightFontSize,
                         fontWeight: pw.FontWeight.bold,
@@ -742,7 +743,7 @@ pw.Widget buildEnhancedTotals(
         ],
         if (hasPaid) ...[
           pdfTotalRow(
-            "Amount Paid",
+            tr('Amount Paid'),
             "$currencySymbol ${AmountFormat.money(invoice.amountPaid)}",
             fontSize: rowFontSize,
             horizontalPadding: rowHorizontalPadding,
@@ -762,7 +763,7 @@ pw.Widget buildEnhancedTotals(
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               children: [
                 pw.Text(
-                  isPaidInFull ? "PAID IN FULL" : "Amount Due",
+                  isPaidInFull ? tr('PAID IN FULL') : tr('Amount Due'),
                   style: pw.TextStyle(
                       fontSize: highlightFontSize,
                       fontWeight: pw.FontWeight.bold,
@@ -809,11 +810,11 @@ pw.Widget buildEnhancedTotals(
 String invoiceTaxLabel(Invoice invoice) {
   switch (invoice.taxMode) {
     case TaxMode.global:
-      return "Tax (${AppFormatters.formatTaxRate(invoice.taxRate * 100)}%)";
+      return tr('Tax ({0}%)', [AppFormatters.formatTaxRate(invoice.taxRate * 100)]);
     case TaxMode.perItem:
-      return "Tax";
+      return tr('Tax');
     case TaxMode.none:
-      return "Tax";
+      return tr('Tax');
   }
 }
 
@@ -890,7 +891,7 @@ pw.Widget buildInvoiceTable(Invoice invoice,
   final watermarkImage =
       watermarkBytes != null ? pw.MemoryImage(watermarkBytes) : null;
   final watermarkCursor = _WatermarkCursor();
-  final String priceHeader = columnLabels['price'] ?? (showQuantity ? 'Price' : 'Rate');
+  final String priceHeader = columnLabels['price'] ?? (showQuantity ? tr('Price') : tr('Rate'));
   // gridClassic centers its Sl No/Qty/Price/Tax columns and right-aligns
   // Discount/Total; every other template keeps the default left alignment
   // unchanged.
@@ -1016,14 +1017,14 @@ pw.Widget buildInvoiceTable(Invoice invoice,
     decoration: (template == InvoiceTemplate.gridClassic) ? null : pw.BoxDecoration(color: headerColor),
     children: [
       if (showSlNo)
-        buildTableCell(columnLabels['slNo'] ?? 'Sl No',
+        buildTableCell(columnLabels['slNo'] ?? tr('Sl No'),
             isHeader: true,
             textColor: textColor,
             fontSize: headerFontSize,
             cellPaddingH: cellPaddingH,
             cellPaddingV: cellPaddingV,
             textAlign: centerOnGridClassic),
-      buildTableCell(columnLabels['item'] ?? 'Item Name',
+      buildTableCell(columnLabels['item'] ?? tr('Item Name'),
           isHeader: true,
           textColor: textColor,
           fontSize: headerFontSize,
@@ -1047,7 +1048,7 @@ pw.Widget buildInvoiceTable(Invoice invoice,
         buildTableCell(
             invoice.quantityLabel?.isNotEmpty == true
                 ? invoice.quantityLabel!
-                : 'Qty',
+                : tr('Qty'),
             isHeader: true,
             textColor: textColor,
             fontSize: headerFontSize,
@@ -1085,7 +1086,7 @@ pw.Widget buildInvoiceTable(Invoice invoice,
             cellPaddingV: cellPaddingV,
             textAlign: centerOnGridClassic)
       else if (taxColumnOn)
-        buildTableCell(columnLabels['tax'] ?? 'Tax',
+        buildTableCell(columnLabels['tax'] ?? tr('Tax'),
             isHeader: true,
             textColor: textColor,
             fontSize: headerFontSize,
@@ -1093,14 +1094,14 @@ pw.Widget buildInvoiceTable(Invoice invoice,
             cellPaddingV: cellPaddingV,
             textAlign: centerOnGridClassic),
       if (showDiscount)
-        buildTableCell(columnLabels['discount'] ?? (shortDiscountHeader ? 'Disc.' : 'Discount'),
+        buildTableCell(columnLabels['discount'] ?? (shortDiscountHeader ? tr('Disc.') : tr('Discount')),
             isHeader: true,
             textColor: textColor,
             fontSize: headerFontSize,
             cellPaddingH: cellPaddingH,
             cellPaddingV: cellPaddingV,
             textAlign: rightOnGridClassic),
-      buildTableCell(columnLabels['total'] ?? 'Total',
+      buildTableCell(columnLabels['total'] ?? tr('Total'),
           isHeader: true,
           textColor: textColor,
           fontSize: headerFontSize,
@@ -1162,7 +1163,7 @@ pw.Widget buildInvoiceTable(Invoice invoice,
                 ),
               if (showTypeTag && businessType == BusinessType.both)
                 pw.Text(
-                  item.product.type == 'service' ? 'Service' : 'Product',
+                  item.product.type == 'service' ? tr('Service') : tr('Product'),
                   style: pw.TextStyle(
                     fontSize: tableFontSize * 0.7,
                     color: item.product.type == 'service'
@@ -1175,7 +1176,7 @@ pw.Widget buildInvoiceTable(Invoice invoice,
                   item.discountPerUnit &&
                   item.discount > 0)
                 pw.Text(
-                  '(${AmountFormat.money(item.effectivePrice)} - ${AmountFormat.money(item.discount)} = ${AmountFormat.money(item.effectivePrice - item.discount)}/item)',
+                  tr('({0} - {1} = {2}/item)', [AmountFormat.money(item.effectivePrice), AmountFormat.money(item.discount), AmountFormat.money(item.effectivePrice - item.discount)]),
                   style: pw.TextStyle(
                       fontSize: tableFontSize * 0.7,
                       color: PdfColors.teal700),
@@ -1329,7 +1330,7 @@ pw.Widget buildInvoiceTable(Invoice invoice,
                   fontSize: tableFontSize,
                   cellPaddingH: cellPaddingH,
                   cellPaddingV: cellPaddingV),
-            buildTableCell('Total',
+            buildTableCell(tr('Total'),
                 isHeader: true,
                 fontSize: tableFontSize,
                 cellPaddingH: cellPaddingH,
@@ -1443,7 +1444,7 @@ pw.Widget buildAdditionalNotes(Invoice invoice,
         ],
         if (notes.isNotEmpty) ...[
           if (returnLines.isNotEmpty) pw.SizedBox(height: 4),
-          pw.Text('NOTES',
+          pw.Text(tr('NOTES'),
               style: pw.TextStyle(
                   fontWeight: pw.FontWeight.bold,
                   fontSize: fontSize - 1,
@@ -1475,6 +1476,8 @@ pw.Widget buildAdditionalNotes(Invoice invoice,
 /// "This is a computer-generated tax invoice." — the document's printed title
 /// (ComputerGeneratedNotePlan.md); all-caps words such as GST keep their case.
 String computerGeneratedNoteText(Invoice invoice) {
+  // One wording for every title: French would need its gender.
+  if (isFrenchUi) return tr('This is a computer-generated document.');
   final custom = invoice.invoiceTitle?.trim() ?? '';
   final title = custom.isNotEmpty ? custom : invoice.type;
   final words = title.split(' ').map(
@@ -1509,37 +1512,42 @@ List<String> returnInfoLines(Invoice invoice) {
     final date = invoice.originalInvoiceDate;
     final against =
         invoice.originalInvoiceType == 'Receipt' ? 'Receipt' : 'Invoice';
-    lines.add('Against $against: ${invoice.originalInvoiceNumber}'
-        '${date != null ? ' dated ${formatPdfDate(date, 'dd MMM yyyy')}' : ''}');
+    lines.add('${tr('Against $against:')} ${invoice.originalInvoiceNumber}'
+        '${date != null ? tr(' dated {0}', [formatPdfDate(date, 'dd MMM yyyy')]) : ''}');
   }
   if ((invoice.returnReason ?? '').trim().isNotEmpty) {
-    lines.add('Reason: ${invoice.returnReason!.trim()}');
+    lines.add(tr('Reason: {0}', [tr(invoice.returnReason!.trim())]));
   }
   switch (invoice.creditSettlement) {
     case CreditSettlement.reduceInvoice:
-      lines.add('Adjusted against the invoice balance');
+      lines.add(tr('Adjusted against the invoice balance'));
     case CreditSettlement.refund:
-      lines.add('Refunded to the customer');
+      lines.add(tr('Refunded to the customer'));
     case CreditSettlement.customerCredit:
-      lines.add('Credited to the customer account');
+      lines.add(tr('Credited to the customer account'));
     case null:
       break;
   }
   for (final r in invoice.refunds) {
-    lines.add('Refund ${r.receiptNumber}: '
-        '${invoice.currencySymbol}${AmountFormat.money(r.amount)} on '
-        '${formatPdfDate(r.dateRefunded, 'dd MMM yyyy')}'
-        '${(r.refundMethod ?? '').isNotEmpty ? ' via ${r.refundMethod}' : ''}');
+    lines.add(tr('Refund {0}: {1} on {2}', [
+          r.receiptNumber,
+          '${invoice.currencySymbol}${AmountFormat.money(r.amount)}',
+          formatPdfDate(r.dateRefunded, 'dd MMM yyyy'),
+        ]) +
+        ((r.refundMethod ?? '').isNotEmpty
+            ? tr(' via {0}', [tr(r.refundMethod!)])
+            : ''));
   }
   return lines;
 }
 
-// Locale pinned to 'en_US' regardless of the app's UI language: PDF dates
+// Locale pinned to 'en_US' for every UI language but French, whose month
+// names go with the French PDF texts: PDF dates
 // must stay stable for the recipient, and DateFormat with no explicit
 // locale follows Intl.defaultLocale (set to the app language, e.g. 'bo' for
 // Tibetan) — 'bo' has no intl locale data at all, so that throws.
 String formatPdfDate(DateTime date, String pattern) {
-  return DateFormat(pattern, 'en_US').format(date);
+  return DateFormat(pattern, isFrenchUi ? 'fr' : 'en_US').format(date);
 }
 
 /// Invoice date, optionally with the creation time appended.
@@ -1565,8 +1573,8 @@ List<(String, String)> gstSupplyLines(Invoice invoice, {required bool showGst}) 
   final pos = invoice.placeOfSupply;
   if (!showGst || pos == null || pos.isEmpty) return const [];
   return [
-    ('Place of Supply', GstUtils.stateLabel(pos)),
-    ('Reverse Charge', invoice.reverseCharge ? 'Yes' : 'No'),
+    (tr('Place of Supply'), GstUtils.stateLabel(pos)),
+    (tr('Reverse Charge'), invoice.reverseCharge ? tr('Yes') : tr('No')),
   ];
 }
 
@@ -1607,9 +1615,9 @@ List<(String, String, bool)> customerExtraFields(Customer c,
       if (!d.showInPdf) d.id,
   };
   return [
-    if (age != null) ('Age', '$age', true),
-    if (dob != null) ('DOB', formatPdfDate(dob, datePattern), true),
-    if (gender != null) ('Gender', gender, true),
+    if (age != null) (tr('Age'), '$age', true),
+    if (dob != null) (tr('DOB'), formatPdfDate(dob, datePattern), true),
+    if (gender != null) (tr('Gender'), tr(gender), true),
     if (s.customFields)
       for (final v in c.customFields)
         if (v.value.trim().isNotEmpty && !hidden.contains(v.defId))

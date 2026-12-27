@@ -22,10 +22,10 @@ jobs:
       - name: SQLite pour les tests
         run: sudo apt-get update -y && sudo apt-get install -y libsqlite3-dev
       - run: flutter pub get
-      - name: Tests des libellés
+      - name: Tests des libellés et du français
         env:
           PDF_SAMPLE_DIR: ${{ github.workspace }}/exemples-pdf
-        run: flutter test test/document_labels_test.dart test/column_labels_settings_test.dart
+        run: flutter test test/document_labels_test.dart test/column_labels_settings_test.dart test/french_texts_test.dart test/french_pdf_test.dart test/french_ui_test.dart
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -7,6 +7,7 @@ import 'package:invoiso/common/common.dart';
 import 'package:invoiso/models/company_info.dart';
 import 'package:invoiso/models/customer_field_settings.dart';
 import 'package:invoiso/models/invoice.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 /// Item-table headers the user can rename (Settings → Column Labels). Qty has
 /// its own setting (SettingKey.quantityLabel); CGST/SGST/IGST stay fixed.
@@ -31,10 +32,10 @@ String documentLabel(Map<String, String> labels, String key) =>
 /// "Invoice", else the document type (quotation, receipt, credit note…).
 String documentTitle(Invoice invoice, Map<String, String> labels) {
   final custom = invoice.invoiceTitle?.trim() ?? '';
-  if (custom.isNotEmpty) return custom.toUpperCase();
+  if (custom.isNotEmpty) return tr(custom).toUpperCase();
   return (invoice.type == 'Invoice'
           ? documentLabel(labels, 'docTitle')
-          : invoice.type)
+          : tr(invoice.type))
       .toUpperCase();
 }
 

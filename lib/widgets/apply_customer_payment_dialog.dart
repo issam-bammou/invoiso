@@ -9,6 +9,7 @@ import 'package:invoiso/utils/app_date.dart';
 import 'package:invoiso/widgets/apply_payment_dialog.dart' show PaymentSummaryCard;
 import 'package:invoiso/utils/formatters.dart';
 import 'package:uuid/uuid.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 /// Applies one payment across several of a customer's open invoices —
 /// smallest outstanding balance first by default, editable per invoice
@@ -120,7 +121,7 @@ class _ApplyCustomerPaymentDialogState extends ConsumerState<ApplyCustomerPaymen
         if (amount > inv.outstandingBalance + InvoiceCalculator.moneyEpsilon) {
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
             content: Text(
-                'Amount for ${inv.invoiceNumber ?? inv.id} exceeds its outstanding balance.'),
+                tr('Amount for {0} exceeds its outstanding balance.', [inv.invoiceNumber ?? inv.id])),
             backgroundColor: Colors.red,
           ));
           return;
@@ -129,8 +130,8 @@ class _ApplyCustomerPaymentDialogState extends ConsumerState<ApplyCustomerPaymen
       }
     }
     if (allocations.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('Enter an amount for at least one invoice.'),
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(tr('Enter an amount for at least one invoice.')),
         backgroundColor: Colors.red,
       ));
       return;
@@ -152,7 +153,9 @@ class _ApplyCustomerPaymentDialogState extends ConsumerState<ApplyCustomerPaymen
       Navigator.pop(context);
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(
-            'Applied $sym ${AmountFormat.money(total)} across ${saved.length} invoice${saved.length == 1 ? '' : 's'}.'),
+            saved.length == 1
+                ? tr('Applied {0} across 1 invoice.', ['$sym ${AmountFormat.money(total)}'])
+                : tr('Applied {0} across {1} invoices.', ['$sym ${AmountFormat.money(total)}', saved.length])),
         backgroundColor: Colors.green,
       ));
     } catch (e) {
@@ -160,7 +163,7 @@ class _ApplyCustomerPaymentDialogState extends ConsumerState<ApplyCustomerPaymen
       if (mounted) {
         setState(() => _isSaving = false);
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('Failed to apply payment: $e'),
+          content: Text(tr('Failed to apply payment: {0}', [e])),
           backgroundColor: Colors.red,
         ));
       }
@@ -195,7 +198,7 @@ class _ApplyCustomerPaymentDialogState extends ConsumerState<ApplyCustomerPaymen
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('Receive Payment',
+                        Text(tr('Receive Payment'),
                             style: TextStyle(
                                 color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
                         Text(widget.customer.name,
@@ -219,7 +222,7 @@ class _ApplyCustomerPaymentDialogState extends ConsumerState<ApplyCustomerPaymen
                   : _openInvoices.isEmpty
                       ? Padding(
                           padding: const EdgeInsets.all(24),
-                          child: Text('No open invoices for this customer.',
+                          child: Text(tr('No open invoices for this customer.'),
                               style:
                                   TextStyle(color: theme.colorScheme.onSurfaceVariant)),
                         )
@@ -232,7 +235,7 @@ class _ApplyCustomerPaymentDialogState extends ConsumerState<ApplyCustomerPaymen
                                 DropdownButtonFormField<String>(
                                   value: _selectedCurrency,
                                   decoration: InputDecoration(
-                                    labelText: 'Currency',
+                                    labelText: tr('Currency'),
                                     border: OutlineInputBorder(
                                         borderRadius: BorderRadius.circular(8)),
                                     isDense: true,
@@ -250,14 +253,14 @@ class _ApplyCustomerPaymentDialogState extends ConsumerState<ApplyCustomerPaymen
                               Row(
                                 children: [
                                   PaymentSummaryCard(
-                                    label: 'Total Outstanding',
+                                    label: tr('Total Outstanding'),
                                     value:
                                         '${_invoicesForCurrency.first.currencySymbol} ${AmountFormat.money(_totalOutstanding)}',
                                     color: Colors.orange,
                                   ),
                                   const SizedBox(width: 12),
                                   PaymentSummaryCard(
-                                    label: 'Total Allocated',
+                                    label: tr('Total Allocated'),
                                     value:
                                         '${_invoicesForCurrency.first.currencySymbol} ${AmountFormat.money(_totalAllocated)}',
                                     color: Colors.green,
@@ -273,10 +276,10 @@ class _ApplyCustomerPaymentDialogState extends ConsumerState<ApplyCustomerPaymen
                                       controller: _autoFillController,
                                       decoration: InputDecoration(
                                         labelText:
-                                            'Amount Received (${_invoicesForCurrency.first.currencySymbol})',
+                                            tr('Amount Received ({0})', [_invoicesForCurrency.first.currencySymbol]),
                                         border: OutlineInputBorder(
                                             borderRadius: BorderRadius.circular(8)),
-                                        helperText: 'Auto-allocates smallest invoice first',
+                                        helperText: tr('Auto-allocates smallest invoice first'),
                                       ),
                                       keyboardType:
                                           const TextInputType.numberWithOptions(decimal: true),
@@ -287,14 +290,14 @@ class _ApplyCustomerPaymentDialogState extends ConsumerState<ApplyCustomerPaymen
                                     padding: const EdgeInsets.only(top: 4),
                                     child: FilledButton.tonal(
                                       onPressed: _autoFillSmallestFirst,
-                                      child: const Text('Auto-allocate'),
+                                      child: Text(tr('Auto-allocate')),
                                     ),
                                   ),
                                 ],
                               ),
                               const SizedBox(height: 16),
                               Text(
-                                  'Open Invoices (oldest first) — ${_invoicesForCurrency.length}',
+                                  tr('Open Invoices (oldest first) — {0}', [_invoicesForCurrency.length]),
                                   style: TextStyle(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w600,
@@ -324,7 +327,7 @@ class _ApplyCustomerPaymentDialogState extends ConsumerState<ApplyCustomerPaymen
                                       onTap: _pickDate,
                                       child: InputDecorator(
                                         decoration: InputDecoration(
-                                          labelText: 'Date',
+                                          labelText: tr('Date'),
                                           border: OutlineInputBorder(
                                               borderRadius: BorderRadius.circular(8)),
                                           suffixIcon: const Icon(Icons.calendar_today, size: 18),
@@ -338,13 +341,13 @@ class _ApplyCustomerPaymentDialogState extends ConsumerState<ApplyCustomerPaymen
                                     child: DropdownButtonFormField<String>(
                                       value: _selectedMethod,
                                       decoration: InputDecoration(
-                                        labelText: 'Payment Method',
+                                        labelText: tr('Payment Method'),
                                         border: OutlineInputBorder(
                                             borderRadius: BorderRadius.circular(8)),
                                       ),
-                                      hint: const Text('Select method'),
+                                      hint: Text(tr('Select method')),
                                       items: _methods
-                                          .map((m) => DropdownMenuItem(value: m, child: Text(m)))
+                                          .map((m) => DropdownMenuItem(value: m, child: Text(tr(m))))
                                           .toList(),
                                       onChanged: (v) => setState(() => _selectedMethod = v),
                                     ),
@@ -355,10 +358,10 @@ class _ApplyCustomerPaymentDialogState extends ConsumerState<ApplyCustomerPaymen
                               TextField(
                                 controller: _notesController,
                                 decoration: InputDecoration(
-                                  labelText: 'Reference / Notes (optional)',
+                                  labelText: tr('Reference / Notes (optional)'),
                                   border:
                                       OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-                                  hintText: 'e.g. cheque no., transaction ID...',
+                                  hintText: tr('e.g. cheque no., transaction ID...'),
                                 ),
                                 maxLines: 2,
                               ),
@@ -373,7 +376,7 @@ class _ApplyCustomerPaymentDialogState extends ConsumerState<ApplyCustomerPaymen
                 children: [
                   TextButton(
                     onPressed: () => Navigator.pop(context),
-                    child: const Text('Close'),
+                    child: Text(tr('Close')),
                   ),
                   if (!_isLoading && _openInvoices.isNotEmpty) ...[
                     const SizedBox(width: 12),
@@ -392,7 +395,7 @@ class _ApplyCustomerPaymentDialogState extends ConsumerState<ApplyCustomerPaymen
                               child: CircularProgressIndicator(
                                   color: Colors.white, strokeWidth: 2))
                           : const Icon(Icons.check, size: 18),
-                      label: Text(_isSaving ? 'Applying...' : 'Apply Payment'),
+                      label: Text(_isSaving ? tr('Applying...') : tr('Apply Payment')),
                     ),
                   ],
                 ],

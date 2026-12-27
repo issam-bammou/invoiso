@@ -12,6 +12,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 import 'package:invoiso/utils/formatters.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 class PaymentReceiptService {
   // ─── Public entry point ───────────────────────────────────────────────────
@@ -31,7 +32,7 @@ class PaymentReceiptService {
     } catch (e) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error generating receipt: $e')),
+          SnackBar(content: Text(tr('Error generating receipt: {0}', [e]))),
         );
       }
     }
@@ -163,7 +164,7 @@ class PaymentReceiptService {
         // ── Title ────────────────────────────────────────────────────────
         pw.Center(
           child: pw.Text(
-            'PAYMENT RECEIPT',
+            tr('PAYMENT RECEIPT'),
             style: pw.TextStyle(
               fontSize: 18,
               fontWeight: pw.FontWeight.bold,
@@ -188,10 +189,10 @@ class PaymentReceiptService {
               pw.Column(
                 crossAxisAlignment: pw.CrossAxisAlignment.start,
                 children: [
-                  _metaRow('Receipt #', payment.receiptNumber),
+                  _metaRow(tr('Receipt #'), payment.receiptNumber),
                   pw.SizedBox(height: 4),
                   _metaRow(
-                      'Invoice #',
+                      tr('Invoice #'),
                       formatInvoiceNumberForDisplay(
                           invoice.invoiceNumber ?? invoice.id, showLeadingZeros)),
                 ],
@@ -199,10 +200,10 @@ class PaymentReceiptService {
               pw.Column(
                 crossAxisAlignment: pw.CrossAxisAlignment.end,
                 children: [
-                  _metaRow('Date', _formatDate(payment.datePaid, dateFmt)),
+                  _metaRow(tr('Date'), _formatDate(payment.datePaid, dateFmt)),
                   if ((payment.paymentMethod ?? '').isNotEmpty) ...[
                     pw.SizedBox(height: 4),
-                    _metaRow('Method', payment.paymentMethod!),
+                    _metaRow(tr('Method'), tr(payment.paymentMethod!)),
                   ],
                 ],
               ),
@@ -213,7 +214,7 @@ class PaymentReceiptService {
         pw.SizedBox(height: 14),
 
         // ── Bill to ──────────────────────────────────────────────────────
-        pw.Text('BILL TO',
+        pw.Text(tr('BILL TO'),
             style: pw.TextStyle(
                 fontSize: 9,
                 fontWeight: pw.FontWeight.bold,
@@ -240,7 +241,7 @@ class PaymentReceiptService {
         pw.SizedBox(height: 10),
 
         // ── Balance summary table ─────────────────────────────────────────
-        pw.Text('BALANCE SUMMARY',
+        pw.Text(tr('BALANCE SUMMARY'),
             style: pw.TextStyle(
                 fontSize: 9,
                 fontWeight: pw.FontWeight.bold,
@@ -255,10 +256,10 @@ class PaymentReceiptService {
           ),
           child: pw.Column(
             children: [
-              _summaryRow('Invoice Total', '$sym ${_fmt(invoice.total)}'),
+              _summaryRow(tr('Invoice Total'), '$sym ${_fmt(invoice.total)}'),
               _summaryRow(
-                  'Previously Paid', '$sym ${_fmt(payment.previouslyPaid)}'),
-              _summaryRow('This Payment', '$sym ${_fmt(payment.amountPaid)}',
+                  tr('Previously Paid'), '$sym ${_fmt(payment.previouslyPaid)}'),
+              _summaryRow(tr('This Payment'), '$sym ${_fmt(payment.amountPaid)}',
                   bold: true, highlight: PdfColors.indigo50),
               // Final row: balance due or paid in full
               pw.Container(
@@ -273,7 +274,7 @@ class PaymentReceiptService {
                   mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                   children: [
                     pw.Text(
-                      isPaidInFull ? 'PAID IN FULL' : 'Balance Due',
+                      isPaidInFull ? tr('PAID IN FULL') : tr('Balance Due'),
                       style: pw.TextStyle(
                           fontSize: 11,
                           fontWeight: pw.FontWeight.bold,
@@ -298,7 +299,7 @@ class PaymentReceiptService {
         if (payment.taxAmountPaid > 0) ...[
           pw.SizedBox(height: 10),
           pw.Text(
-            'Tax covered by this payment: $sym ${_fmt(payment.taxAmountPaid)}',
+            tr('Tax covered by this payment: {0} {1}', [sym, _fmt(payment.taxAmountPaid)]),
             style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey600),
           ),
         ],
@@ -308,7 +309,7 @@ class PaymentReceiptService {
           pw.SizedBox(height: 10),
           pw.Divider(color: PdfColors.grey300),
           pw.SizedBox(height: 6),
-          pw.Text('Notes',
+          pw.Text(tr('Notes'),
               style: pw.TextStyle(
                   fontSize: 9,
                   fontWeight: pw.FontWeight.bold,
@@ -324,7 +325,7 @@ class PaymentReceiptService {
         pw.Divider(color: PdfColors.grey300),
         pw.Center(
           child: pw.Text(
-            'Thank you for your payment!',
+            tr('Thank you for your payment!'),
             style: pw.TextStyle(
                 fontSize: 9,
                 color: accentColor,

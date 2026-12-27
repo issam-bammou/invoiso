@@ -22,6 +22,7 @@ import 'package:invoiso/services/pdf/pdf_widgets.dart'
 import 'package:invoiso/utils/amount_in_words.dart';
 import 'package:invoiso/utils/formatters.dart';
 import 'package:thermal_printer/thermal_printer.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 /// Prints receipts as raw ESC/POS commands sent directly to the printer,
 /// instead of rendering a PDF and letting the OS/GDI driver rasterize it.
@@ -36,18 +37,18 @@ class ThermalPrinterService {
     await showDialog(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Print Receipt'),
+        title: Text(tr('Print Receipt')),
         content: SizedBox(
           width: 360,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('USB Printers',
+              Text(tr('USB Printers'),
                   style: TextStyle(fontWeight: FontWeight.bold)),
               const SizedBox(height: 8),
               if (discovered.isEmpty)
-                const Text('No USB printers found.')
+                Text(tr('No USB printers found.'))
               else
                 ...discovered.map((p) => ListTile(
                   dense: true,
@@ -66,7 +67,7 @@ class ThermalPrinterService {
                 )),
               if (kDebugMode) ...[
                 const Divider(height: 24),
-                const Text('Test via network (e.g. local ESC/POS listener)',
+                Text(tr('Test via network (e.g. local ESC/POS listener)'),
                     style: TextStyle(fontWeight: FontWeight.bold)),
                 const SizedBox(height: 8),
                 _NetworkPrintRow(invoice: invoice),
@@ -77,7 +78,7 @@ class ThermalPrinterService {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Close'),
+            child: Text(tr('Close')),
           ),
         ],
       ),
@@ -140,10 +141,10 @@ class ThermalPrinterService {
         invoice.taxMode == TaxMode.perItem && settings.showTaxColumn;
     final qtyLabel = invoice.quantityLabel?.isNotEmpty == true
         ? invoice.quantityLabel!
-        : 'Qty';
+        : trAscii('Qty');
     final labels = settings.columnLabels;
-    final priceHeader = labels['price'] ?? 'Rate';
-    final totalHeader = labels['total'] ?? 'Total';
+    final priceHeader = labels['price'] ?? trAscii('Rate');
+    final totalHeader = labels['total'] ?? trAscii('Total');
     List<int> bytes = [];
 
     // ESC/POS only has fixed glyph sizes, so map the company-name size
@@ -231,7 +232,7 @@ class ThermalPrinterService {
 
     packedLine([
       if (settings.showPhone && (company?.phone ?? '').isNotEmpty)
-        'Ph: ${company!.phone}',
+        trAscii('Ph: {0}', [company!.phone]),
       if (settings.showEmail && (company?.email ?? '').isNotEmpty)
         company!.email,
       if (settings.showWebsite && (company?.website ?? '').isNotEmpty)
@@ -239,7 +240,7 @@ class ThermalPrinterService {
     ]);
     packedLine([
       if (settings.showTaxId && (company?.gstin ?? '').isNotEmpty)
-        '${taxLabel(company?.country)}: ${company!.gstin}',
+        '${plainAscii(taxLabel(company?.country))}: ${company!.gstin}',
       if (settings.showPan && (company?.panNumber ?? '').isNotEmpty)
         '${panLabel(company?.country)}: ${company!.panNumber}',
       if (settings.showFssai &&
@@ -249,9 +250,9 @@ class ThermalPrinterService {
       ...settings.companyRegistrations.map((r) => r.text),
     ]);
     hr();
-    line(documentTitle(invoice, labels), align: PosAlign.center, bold: true);
+    line(plainAscii(documentTitle(invoice, labels)), align: PosAlign.center, bold: true);
     if (invoice.status == 'declined') {
-      line('*** DECLINED ***', align: PosAlign.center, bold: true);
+      line(trAscii('*** DECLINED ***'), align: PosAlign.center, bold: true);
     }
     hr();
 
@@ -262,14 +263,14 @@ class ThermalPrinterService {
         : dateFormatter.format(invoice.date);
     final numberText = invoice.pdfNumberText(settings.prefixFor(invoice.type),
         showLeadingZeros: settings.showLeadingZeros);
-    twoCol(numberText != null ? '${invoice.thermalNumberLabel}: $numberText' : '', 'Date: $dateStr');
+    twoCol(numberText != null ? '${plainAscii(invoice.thermalNumberLabel)}: $numberText' : '', trAscii('Date: {0}', [dateStr]));
     if (invoice.dueDate != null) {
-      twoCol('Due:', dateFormatter.format(invoice.dueDate!));
+      twoCol(trAscii('Due:'), dateFormatter.format(invoice.dueDate!));
     }
     hr();
 
     // ── Customer ──
-    line('Name: ${invoice.customer.name}', bold: true);
+    line(trAscii('Name: {0}', [invoice.customer.name]), bold: true);
     if (settings.showCustomerBusinessName &&
         invoice.customer.businessName.isNotEmpty) {
       line(invoice.customer.businessName);
@@ -278,7 +279,7 @@ class ThermalPrinterService {
       line(invoice.customer.address);
     }
     if (settings.showCustomerPhone && invoice.customer.phone.isNotEmpty) {
-      line('Ph: ${invoice.customer.phone}');
+      line(trAscii('Ph: {0}', [invoice.customer.phone]));
     }
     if (settings.showCustomerEmail && invoice.customer.email.isNotEmpty) {
       line(invoice.customer.email);
@@ -286,7 +287,7 @@ class ThermalPrinterService {
     if (settings.showTaxId &&
         settings.showCustomerGstin &&
         invoice.customer.gstin.isNotEmpty) {
-      line('${taxLabel(company?.country)}: ${invoice.customer.gstin}');
+      line('${plainAscii(taxLabel(company?.country))}: ${invoice.customer.gstin}');
     }
     for (final (label, value)
         in gstSupplyLines(invoice, showGst: settings.showGst)) {
@@ -299,8 +300,8 @@ class ThermalPrinterService {
       line(l);
     }
     if (showShipTo(invoice.customer, settings.customerFields)) {
-      line('Ship To:', bold: true);
-      for (final l in shipToLines(invoice.customer, phonePrefix: 'Ph: ')) {
+      line(trAscii('Ship To:'), bold: true);
+      for (final l in shipToLines(invoice.customer, phonePrefix: trAscii('Ph: '))) {
         line(l);
       }
     }
@@ -322,7 +323,7 @@ class ThermalPrinterService {
         totalW = hidePrices ? 0 : widest(totals, max(7, totalHeader.length));
     // GST keeps its statutory heading; otherwise the custom Tax label.
     final taxRateHeader =
-        settings.showGst ? 'GST%' : (labels['tax'] ?? 'Tax%');
+        settings.showGst ? trAscii('GST%') : (labels['tax'] ?? trAscii('Tax%'));
     // Widen to the longest rate too (8.25% would print as .25%).
     final taxRates = [
       for (final i in invoice.items)
@@ -356,11 +357,11 @@ class ThermalPrinterService {
 
     if (useTable) {
       line(
-          singleLineRow(labels['slNo'] ?? 'Sl', labels['item'] ?? 'Description',
+          singleLineRow(labels['slNo'] ?? trAscii('Sl'), labels['item'] ?? trAscii('Description'),
               qtyLabel, priceHeader, showItemTax ? taxRateHeader : null, totalHeader),
           bold: true);
     } else {
-      final itemLabel = labels['item'] ?? 'Item';
+      final itemLabel = labels['item'] ?? trAscii('Item');
       twoCol(settings.showSlNo ? '${labels['slNo'] ?? '#'} $itemLabel' : itemLabel,
           totalHeader, bold: true);
     }
@@ -396,13 +397,13 @@ class ThermalPrinterService {
         line('  ${detailParts.join('  ')}');
       }
       if (settings.showHsnColumn && item.product.hsncode.trim().isNotEmpty) {
-        line('  ${labels['hsn'] ?? (isIndiaCountry(company?.country) ? 'HSN' : 'HS Code')}: ${item.product.hsncode}');
+        line('  ${labels['hsn'] ?? (isIndiaCountry(company?.country) ? 'HSN' : trAscii('HS Code'))}: ${item.product.hsncode}');
       }
       if (settings.showDescription && item.printedDescription.isNotEmpty) {
         line('  ${item.printedDescription}');
       }
       if (settings.showDiscount && !hidePrices && item.totalDiscount > 0) {
-        line('  ${labels['discount'] ?? 'Disc'}: -${AmountFormat.money(item.totalDiscount)}'
+        line('  ${labels['discount'] ?? trAscii('Disc')}: -${AmountFormat.money(item.totalDiscount)}'
             '${item.discountIsPercent ? ' (${item.discount == item.discount.roundToDouble() ? item.discount.toInt() : item.discount}%)' : ''}');
       }
     }
@@ -416,24 +417,24 @@ class ThermalPrinterService {
         // Label spans the Sl + Description columns; columns right of Qty are
         // empty, so a total wider than qtyW can overflow instead of truncating.
         final labelW = slW + (settings.showSlNo ? 1 : 0) + nameW;
-        final totalLabel = 'Total $qtyLabel';
+        final totalLabel = trAscii('Total {0}', [qtyLabel]);
         line('${padRight(labelW >= totalLabel.length ? totalLabel : 'Total', labelW)} '
             '${totalQtyStr.length >= qtyW ? totalQtyStr : padCenter(totalQtyStr, qtyW)}',
             bold: true);
       } else {
-        line('  Total $qtyLabel:$totalQtyStr', bold: true);
+        line(trAscii('  Total {0}:{1}', [qtyLabel, totalQtyStr]), bold: true);
       }
       hr();
     }
 
     // ── Totals (none on a no-price delivery note) ──
     if (!hidePrices) {
-      twoCol('Subtotal:', '$currency ${AmountFormat.money(invoice.grossSubtotal)}');
+      twoCol(trAscii('Subtotal:'), '$currency ${AmountFormat.money(invoice.grossSubtotal)}');
       if (invoice.totalDiscount > 0) {
-        twoCol('Discount:', '-$currency ${AmountFormat.money(invoice.taxableDiscount)}');
+        twoCol(trAscii('Discount:'), '-$currency ${AmountFormat.money(invoice.taxableDiscount)}');
       }
       void chargeRow(String label, double amount) => twoCol(
-          label.isEmpty ? 'Extra Cost' : label,
+          label.isEmpty ? trAscii('Extra Cost') : label,
           amount < 0
               ? '-$currency ${AmountFormat.money(-amount)}'
               : '$currency ${AmountFormat.money(amount)}');
@@ -443,7 +444,7 @@ class ThermalPrinterService {
         if (v != null) chargeRow(c.label, v);
       }
       if (invoice.taxMode != TaxMode.none) {
-        twoCol(invoiceTaxLabel(invoice), '$currency ${AmountFormat.money(invoice.tax)}');
+        twoCol(plainAscii(invoiceTaxLabel(invoice)), '$currency ${AmountFormat.money(invoice.tax)}');
       }
       for (final c in invoice.additionalCosts) {
         if (invoice.chargeTaxableValue(c) == null) chargeRow(c.label, c.amount);
@@ -451,26 +452,26 @@ class ThermalPrinterService {
       if (invoice.invoiceDiscountAmount > 0) {
         twoCol(
             invoice.invoiceDiscountType == InvoiceDiscountType.percent
-                ? 'Extra Discount (${invoice.invoiceDiscountValue.toStringAsFixed(1)}%)'
-                : 'Extra Discount',
+                ? trAscii('Extra Discount ({0}%)', [invoice.invoiceDiscountValue.toStringAsFixed(1)])
+                : trAscii('Extra Discount'),
             '-$currency ${AmountFormat.money(invoice.invoiceDiscountAmount)}');
       }
       twoCol(
-        'TOTAL',
+        trAscii('TOTAL'),
         '$currency ${AmountFormat.money(invoice.total)}',
         bold: true,
       );
       if (effectivePreviousBalance > 0) {
-        twoCol('Prev Balance Due:',
+        twoCol(trAscii('Prev Balance Due:'),
             '$currency ${AmountFormat.money(effectivePreviousBalance)}');
-        twoCol('Total Due',
+        twoCol(trAscii('Total Due'),
             '$currency ${AmountFormat.money(invoice.total + effectivePreviousBalance)}',
             bold: true);
       }
       if (settings.showRoundOff) {
         final netTotal = roundNetTotal(invoice.total + effectivePreviousBalance);
-        twoCol('Round off:', '$currency ${AmountFormat.money(netTotal.roundOff)}');
-        twoCol('NET AMOUNT', '$currency ${AmountFormat.money(netTotal.rounded)}',
+        twoCol(trAscii('Round off:'), '$currency ${AmountFormat.money(netTotal.roundOff)}');
+        twoCol(trAscii('NET AMOUNT'), '$currency ${AmountFormat.money(netTotal.rounded)}',
             bold: true);
         line(AmountInWords.amount(netTotal.rounded,
             indian: invoice.currencyCode == 'INR'));
@@ -480,8 +481,8 @@ class ThermalPrinterService {
         final isIndia = (company?.country ?? '').isEmpty ||
             company!.country.toLowerCase() == 'india';
         hr();
-        line('=== TAX SUMMARY ===', align: PosAlign.center, bold: true);
-        twoCol('Taxable Amt:',
+        line(trAscii('=== TAX SUMMARY ==='), align: PosAlign.center, bold: true);
+        twoCol(trAscii('Taxable Amt:'),
             '$currency ${AmountFormat.money(invoice.subtotal + invoice.taxableChargesTotal)}');
         if (settings.showCgstSgst && isIndia && invoice.isInterState) {
           twoCol('IGST:', '$currency ${AmountFormat.money(invoice.tax)}');
@@ -489,23 +490,23 @@ class ThermalPrinterService {
           twoCol('SGST:', '$currency ${AmountFormat.money(invoice.tax / 2)}');
           twoCol('CGST:', '$currency ${AmountFormat.money(invoice.tax / 2)}');
         }
-        twoCol('Total Tax:', '$currency ${AmountFormat.money(invoice.tax)}');
+        twoCol(trAscii('Total Tax:'), '$currency ${AmountFormat.money(invoice.tax)}');
       }
 
       if (invoice.amountPaid > 0) {
         hr();
-        twoCol('Paid:', '$currency ${AmountFormat.money(invoice.amountPaid)}');
+        twoCol(trAscii('Paid:'), '$currency ${AmountFormat.money(invoice.amountPaid)}');
         if (invoice.balanceDue <= 0) {
-          twoCol('PAID IN FULL', '', bold: true);
+          twoCol(trAscii('PAID IN FULL'), '', bold: true);
         } else {
-          twoCol('Balance Due', '$currency ${AmountFormat.money(invoice.balanceDue)}',
+          twoCol(trAscii('Balance Due'), '$currency ${AmountFormat.money(invoice.balanceDue)}',
               bold: true);
         }
       }
     }
 
     // ── Credit / Debit Note info (against invoice, reason, refunds) ──
-    final returnLines = returnInfoLines(invoice);
+    final returnLines = returnInfoLines(invoice).map(plainAscii).toList();
     if (returnLines.isNotEmpty) {
       hr();
       for (final l in returnLines) {
@@ -516,7 +517,7 @@ class ThermalPrinterService {
     // ── Notes ──
     if ((invoice.notes ?? '').isNotEmpty) {
       hr();
-      line('NOTES', bold: true);
+      line(trAscii('NOTES'), bold: true);
       line(invoice.notes!);
     }
 
@@ -525,7 +526,7 @@ class ThermalPrinterService {
       line('');
       line('');
       line('-' * 20);
-      line("Receiver's Signature");
+      line(trAscii('Receiver\'s Signature'));
     }
 
     // ── Footer ──
@@ -536,7 +537,7 @@ class ThermalPrinterService {
     if (settings.showComputerGeneratedNote) {
       // Word-wrapped here: the printer would split words at the paper edge.
       var row = '';
-      for (final w in computerGeneratedNoteText(invoice).split(' ')) {
+      for (final w in plainAscii(computerGeneratedNoteText(invoice)).split(' ')) {
         if (row.isNotEmpty && row.length + 1 + w.length > width) {
           line(row, align: PosAlign.center);
           row = w;
@@ -547,7 +548,7 @@ class ThermalPrinterService {
       line(row, align: PosAlign.center);
     }
     if (settings.showFooterBranding) {
-      line('Generated by Invoiso', align: PosAlign.center);
+      line(trAscii('Generated by Invoiso'), align: PosAlign.center);
     }
 
     // generator.cut() forces 5 blank lines internally before cutting, with
@@ -613,11 +614,11 @@ class _NetworkPrintRowState extends State<_NetworkPrintRow> {
         invoice: widget.invoice,
       );
       messenger?.showSnackBar(
-        const SnackBar(content: Text('Sent to network printer/listener.')),
+        SnackBar(content: Text(tr('Sent to network printer/listener.'))),
       );
     } catch (e) {
       messenger?.showSnackBar(
-        SnackBar(content: Text('Failed: $e')),
+        SnackBar(content: Text(tr('Failed: {0}', [e]))),
       );
     } finally {
       if (mounted) setState(() => _sending = false);
@@ -632,7 +633,7 @@ class _NetworkPrintRowState extends State<_NetworkPrintRow> {
           flex: 3,
           child: TextField(
             controller: _ipController,
-            decoration: const InputDecoration(labelText: 'IP address'),
+            decoration: InputDecoration(labelText: tr('IP address')),
           ),
         ),
         const SizedBox(width: 8),
@@ -640,7 +641,7 @@ class _NetworkPrintRowState extends State<_NetworkPrintRow> {
           flex: 2,
           child: TextField(
             controller: _portController,
-            decoration: const InputDecoration(labelText: 'Port'),
+            decoration: InputDecoration(labelText: trAscii('Port')),
             keyboardType: TextInputType.number,
           ),
         ),

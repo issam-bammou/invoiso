@@ -5,6 +5,7 @@ import 'package:invoiso/models/purchase_bill.dart';
 import 'package:invoiso/models/supplier_payment.dart';
 import 'package:invoiso/utils/app_logger.dart';
 import 'database_helper.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 const _tag = 'SupplierPaymentService';
 
@@ -24,7 +25,7 @@ class SupplierPaymentService {
   }) async {
     // Backstop — the UI hides Record Payment for drafts.
     if (bill.isDraft) {
-      throw StateError('Cannot record a payment on a draft purchase bill.');
+      throw StateError(tr('Cannot record a payment on a draft purchase bill.'));
     }
     final db = await _dbHelper.database;
     late SupplierPayment saved;

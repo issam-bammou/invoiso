@@ -8,6 +8,7 @@ import 'package:invoiso/models/invoice_payment.dart';
 import 'package:invoiso/utils/app_date.dart';
 import 'package:invoiso/utils/app_logger.dart';
 import 'database_helper.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 const _tag = 'PaymentService';
 
@@ -27,7 +28,7 @@ class PaymentService {
   }) async {
     // A draft isn't a committed sale — it takes money once finalized.
     if (invoice.isDraft) {
-      throw StateError('Draft ${invoice.id} cannot take payments; finalize it first');
+      throw StateError(tr('Draft {0} cannot take payments; finalize it first', [invoice.id]));
     }
     final db = await _dbHelper.database;
     late InvoicePayment saved;
@@ -261,12 +262,12 @@ class PaymentService {
     String? reason,
   }) async {
     if (invoice.status == 'declined') {
-      throw StateError('Declined ${invoice.id} cannot be written off');
+      throw StateError(tr('Declined {0} cannot be written off', [invoice.id]));
     }
     final outstanding = InvoiceCalculator.outstanding(
         total: invoice.total, paid: await getTotalPaidForInvoice(invoice.id));
     if (outstanding <= InvoiceCalculator.moneyEpsilon) {
-      throw StateError('${invoice.id} has no balance to write off');
+      throw StateError(tr('{0} has no balance to write off', [invoice.id]));
     }
     final trimmed = reason?.trim() ?? '';
     return addPayment(

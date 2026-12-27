@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:invoiso/l10n/app_localizations.dart';
 import 'package:invoiso/models/custom_field_def.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 /// Add / rename / reorder / delete list of [CustomFieldDef]s. Shared by the
 /// invoice custom fields and customer custom fields settings. Every change
@@ -97,13 +98,13 @@ class _CustomFieldDefsEditorState extends State<CustomFieldDefsEditor> {
               IconButton(
                 icon: const Icon(Icons.arrow_upward, size: 18),
                 visualDensity: VisualDensity.compact,
-                tooltip: 'Move up',
+                tooltip: tr('Move up'),
                 onPressed: index == 0 ? null : () => _move(index, index - 1),
               ),
               IconButton(
                 icon: const Icon(Icons.arrow_downward, size: 18),
                 visualDensity: VisualDensity.compact,
-                tooltip: 'Move down',
+                tooltip: tr('Move down'),
                 onPressed: index == defs.length - 1
                     ? null
                     : () => _move(index, index + 1),
@@ -112,7 +113,7 @@ class _CustomFieldDefsEditorState extends State<CustomFieldDefsEditor> {
               Expanded(
                 child: TextFormField(
                   initialValue: defs[index].label,
-                  decoration: widget.decoration('Field label', null),
+                  decoration: widget.decoration(tr('Field label'), null),
                   onChanged: (val) => _rename(index, val),
                 ),
               ),
@@ -131,7 +132,7 @@ class _CustomFieldDefsEditorState extends State<CustomFieldDefsEditor> {
                 ),
               IconButton(
                 icon: const Icon(Icons.delete_outline, color: Colors.red),
-                tooltip: 'Delete field',
+                tooltip: tr('Delete field'),
                 onPressed: () => _remove(index),
               ),
             ],
@@ -146,7 +147,7 @@ class _CustomFieldDefsEditorState extends State<CustomFieldDefsEditor> {
                 controller: _newFieldController,
                 enabled: !_full,
                 decoration:
-                    widget.decoration('New field label', widget.newFieldHint),
+                    widget.decoration(tr('New field label'), widget.newFieldHint),
                 onSubmitted: (_) => _add(),
               ),
             ),
@@ -154,7 +155,7 @@ class _CustomFieldDefsEditorState extends State<CustomFieldDefsEditor> {
             FilledButton.icon(
               onPressed: _full ? null : _add,
               icon: const Icon(Icons.add),
-              label: const Text('Add'),
+              label: Text(tr('Add')),
             ),
           ],
         ),

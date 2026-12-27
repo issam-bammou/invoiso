@@ -22,6 +22,7 @@ import 'package:invoiso/utils/app_date.dart';
 import 'package:invoiso/utils/app_logger.dart';
 import 'database_helper.dart';
 import 'payment_service.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 const _tag = 'InvoiceService';
 
@@ -205,7 +206,7 @@ class InvoiceService {
     final paid = await PaymentService.getTotalPaidForInvoice(invoice.id);
     if (paid - invoice.total > InvoiceCalculator.moneyEpsilon) {
       throw StateError(
-          'Invoice total ${invoice.total} is below amount paid $paid');
+          tr('Invoice total {0} is below amount paid {1}', [invoice.total, paid]));
     }
 
     // Credit notes were priced and restocked against the saved invoice —

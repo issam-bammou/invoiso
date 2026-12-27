@@ -8,6 +8,7 @@ import 'invoice_item.dart';
 import 'invoice_payment.dart';
 import 'refund.dart';
 import 'invoice_attachment.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 class Invoice {
   String id;
@@ -111,23 +112,23 @@ class Invoice {
   String get thermalNumberLabel {
     switch (type) {
       case 'Quotation':
-        return 'Quote No';
+        return tr('Quote No');
       case 'Receipt':
-        return 'Receipt No';
+        return tr('Receipt No');
       case 'Credit Note':
-        return 'CN No';
+        return tr('CN No');
       case 'Debit Note':
-        return 'DN No';
+        return tr('DN No');
       case 'Delivery Note':
-        return 'DC No';
+        return tr('DC No');
       default:
-        return 'Inv No';
+        return tr('Inv No');
     }
   }
 
   /// Text to render for the invoice number in PDF/receipt output, or null to omit the line entirely.
   String? pdfNumberText(String invoicePrefix, {bool showLeadingZeros = true}) {
-    if (isDraft) return 'DRAFT'; // no real number assigned yet
+    if (isDraft) return tr('DRAFT'); // no real number assigned yet
     if (hideInvoiceNumber) {
       final c = customInvoiceNumber?.trim();
       return (c != null && c.isNotEmpty) ? c : null;

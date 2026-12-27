@@ -62,6 +62,7 @@ import 'package:invoiso/screens/auth/login_screen.dart';
 import 'package:invoiso/screens/reports_screen.dart';
 import 'package:invoiso/screens/purchase_bill_management_screen.dart';
 import 'package:invoiso/screens/supplier_management_screen.dart';
+import 'package:invoiso/l10n/tr.dart';
 
 // invoice.type is a raw internal value ('Invoice'/'Quotation'/'Receipt') used
 // for comparisons throughout this file — only the displayed label is localized.
@@ -2341,8 +2342,8 @@ class _DashboardHomeState extends ConsumerState<DashboardHome> {
                                           children: [
                                             Text(
                                               invoice.isDraft
-                                                  ? '${invoice.type} · ${AppLocalizations.of(context)!.invoiceDraftBadge}'
-                                                  : '${invoice.type} #${invoice.invoiceNumber ?? invoice.id}',
+                                                  ? '${tr(invoice.type)} · ${AppLocalizations.of(context)!.invoiceDraftBadge}'
+                                                  : '${tr(invoice.type)} #${invoice.invoiceNumber ?? invoice.id}',
                                               style: const TextStyle(
                                                   fontSize: 18,
                                                   fontWeight: FontWeight.bold),
@@ -2692,7 +2693,7 @@ class _DashboardHomeState extends ConsumerState<DashboardHome> {
               ),
               const SizedBox(height: 2),
               Text(
-                DateFormat('MMM d, yyyy').format(DateTime.now()),
+                DateFormat(isFrenchUi ? 'd MMM yyyy' : 'MMM d, yyyy').format(DateTime.now()),
                 style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
@@ -4364,7 +4365,7 @@ class _DashboardHomeState extends ConsumerState<DashboardHome> {
           const SizedBox(width: 8),
           if (inv.status != 'declined' && !_isFinalNote(inv)) ...[
             Tooltip(
-              message: 'Edit',
+              message: tr('Edit'),
               child: InkWell(
                 onTap: () => widget.onEditInvoice(inv),
                 borderRadius: BorderRadius.circular(6),
@@ -4381,7 +4382,7 @@ class _DashboardHomeState extends ConsumerState<DashboardHome> {
           // Drafts have no number yet — no PDF, like the invoice list.
           if (!inv.isDraft)
           Tooltip(
-            message: 'Download PDF',
+            message: tr('Download PDF'),
             child: InkWell(
               onTap: () => PDFService.downloadPDF(context, inv),
               borderRadius: BorderRadius.circular(6),
