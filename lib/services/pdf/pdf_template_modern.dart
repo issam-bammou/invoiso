@@ -128,7 +128,7 @@ pw.MultiPage buildModernTemplate(
           : null,
     ),
     footer: (context) => pw.Container(
-      padding: const pw.EdgeInsets.symmetric(horizontal: 30, vertical: 8),
+      padding: const pw.EdgeInsets.fromLTRB(30, 4, 30, 8),
       alignment: pw.Alignment.centerRight,
       child: withCompanyFooter(
         companyFooterText(company, companyRegistrations, showName: showCompanyName),

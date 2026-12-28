@@ -1523,12 +1523,12 @@ pw.Widget withCompanyFooter(String companyText, pw.Widget pageLine,
             crossAxisAlignment: pw.CrossAxisAlignment.stretch,
             children: [
               pw.Container(height: 0.5, color: PdfColors.grey400),
-              pw.SizedBox(height: fontSize * 0.75),
+              pw.SizedBox(height: fontSize * 0.5),
               pw.Text(companyText,
                   textAlign: pw.TextAlign.center,
                   style: pw.TextStyle(
                       fontSize: fontSize, color: PdfColors.grey700)),
-              pw.SizedBox(height: fontSize * 0.5),
+              pw.SizedBox(height: fontSize * 0.25),
               pw.Align(
                   alignment: pw.Alignment.centerRight, child: pageLine),
             ],

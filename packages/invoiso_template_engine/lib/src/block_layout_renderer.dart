@@ -79,7 +79,7 @@ pw.MultiPage buildBlockLayoutPage({
             ]);
       final branding = pw.Container(
         alignment: pw.Alignment.centerRight,
-        margin: const pw.EdgeInsets.only(top: 12),
+        margin: pw.EdgeInsets.only(top: companyFooter.isEmpty ? 12 : 6),
         child: companyFooter.isEmpty
             ? pageLine
             : pw.Column(
@@ -87,11 +87,11 @@ pw.MultiPage buildBlockLayoutPage({
                 crossAxisAlignment: pw.CrossAxisAlignment.stretch,
                 children: [
                   pw.Container(height: 0.5, color: PdfColors.grey400),
-                  pw.SizedBox(height: footerStyle.fontSize! * 0.75),
+                  pw.SizedBox(height: footerStyle.fontSize! * 0.5),
                   pw.Text(companyFooter,
                       textAlign: pw.TextAlign.center,
                       style: footerStyle.copyWith(color: PdfColors.grey700)),
-                  pw.SizedBox(height: footerStyle.fontSize! * 0.5),
+                  pw.SizedBox(height: footerStyle.fontSize! * 0.25),
                   pw.Align(
                       alignment: pw.Alignment.centerRight, child: pageLine),
                 ],

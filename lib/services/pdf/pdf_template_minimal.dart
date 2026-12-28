@@ -126,7 +126,7 @@ pw.MultiPage buildMinimalTemplate(
     ),
     footer: (context) => pw.Container(
       alignment: pw.Alignment.centerRight,
-      margin: const pw.EdgeInsets.only(top: 20),
+      margin: const pw.EdgeInsets.only(top: 6),
       child: withCompanyFooter(
         companyFooterText(company, companyRegistrations, showName: showCompanyName),
         withComputerGeneratedNote(computerGeneratedNote, pw.Text(

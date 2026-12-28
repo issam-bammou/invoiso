@@ -1,0 +1,51 @@
+name: diagnostic
+on:
+  push:
+    branches: [diag-fr]
+permissions:
+  contents: read
+  checks: write
+jobs:
+  diag:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.32.8'
+          cache: true
+      - run: sudo apt-get update -y && sudo apt-get install -y libsqlite3-dev poppler-utils
+      - run: flutter pub get
+      - name: diagnostic
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PDF_SAMPLE_DIR: ${{ github.workspace }}/exemples-pdf
+        run: |
+          post() { python3 - "$1" "$2" <<'PY'
+          import json,sys,subprocess,os
+          t=open(sys.argv[2],encoding='utf-8',errors='replace').read()
+          for i in range(0,min(len(t),180000) or 1,60000):
+              d={'name':f'{sys.argv[1]}-{i//60000}','head_sha':os.environ['GITHUB_SHA'],'status':'completed','conclusion':'neutral','output':{'title':sys.argv[1],'summary':str(len(t)),'text':t[i:i+60000] or '-'}}
+              subprocess.run(['gh','api','-X','POST',f"repos/{os.environ['GITHUB_REPOSITORY']}/check-runs",'--input','-','--silent'],input=json.dumps(d).encode(),check=True)
+          PY
+          }
+          git diff --stat -- lib/l10n > gen.txt; git diff -- lib/l10n | head -80 >> gen.txt; post generation gen.txt
+          flutter analyze --no-pub 2>&1 | grep -E "^ *(error|warning)|issues? found" | grep -vE "screens_v1|packages/" > an.txt || true; post analyse an.txt
+          if ! grep -qE "^ *error" an.txt; then
+            flutter test --no-pub -r failures-only test/pdf_all_templates_dispatcher_test.dart test/company_registrations_test.dart test/french_pdf_test.dart test/pdf_gridclassic_template_test.dart test/template_data_adapter_test.dart test/pdf_custom_layout_render_test.dart test/delivery_note_test.dart > t1.txt 2>&1 || true
+            tail -c 50000 t1.txt > t1f.txt; post tous t1f.txt
+            pip install -q pillow --break-system-packages
+            python3 - <<'PY'
+          import glob,subprocess,base64,io,os
+          from PIL import Image
+          ims=[]
+          fs=sorted(glob.glob('output/attachments/*_a4_short.pdf'))+['exemples-pdf/pied-modern-a4-Invoice-long.pdf','exemples-pdf/pied-classic-a4-Invoice-long.pdf']
+          for f in fs:
+              subprocess.run(['pdftoppm','-r','55','-f','1','-l','1','-png',f,'pg'],check=True)
+              g=sorted(glob.glob('pg*.png'))[0]; ims.append(Image.open(g).convert('RGB')); os.remove(g)
+          W=Image.new('RGB',(sum(i.width+8 for i in ims[:3]),ims[0].height*2+8),(255,0,120))
+          for k,i in enumerate(ims[:6]): W.paste(i,((k%3)*(ims[0].width+8),(k//3)*(ims[0].height+8)))
+          b=io.BytesIO(); W.save(b,'JPEG',quality=50); open('img-photos.txt','w').write(base64.b64encode(b.getvalue()).decode()); print(fs)
+          PY
+            post img-photos img-photos.txt
+          fi
