@@ -17,6 +17,19 @@ void main() {
     expect(CompanyRegistration.listFromJson(''), isEmpty);
     expect(const CompanyRegistration(label: 'CIN', value: ' ').printable, isFalse);
     expect(const CompanyRegistration(label: '', value: 'X').printable, isFalse);
+    // The company's ICE comes first and replaces a registration of that name.
+    const others = [
+      CompanyRegistration(label: 'ice ', value: '1'),
+      CompanyRegistration(label: 'RC', value: '2'),
+      CompanyRegistration(label: 'CIN', value: '3', show: false),
+    ];
+    expect(
+        CompanyRegistration.printed(' 001234567000089 ', others)
+            .map((r) => r.text),
+        ['ICE: 001234567000089', 'RC: 2']);
+    expect(CompanyRegistration.printed(null, others).map((r) => r.text),
+        ['ice : 1', 'RC: 2']);
+
     // Saved before the show switch existed → printed.
     expect(CompanyRegistration.fromJson({'label': 'IEC', 'value': '123'}).show,
         isTrue);

@@ -11,6 +11,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import 'package:invoiso/common/common.dart';
 import 'package:invoiso/database/database_helper.dart';
 import 'package:invoiso/database/invoice_service.dart';
 import 'package:invoiso/l10n/app_localizations.dart';
@@ -41,6 +42,7 @@ import 'package:invoiso/screens/product_management_screen_v2.dart';
 import 'package:invoiso/screens/purchase_bill_management_screen.dart';
 import 'package:invoiso/screens/reports_screen.dart';
 import 'package:invoiso/screens/settings/accessibility_screen.dart';
+import 'package:invoiso/screens/settings/app_info_screen.dart';
 import 'package:invoiso/screens/settings/backup_management_screen.dart';
 import 'package:invoiso/screens/settings/column_labels_settings_screen.dart';
 import 'package:invoiso/screens/settings/company_info_screen.dart';
@@ -219,6 +221,31 @@ void main() {
     });
   }
 
+  testWidgets('the ICE is a company setting', (tester) async {
+    final texts = await pump(tester, 'entreprise-ice', const CompanyInfoScreen(),
+        size: const Size(1500, 1800));
+    expect(texts, contains('ICE'));
+    final field =
+        find.ancestor(of: find.text('ICE'), matching: find.byType(TextField));
+    await tester.enterText(field, '00-1234');
+    await tester.pump();
+    expect(find.text('Un ICE comporte 15 chiffres (6 saisis)'), findsOneWidget);
+    await tester.enterText(field, '001234567000089');
+    await tester.pump();
+    expect(find.textContaining('Un ICE comporte'), findsNothing);
+
+    await tester.tap(find.text('Enregistrer'));
+    for (var i = 0; i < 20; i++) {
+      await tester
+          .runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
+      await tester.pump();
+    }
+    final saved = await tester.runAsync(
+        () => BackendServices.settings.getSetting(SettingKey.companyIce));
+    expect(saved, '001234567000089');
+    await tester.pumpAndSettle(const Duration(seconds: 1));
+  });
+
   for (final (name, screen) in <(String, Widget)>[
     ('tableau-de-bord', DashboardScreen(admin)),
     ('clients', CustomerManagementScreenV2(user: admin)),
@@ -236,6 +263,14 @@ void main() {
     ('mot-de-passe', ChangePasswordScreen(user: admin)),
     ('connexion', const LoginScreen()),
     ('aide', const HelpSearchScreen()),
+    (
+      'a-propos',
+      AppInfoScreen(
+          updateInfo: null,
+          isCheckingUpdate: false,
+          updateCheckFailed: false,
+          onCheckForUpdates: () {})
+    ),
   ]) {
     testWidgets('$name screen', (tester) async {
       await pump(tester, name, screen, size: const Size(1500, 1800));

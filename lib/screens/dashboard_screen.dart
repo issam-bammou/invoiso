@@ -711,7 +711,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                                   ? 'assets/images/logo_dark.png'
                                   : 'assets/images/logo.png',
                               height: 36,
-                              fit: BoxFit.fitHeight,
+                              fit: BoxFit.contain,
                             ),
                           ),
                           Positioned(

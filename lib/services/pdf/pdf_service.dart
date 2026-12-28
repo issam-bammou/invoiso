@@ -171,6 +171,7 @@ class PDFService {
       BackendServices.settings.getSetting(SettingKey.deliveryNoteLayout), // 77
       BackendServices.settings.getSetting(SettingKey.showComputerGeneratedNote), // 78
       BackendServices.settings.getSetting(SettingKey.companyRegistrations), // 79
+      BackendServices.settings.getSetting(SettingKey.companyIce), // 80
     ]);
     // Installed .invoiso template, decoded in memory only; replaces a custom layout.
     final pack = await loadActiveTemplatePack(results[70] as String?);
@@ -246,10 +247,8 @@ class PDFService {
       showCompanyName: results[32] as bool,
       showPan: results[33] as bool,
       showFssai: results[34] as bool,
-      companyRegistrations: [
-        for (final r in CompanyRegistration.listFromJson(results[79] as String?))
-          if (r.printable) r,
-      ],
+      companyRegistrations: CompanyRegistration.printed(results[80] as String?,
+          CompanyRegistration.listFromJson(results[79] as String?)),
       showWebsite: results[35] as bool,
       showAddress: results[36] as bool,
       showLogo: results[37] as bool,

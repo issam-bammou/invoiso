@@ -9,6 +9,7 @@ import 'package:image/image.dart' as img;
 import 'package:invoiso/common/common.dart';
 import 'package:invoiso/common/constants.dart';
 import 'package:invoiso/l10n/app_localizations.dart';
+import 'package:invoiso/l10n/tr.dart';
 import 'package:invoiso/providers/repositories.dart';
 import 'package:invoiso/providers/theme_provider.dart';
 import 'package:invoiso/widgets/language_picker.dart';
@@ -29,6 +30,7 @@ class CompanyInfoScreen extends ConsumerStatefulWidget {
 }
 
 class _CompanyInfoScreenState extends ConsumerState<CompanyInfoScreen> {
+  static const _iceLength = 15;
   final nameController = TextEditingController();
   final addressController = TextEditingController();
   final phoneController = TextEditingController();
@@ -37,6 +39,7 @@ class _CompanyInfoScreenState extends ConsumerState<CompanyInfoScreen> {
   final gstinController = TextEditingController();
   final panController = TextEditingController();
   final fssaiController = TextEditingController();
+  final iceController = TextEditingController();
   bool _isSaving = false;
   String _selectedCountry = 'India';
   int _companyInfoLoadCount =
@@ -112,6 +115,7 @@ class _CompanyInfoScreenState extends ConsumerState<CompanyInfoScreen> {
       settingsRepo.getSetting(SettingKey.showTaxIdInPdf), // 17
       settingsRepo.getShowGstFields(), // 18
       settingsRepo.getCompanyRegistrations(), // 19
+      settingsRepo.getSetting(SettingKey.companyIce), // 20
     ]);
 
     if (!mounted) return;
@@ -150,6 +154,7 @@ class _CompanyInfoScreenState extends ConsumerState<CompanyInfoScreen> {
       gstinController.text = info.gstin;
       panController.text = info.panNumber;
       fssaiController.text = info.fssaiCode;
+      iceController.text = (results[20] as String?) ?? '';
 
       _selectedCountry = info.country.isEmpty ? 'India' : info.country;
       _companyInfoLoadCount++;
@@ -342,6 +347,8 @@ class _CompanyInfoScreenState extends ConsumerState<CompanyInfoScreen> {
         settingsRepo.setShowAddress(_showAddress),
         settingsRepo.setShowLogo(_showLogo),
         settingsRepo.setCompanyRegistrations(registrations),
+        settingsRepo.setSetting(
+            SettingKey.companyIce, iceController.text.trim()),
       ]);
 
       // Keep the device-level company registry's label in sync too — it's
@@ -379,6 +386,7 @@ class _CompanyInfoScreenState extends ConsumerState<CompanyInfoScreen> {
     gstinController.dispose();
     panController.dispose();
     fssaiController.dispose();
+    iceController.dispose();
     for (final row in _registrationRows) {
       row.label.dispose();
       row.value.dispose();
@@ -801,6 +809,29 @@ class _CompanyInfoScreenState extends ConsumerState<CompanyInfoScreen> {
                                         : null,
                                 trailing: _pdfVisibilityToggle(_showPan,
                                     (val) => setState(() => _showPan = val)),
+                              ),
+                            ),
+                            const SizedBox(width: 16),
+                            // Moroccan company number: 15 digits.
+                            Expanded(
+                              child: ValueListenableBuilder(
+                                valueListenable: iceController,
+                                builder: (_, ice, __) => _buildField(
+                                  controller: iceController,
+                                  label: CompanyRegistration.iceLabel,
+                                  icon: Icons.badge_outlined,
+                                  maxLength: _iceLength,
+                                  hint: '001234567000089',
+                                  helper: ice.text.isEmpty ||
+                                          ice.text.length == _iceLength
+                                      ? null
+                                      : tr('An ICE has 15 digits ({0} typed)',
+                                          [ice.text.length]),
+                                  keyboardType: TextInputType.number,
+                                  inputFormatters: [
+                                    FilteringTextInputFormatter.digitsOnly,
+                                  ],
+                                ),
                               ),
                             ),
                             // FSSAI (Indian food-business license) has no

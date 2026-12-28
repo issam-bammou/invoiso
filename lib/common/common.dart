@@ -409,6 +409,7 @@ class CompanyRegistration {
   final bool show; // print on PDFs / receipts
 
   static const max = 4;
+  static const iceLabel = 'ICE';
   static const suggestions = [
     'CIN',
     'LLPIN',
@@ -445,6 +446,21 @@ class CompanyRegistration {
         .take(max)
         .toList();
   }
+
+  /// The registrations to print: the company's [ice] first when it is set,
+  /// then the printable [others].
+  static List<CompanyRegistration> printed(
+      String? ice, List<CompanyRegistration> others) {
+    final number = (ice ?? '').trim();
+    return [
+      if (number.isNotEmpty)
+        CompanyRegistration(label: iceLabel, value: number),
+      for (final r in others)
+        if (r.printable && !(number.isNotEmpty && r.isIce)) r,
+    ];
+  }
+
+  bool get isIce => label.trim().toUpperCase() == iceLabel;
 
   static String listToJson(List<CompanyRegistration> entries) =>
       jsonEncode(entries.map((e) => e.toJson()).toList());

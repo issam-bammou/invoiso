@@ -207,7 +207,7 @@ class SettingsService {
 
   static Future<bool> getShowInvoiceFooterBranding() async {
     final val = await getSetting(SettingKey.showInvoiceFooterBranding);
-    return val != 'false'; // default ON
+    return val == 'true'; // off: the footer shows the company instead
   }
 
   static Future<bool> getFractionalQuantity() async {

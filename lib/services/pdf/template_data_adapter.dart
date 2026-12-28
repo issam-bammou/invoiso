@@ -406,6 +406,9 @@ Map<String, dynamic> buildTemplateData(
           ? computerGeneratedNoteText(invoice)
           : '',
       'hasComputerGeneratedNoteSetting': true,
+      // Centred company line of the page footer ('' = none).
+      'companyFooter': companyFooterText(company, s.companyRegistrations,
+          showName: s.showCompanyName),
       'thankYouNote': s.thankYouNote,
       'logoPosition': s.logoPosition.name, // 'left' | 'right'
       'signaturePosition': s.signaturePosition, // 'left' | 'right'

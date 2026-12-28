@@ -50,8 +50,10 @@ class PaymentReceiptService {
     final company = await BackendServices.companyInfo.getCompanyInfo();
     final base64Logo = await BackendServices.settings.getCompanyLogo();
     final registrations = [
-      for (final r in await BackendServices.settings.getCompanyRegistrations())
-        if (r.printable) r.text,
+      for (final r in CompanyRegistration.printed(
+          await BackendServices.settings.getSetting(SettingKey.companyIce),
+          await BackendServices.settings.getCompanyRegistrations()))
+        r.text,
     ];
     final logoImage =
         base64Logo != null ? pw.MemoryImage(base64Decode(base64Logo)) : null;

@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:invoiso/common/app_config.dart';
 import 'package:invoiso/common/constants.dart';
 import 'package:invoiso/l10n/app_localizations.dart';
+import 'package:invoiso/l10n/tr.dart';
 import 'package:invoiso/providers/app_config_provider.dart';
 import 'package:invoiso/services/update_service.dart';
 
@@ -72,7 +73,7 @@ class _AppInfoScreenState extends ConsumerState<AppInfoScreen> {
                           Theme.of(context).brightness == Brightness.dark
                               ? 'assets/images/logo_dark.png'
                               : 'assets/images/logo.png',
-                          width: 130,
+                          width: 200,
                           height: 52,
                           fit: BoxFit.contain,
                         ),
@@ -91,7 +92,7 @@ class _AppInfoScreenState extends ConsumerState<AppInfoScreen> {
                               ),
                               const SizedBox(height: 6),
                               Text(
-                                cfg.description,
+                                tr(cfg.description),
                                 style: TextStyle(
                                   fontSize: AppFontSize.small,
                                   color: Theme.of(context)

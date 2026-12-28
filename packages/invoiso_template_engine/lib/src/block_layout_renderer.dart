@@ -44,6 +44,12 @@ pw.MultiPage buildBlockLayoutPage({
   final note = _BlockLayoutRenderer._asMap(data['settings'])['computerGeneratedNote']
           ?.toString() ??
       '';
+  // App-owned company line (data settings.companyFooter, empty = none),
+  // centred under a thin rule above the page number.
+  final companyFooter =
+      _BlockLayoutRenderer._asMap(data['settings'])['companyFooter']
+              ?.toString() ??
+          '';
   final layoutText = jsonEncode(document).toLowerCase();
   final printsOwnNote = layoutText.contains('computer generated') ||
       layoutText.contains('computer-generated') ||
@@ -64,16 +70,32 @@ pw.MultiPage buildBlockLayoutPage({
             : "Page ${context.pageNumber} of ${context.pagesCount}",
         style: footerStyle,
       );
+      final pageLine = note.isEmpty || printsOwnNote
+          ? pageText
+          : pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.end, children: [
+              pw.Expanded(child: pw.Text(note, style: footerStyle)),
+              pw.SizedBox(width: 8),
+              pageText,
+            ]);
       final branding = pw.Container(
         alignment: pw.Alignment.centerRight,
         margin: const pw.EdgeInsets.only(top: 12),
-        child: note.isEmpty || printsOwnNote
-            ? pageText
-            : pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.end, children: [
-                pw.Expanded(child: pw.Text(note, style: footerStyle)),
-                pw.SizedBox(width: 8),
-                pageText,
-              ]),
+        child: companyFooter.isEmpty
+            ? pageLine
+            : pw.Column(
+                mainAxisSize: pw.MainAxisSize.min,
+                crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+                children: [
+                  pw.Container(height: 0.5, color: PdfColors.grey400),
+                  pw.SizedBox(height: footerStyle.fontSize! * 0.75),
+                  pw.Text(companyFooter,
+                      textAlign: pw.TextAlign.center,
+                      style: footerStyle.copyWith(color: PdfColors.grey700)),
+                  pw.SizedBox(height: footerStyle.fontSize! * 0.5),
+                  pw.Align(
+                      alignment: pw.Alignment.centerRight, child: pageLine),
+                ],
+              ),
       );
       final layoutFooter =
           renderer.isV2 ? renderer.pageSection('pageFooter', context) : null;

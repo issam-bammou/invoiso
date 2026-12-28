@@ -258,6 +258,9 @@ const frenchTexts = <String, String>{
   'Bill of Lading/LR-RR No.': 'N° de connaissement',
   'Motor Vehicle No.': 'N° du véhicule',
   'Terms of Delivery': 'Conditions de livraison',
+  'Invoiso is a modern invoice and quotation management app for freelancers and small businesses.':
+      'Application de factures et de devis pour les indépendants et les petites entreprises.',
+  'An ICE has 15 digits ({0} typed)': 'Un ICE comporte 15 chiffres ({0} saisis)',
   'Expired ': 'Expiré ',
   'Exp ': 'Exp. ',
   'Sl No': 'N°',

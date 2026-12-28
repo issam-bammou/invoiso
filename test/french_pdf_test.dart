@@ -41,7 +41,7 @@ List<String> englishIn(String printed) {
   ];
 }
 
-Invoice _invoice(String type) => Invoice(
+Invoice _invoice(String type, {int lines = 2}) => Invoice(
       id: 'inv1',
       invoiceNumber: '1001',
       customer: Customer(
@@ -63,6 +63,7 @@ Invoice _invoice(String type) => Invoice(
         for (final (name, type, price, discount) in [
           ('Corniche', 'product', 120.0, 10.0),
           ('Pose', 'service', 300.0, 0.0),
+          for (var i = 2; i < lines; i++) ('Plaque $i', 'product', 80.0, 0.0),
         ])
           InvoiceItem(
             product: Product(
@@ -111,7 +112,10 @@ Invoice _invoice(String type) => Invoice(
 
 PdfGenerationSettings _settings(
     InvoiceTemplate template, PageSize pageSize, pw.ThemeData theme,
-    {bool challan = false, String company = 'ENTREPRISE EXEMPLE'}) {
+    {bool challan = false,
+    String company = 'ENTREPRISE EXEMPLE',
+    String? ice,
+    bool branding = true}) {
   return PdfGenerationSettings(
     company: CompanyInfo(
       name: company,
@@ -145,7 +149,8 @@ PdfGenerationSettings _settings(
     logoBytes: null,
     thankYouNote: '',
     datePattern: 'dd MMM yyyy',
-    showFooterBranding: true,
+    showFooterBranding: branding,
+    companyRegistrations: CompanyRegistration.printed(ice, const []),
     themeColor: null,
     showPreviousBalance: true,
     pageFormat: PDFService.pageSizeToFormat(pageSize),
@@ -219,6 +224,85 @@ void main() {
         'bon-de-livraison');
     expect(_squeeze(text), contains('BONDELIVRAISON'));
     expect(englishIn(text), isEmpty);
+  });
+
+  // Rule, then "company · ICE number" centred, on every page.
+  group('company footer', () {
+    const ice = '001234567000089';
+    const line = 'ENTREPRISE EXEMPLE · ICE $ice';
+
+    /// Pages of the PDF, as squeezed text.
+    Future<List<String>> pages(Invoice invoice, PdfGenerationSettings settings,
+        String sample) async {
+      final bytes =
+          await PDFService.generateInvoicePDFWithSettings(invoice, settings)
+              .save();
+      final dir = Platform.environment['PDF_SAMPLE_DIR'];
+      if (dir != null) {
+        File('$dir/pied-$sample.pdf')
+          ..createSync(recursive: true)
+          ..writeAsBytesSync(bytes);
+      }
+      final doc = sf.PdfDocument(inputBytes: bytes);
+      final out = [
+        for (var i = 0; i < doc.pages.count; i++)
+          _squeeze(sf.PdfTextExtractor(doc).extractText(startPageIndex: i)),
+      ];
+      doc.dispose();
+      return out;
+    }
+
+    for (final (template, pageSize) in const [
+      (InvoiceTemplate.classic, PageSize.a4),
+      (InvoiceTemplate.modern, PageSize.a4),
+      (InvoiceTemplate.minimal, PageSize.a4),
+      (InvoiceTemplate.executive, PageSize.a4),
+      (InvoiceTemplate.gridClassic, PageSize.a4),
+      (InvoiceTemplate.gridClassic, PageSize.a5),
+      (InvoiceTemplate.compact, PageSize.a6),
+    ]) {
+      final name = '${template.name}-${pageSize.name}';
+      for (final type in ['Invoice', 'Quotation']) {
+        test('$name $type', () async {
+          final long = await pages(
+              _invoice(type, lines: 70),
+              _settings(template, pageSize, theme, ice: ice, branding: false),
+              '$name-$type-long');
+          expect(long.length, greaterThan(1));
+          for (final page in long) {
+            expect(page, contains(_squeeze(line)));
+          }
+          expect(long.join(), isNot(contains('Invoiso')));
+        });
+      }
+
+      test('$name: the footer adds no page', () async {
+        Future<int> count(String? ice, String company) async => (await pages(
+                _invoice('Invoice'),
+                _settings(template, pageSize, theme,
+                    ice: ice, company: company, branding: false),
+                '$name-court-${ice == null ? 'sans' : 'avec'}'))
+            .length;
+        expect(await count(ice, 'ENTREPRISE EXEMPLE'), await count(null, ''));
+      });
+    }
+
+    test('delivery note', () async {
+      final note = await pages(
+          _invoice('Delivery Note'),
+          _settings(InvoiceTemplate.classic, PageSize.a4, theme,
+              challan: true, ice: ice, branding: false),
+          'bon-de-livraison');
+      expect(note.first, contains(_squeeze(line)));
+    });
+
+    test('without an ICE: the company name alone', () {
+      final settings =
+          _settings(InvoiceTemplate.classic, PageSize.a4, theme, ice: ' ');
+      expect(companyFooterText(settings.company, settings.companyRegistrations),
+          'ENTREPRISE EXEMPLE');
+      expect(companyFooterText(null, const []), '');
+    });
   });
 
   test('month names follow the language', () {

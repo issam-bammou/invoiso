@@ -7,6 +7,7 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:qr/qr.dart';
 import 'package:invoiso/common/common.dart';
 import 'package:invoiso/common/gst_utils.dart';
+import 'package:invoiso/models/company_info.dart';
 import 'package:invoiso/models/customer.dart';
 import 'package:invoiso/models/customer_field_settings.dart';
 import 'package:invoiso/models/invoice.dart';
@@ -1496,6 +1497,42 @@ pw.Widget withComputerGeneratedNote(String note, pw.Text pageText) =>
             pw.SizedBox(width: 8),
             pageText,
           ]);
+
+/// Company line of the page footer: "Company name · ICE 001234567000089".
+/// The ICE comes from [registrations]; empty when there is nothing to show.
+String companyFooterText(
+    CompanyInfo? company, List<CompanyRegistration> registrations,
+    {bool showName = true}) {
+  final name = showName ? (company?.name.trim() ?? '') : '';
+  return [
+    if (name.isNotEmpty) name,
+    for (final r in registrations)
+      if (r.isIce) '${CompanyRegistration.iceLabel} ${r.value.trim()}',
+  ].join(' · ');
+}
+
+/// Page footer: a thin rule and [companyText] centred under it, then
+/// [pageLine] (computer-generated note, page number). Same height on every
+/// page. Just [pageLine] when [companyText] is empty.
+pw.Widget withCompanyFooter(String companyText, pw.Widget pageLine,
+        {double fontSize = 8}) =>
+    companyText.isEmpty
+        ? pageLine
+        : pw.Column(
+            mainAxisSize: pw.MainAxisSize.min,
+            crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+            children: [
+              pw.Container(height: 0.5, color: PdfColors.grey400),
+              pw.SizedBox(height: fontSize * 0.75),
+              pw.Text(companyText,
+                  textAlign: pw.TextAlign.center,
+                  style: pw.TextStyle(
+                      fontSize: fontSize, color: PdfColors.grey700)),
+              pw.SizedBox(height: fontSize * 0.5),
+              pw.Align(
+                  alignment: pw.Alignment.centerRight, child: pageLine),
+            ],
+          );
 
 /// Reference lines printed on a Credit / Debit Note PDF — original invoice
 /// link, reason, and (credit notes) how the value was settled. Empty for a
