@@ -28,7 +28,7 @@ void main() {
             .map((r) => r.text),
         ['ICE: 001234567000089', 'RC: 2']);
     expect(CompanyRegistration.printed(null, others).map((r) => r.text),
-        ['ice : 1', 'RC: 2']);
+        ['ice: 1', 'RC: 2']);
 
     // Saved before the show switch existed → printed.
     expect(CompanyRegistration.fromJson({'label': 'IEC', 'value': '123'}).show,

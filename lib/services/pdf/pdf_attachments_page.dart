@@ -40,7 +40,8 @@ List<pw.Widget> buildAttachmentsSection(
       ? (small ? 2 : (landscape ? 2 : 3))
       : (small ? 2 : (landscape || pageFormat.height < PdfPageFormat.a4.height ? 2 : 3));
   // Leave room for the heading and footer; each row = photo + caption + gap.
-  final rowHeight = (usable - 90) / rowsPerPage;
+  // 12 less per row: room for the company line in the page footer.
+  final rowHeight = (usable - 90) / rowsPerPage - 12;
   final imageHeight =
       rowHeight - 10 - (asList ? 0 : 3 + captionLines * captionFs * 1.4);
 
